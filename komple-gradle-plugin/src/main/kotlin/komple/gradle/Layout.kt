@@ -21,11 +21,11 @@
  */
 package komple.gradle
 
+import org.gradle.api.Project
 import org.gradle.api.file.Directory
-import org.gradle.api.invocation.Gradle
 
 /**
- * Name of the directory where komple cached files resides.
+ * Name of the directory that holds everything that Komple keeps from one build to the next.
  */
 private const val KOMPLE_CACHE_DIRECTORY: String = ".komple"
 
@@ -34,38 +34,55 @@ private const val KOMPLE_CACHE_DIRECTORY: String = ".komple"
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Returns the directory where the tools are downloaded.
+ * Returns the directory where everything that Komple keeps from one build to the next resides.
  */
-private fun Gradle.kompleCacheDirectory(subdirectory: String): Directory {
-    return rootProject.layout.projectDirectory.dir("$KOMPLE_CACHE_DIRECTORY/$subdirectory")
-}
+@Suppress("UnstableApiUsage")
+internal val Project.kompleDirectory: Directory
+    get() = isolated.rootProject.projectDirectory.dir(KOMPLE_CACHE_DIRECTORY)
+
+/**
+ * Returns the directory [subdirectory] of the cache of Komple.
+ */
+private fun Project.kompleCacheDirectory(subdirectory: String): Directory =
+    kompleDirectory.dir(subdirectory)
 
 /**
  * Returns the directory where the checksums are written.
  */
-internal val Gradle.kompleChecksumsDirectory: Directory
+internal val Project.kompleChecksumsDirectory: Directory
     get() = kompleCacheDirectory("checksums")
 
 /**
  * Returns the directory where the tools can cache content.
  */
-internal val Gradle.kompleToolsCachesDirectory: Directory
+internal val Project.kompleToolsCachesDirectory: Directory
     get() = kompleCacheDirectory("caches")
 
 /**
  * Returns the directory where the tools are downloaded.
  */
-internal val Gradle.kompleToolsDownloadsDirectory: Directory
+internal val Project.kompleToolsDownloadsDirectory: Directory
     get() = kompleCacheDirectory("downloads")
 
 /**
  * Returns the directory where the tools are extracted.
  */
-internal val Gradle.kompleToolsExtractsDirectory: Directory
+internal val Project.kompleToolsExtractsDirectory: Directory
     get() = kompleCacheDirectory("extracts")
 
 /**
  * Returns the directory where the tools are installed.
  */
-internal val Gradle.kompleToolsInstallsDirectory: Directory
+internal val Project.kompleToolsInstallsDirectory: Directory
     get() = kompleCacheDirectory("installs")
+
+/**
+ * Returns the directories where each tool has a directory of its own.
+ */
+internal val Project.kompleToolsDirectories: List<Directory>
+    get() = listOf(
+        kompleToolsCachesDirectory,
+        kompleToolsDownloadsDirectory,
+        kompleToolsExtractsDirectory,
+        kompleToolsInstallsDirectory
+    )

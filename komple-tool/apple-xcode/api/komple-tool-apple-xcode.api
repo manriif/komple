@@ -1,0 +1,15 @@
+public abstract class komple/tool/axcode/AppleXcodeExtension : komple/tool/extension/KompleToolExtension {
+	public final fun getCompilationParams ()Lkomple/tool/axcode/compile/AppleXcodeCompilationParams;
+}
+
+public final class komple/tool/axcode/AppleXcodePlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+
+public abstract interface class komple/tool/axcode/compile/AppleXcodeCompilationParams {
+	public abstract fun getVersionMinIos ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVersionMinMacos ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVersionMinTvos ()Lorg/gradle/api/provider/Property;
+	public abstract fun getVersionMinWatchos ()Lorg/gradle/api/provider/Property;
+}
+

@@ -22,18 +22,22 @@
 package komple.gradle.kmp
 
 import komple.platform.Platform
+import komple.project.c.CLibraryType
 import komple.project.c.CProject
-import komple.project.c.allCompilerOptions
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
-import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Nested
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
+import java.io.File
 
-@CacheableTask
+/**
+ * Implementation of [GenerateCInteropDefTask].
+ */
+@DisableCachingByDefault(because = "The generated file holds the path of the library")
 internal abstract class GenerateCInteropDefTaskInternal : GenerateCInteropDefTask() {
 
     @get:Nested
@@ -41,6 +45,9 @@ internal abstract class GenerateCInteropDefTaskInternal : GenerateCInteropDefTas
 
     @get:Input
     abstract val platform: Property<Platform>
+
+    @get:Input
+    abstract val libraryType: Property<CLibraryType>
 
     @get:Input
     abstract val excludedFunctions: ListProperty<String>
@@ -51,47 +58,110 @@ internal abstract class GenerateCInteropDefTaskInternal : GenerateCInteropDefTas
     @get:OutputFile
     abstract val definitionFile: RegularFileProperty
 
-    @TaskAction
-    fun generate() {
+    /**
+     * Header that takes the place of the one of the project when a definition holds a double quote,
+     * since a `.def` file cannot write one. It defines the macro, then includes the other header.
+     */
+    @get:OutputFile
+    abstract val macroHeaderFile: RegularFileProperty
+
+    /**
+     * Returns the definitions that the `.def` file can hold, then those of [macroHeaderFile].
+     */
+    private fun splitDefinitions(): Pair<List<String>, List<String>> = cProject.get()
+        .definitions(platform.get()).get()
+        .partition { '"' !in it }
+
+    /**
+     * Returns the paths that a source can include `this` header with, like `demo/types.h`.
+     */
+    private fun File.includePaths(): List<String> = cProject.get().includeDirectories
+        .filter { startsWith(it) }
+        .map { relativeTo(it).invariantSeparatorsPath }
+        .ifEmpty { listOf(name) }
+
+    /**
+     * Returns the path that a source can include the header of the project with.
+     */
+    private fun headerPath(): String =
+        cProject.get().headerFile.get().asFile.includePaths().first()
+
+    /**
+     * Returns the values of the generated file, by name of the property.
+     */
+    private fun definitions(): Map<String, List<String>> {
         val cProject = cProject.get()
         val platform = platform.get()
-        val packageName = cProject.packageName.get()
-        val libraryFile = libraryFile.orNull?.asFile
-        val headerFileName = cProject.headerFile.get().asFile.name
+        val headerFile = cProject.headerFile.get().asFile
+        val libraryFile = libraryFile.orNull?.asFile?.absoluteFile
+        val (definitions, macros) = splitDefinitions()
 
-        var content = """
-            |language = C
-            |package = $packageName
-            |headers = $headerFileName
-        """.trimMargin()
+        // A static library goes into the klib. The linker of the program looks for a shared one.
+        val staticLibrary = libraryFile.takeIf { libraryType.get() == Static }
+        val sharedLibrary = libraryFile.takeIf { libraryType.get() == Shared }
 
-        libraryFile?.let { file ->
-            content += "\nstaticLibraries = ${file.name}"
-            content += "\nlibraryPaths = ${file.parentFile.absoluteFile.invariantSeparatorsPath}"
+        val sharedLibraryOptions = listOfNotNull(
+            sharedLibrary?.let { "-L${it.parentFile.invariantSeparatorsPath}".quoted() },
+            sharedLibrary?.let { "-l${cProject.libraryName.get()}".quoted() }
+        )
+
+        val compilerOptions = buildList {
+            if (cProject.includeDirectories.none { headerFile.startsWith(it) }) {
+                add("-I${headerFile.parentFile.invariantSeparatorsPath}".quoted())
+            }
+
+            addAll(cProject.compilerOptions(platform).get())
+            cProject.optimization(platform).orNull?.let(::add)
+            definitions.mapTo(this) { it.replace("\\", "\\\\").quoted() }
         }
 
-        cProject.headerFilters.takeUnless { it.isEmpty }?.let { files ->
-            content += "\nheaderFilter = ${files.joinToString(" ") { it.name }}"
+        val header = if (macros.isEmpty()) {
+            headerPath().quoted()
+        } else {
+            macroHeaderFile.get().asFile.invariantSeparatorsPath.quoted()
         }
 
-        cProject.allCompilerOptions(platform).get().takeUnless { it.isEmpty() }?.let { options ->
-            content += "\ncompilerOpts = ${options.joinToString(" ")}"
-        }
+        return mapOf(
+            "language" to listOf("C"),
+            "package" to listOf(cProject.packageName.get()),
+            "headers" to listOf(header),
+            "staticLibraries" to listOfNotNull(staticLibrary?.name?.quoted()),
+            "libraryPaths" to listOfNotNull(
+                staticLibrary?.parentFile?.invariantSeparatorsPath?.quoted()
+            ),
+            "headerFilter" to cProject.headerFilters
+                .flatMap { it.includePaths() }
+                .map { it.quoted() },
+            "compilerOpts" to compilerOptions,
+            "linkerOpts" to sharedLibraryOptions + cProject.linkerOptions(platform).get(),
+            "excludedFunctions" to excludedFunctions.get(),
+            "noStringConversion" to noStringConversion.get()
+        )
+    }
 
-        cProject.linkerOptions(platform).get().takeUnless { it.isEmpty() }?.let { options ->
-            content += "\nlinkerOpts = ${options.joinToString(" ")}"
-        }
+    /**
+     * Returns `this` text as a single value, since spaces separate the values of a property.
+     */
+    private fun String.quoted(): String = if (any(Char::isWhitespace)) "\"$this\"" else this
 
-        excludedFunctions.get().takeUnless { it.isEmpty() }?.let { functions ->
-            content += "\nexcludedFunctions = ${functions.joinToString(" ")}"
-        }
+    @TaskAction
+    fun generate() {
+        val content = definitions()
+            .filterValues { it.isNotEmpty() }
+            .map { (name, values) -> "$name = ${values.joinToString(" ")}" }
+            .joinToString("\n")
 
-        noStringConversion.get().takeUnless { it.isEmpty() }?.let { functions ->
-            content += "\nnoStringConversion = ${functions.joinToString(" ")}"
-        }
+        // `-Dname=value` is `#define name value`
+        val macros = splitDefinitions().second
+            .map { "#define ${it.removePrefix("-D").replaceFirst('=', ' ')}" }
 
-        definitionFile.get().asFile
-            .apply { parentFile.mkdirs() }
-            .writeText(content)
+        val macroHeaderFile = macroHeaderFile.get().asFile
+
+        definitionFile.get().asFile.writeText(content)
+        macroHeaderFile.delete()
+
+        if (macros.isNotEmpty()) {
+            macroHeaderFile.writeText((macros + "#include <${headerPath()}>").joinToString("\n"))
+        }
     }
 }

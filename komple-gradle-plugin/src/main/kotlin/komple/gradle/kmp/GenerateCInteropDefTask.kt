@@ -27,19 +27,22 @@ import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
+import org.gradle.work.DisableCachingByDefault
 
 /**
- * Task responsible for generating a `.def` file, such as expected by the Kotlin CInterop tool.
+ * Writes the `.def` file of a library, which tells the cinterop tool of Kotlin what to read and
+ * what to link. [CInteropSettings.generateDefFileTaskProvider] gives it.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class GenerateCInteropDefTask : DefaultTask() {
 
     /**
-     * The input library file, can be set to null to not add a `staticLibraries` entry in the
-     * generated `.def` file.
-     * This should be only set to `null` under some special circumstances.
+     * The library that the bindings call. Without it, the `.def` file names no library, for a build
+     * that links the library itself.
      */
+    // The generated file holds the path of the library
     @get:InputFile
-    @get:PathSensitive(PathSensitivity.RELATIVE)
+    @get:PathSensitive(PathSensitivity.ABSOLUTE)
     @get:Optional
     public abstract val libraryFile: RegularFileProperty
 }

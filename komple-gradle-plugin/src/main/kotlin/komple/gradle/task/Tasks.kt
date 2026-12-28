@@ -34,7 +34,8 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Returns a file that can be used to store a checksum for task generated output(s).
+ * Returns the directory of the checksums of the task [taskName]. The names of the projects are in
+ * its own, since two projects can have a task of the same name.
  */
 private fun Project.checksumFile(taskName: String): Directory {
     var taskUniqueName = taskName
@@ -45,11 +46,27 @@ private fun Project.checksumFile(taskName: String): Directory {
         parentProject = parentProject.parent
     }
 
-    return gradle.kompleChecksumsDirectory.dir(taskUniqueName.lowercase())
+    return kompleChecksumsDirectory.dir(taskUniqueName.lowercase())
 }
 
 /**
- * Configures this task and invokes [configure], passing it a [TaskStateTracker].
+ * Gives this task a [TaskStateTracker], which tells it whether its inputs or its files changed
+ * since its last run. The task gets it in [configure], with the rest of its configuration.
+ *
+ * ```kotlin
+ * tasks.register<FetchModelTask>("fetchModel") {
+ *     track { tracker ->
+ *         tracker.enableTracking()
+ *
+ *         this.tracker = tracker
+ *         url = "https://example.com/model.bin"
+ *         model = layout.buildDirectory.file("model.bin")
+ *     }
+ * }
+ * ```
+ *
+ * The tracker is off until `enableTracking` turns it on. It records the state of the task when a
+ * run succeeds. An action that comes after `track`, like a `doLast`, is not part of this state.
  */
 public fun <T : Task> T.track(configure: T.(tracker: TaskStateTracker) -> Unit) {
     val checksumDirectory = project.checksumFile(name.dashCased())
@@ -61,13 +78,18 @@ public fun <T : Task> T.track(configure: T.(tracker: TaskStateTracker) -> Unit) 
     tracker.inputs = inputs
     tracker.outputFiles = outputs.files
 
+    // A change of the code gives the task a new key in the build cache, where the files of the old
+    // code would then pass for those of the new one
+    outputs.doNotCacheIf("Komple keeps the files of the last run") { tracker.canKeepOutputs() }
+
     doLast {
         tracker.updateChecksums()
     }
 }
 
 /**
- * Registers tool task and applies default configuration.
+ * Registers a task that has a tracker, whose outputs go into the build cache when it is
+ * [cacheable].
  */
 internal fun <T : Task> TaskContainer.registerKompleTask(
     name: String,

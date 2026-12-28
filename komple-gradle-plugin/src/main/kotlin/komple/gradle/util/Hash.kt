@@ -21,81 +21,110 @@
  */
 package komple.gradle.util
 
-import net.jpountz.xxhash.StreamingXXHash64
-import net.jpountz.xxhash.XXHashFactory
+import org.gradle.api.file.FileCollection
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.ObjectOutputStream
 import java.io.Serializable
-
-private const val HASH_SEED = 0x9747b28cL
-private val HashFactory = XXHashFactory.fastestInstance()
-
-/**
- * Returns a new xx64 hash that is populated within [block].
- */
-internal inline fun xxHash64(block: StreamingXXHash64.() -> Unit): String = HashFactory
-    .newStreamingHash64(HASH_SEED)
-    .apply(block)
-    .run { "%016x".format(value) }
+import java.nio.ByteBuffer
+import java.nio.file.Files
+import java.util.zip.CRC32
+import java.util.zip.CRC32C
 
 /**
- * Append [file]'s content to this hasher.
- * For directory, files path are included in the digest.
+ * Hash of 64 bits that tells whether something changed. It does not protect from someone who hides
+ * a change on purpose.
+ *
+ * It is made of two checksums of the JDK, which the processor computes itself. Together, they are
+ * worth a single one of 64 bits.
  */
-internal fun StreamingXXHash64.append(file: File) {
-    when {
-        file.isFile -> file.inputStream().use { stream ->
-            val buffer = ByteArray(8 * 1024)
-            var read: Int
+internal class Hash {
 
-            while (stream.read(buffer).also { read = it } != -1) {
-                update(buffer, 0, read)
+    private val checksums = listOf(CRC32(), CRC32C())
+
+    /**
+     * The hash of everything that was appended, as 16 hexadecimal digits.
+     */
+    val value: String
+        get() = checksums.joinToString("") { "%08x".format(it.value) }
+
+    /**
+     * Appends the first [count] elements of [bytes].
+     */
+    private fun update(bytes: ByteArray, count: Int = bytes.size) {
+        checksums.forEach { it.update(bytes, 0, count) }
+    }
+
+    /**
+     * Appends [bytes], after their number.
+     * Without it, `ab` followed by `c` would give the hash of `a` followed by `bc`.
+     */
+    private fun append(bytes: ByteArray) {
+        update(ByteBuffer.allocate(Int.SIZE_BYTES).putInt(bytes.size).array())
+        update(bytes)
+    }
+
+    /**
+     * Appends [value].
+     */
+    fun append(value: String) {
+        append(value.toByteArray())
+    }
+
+    /**
+     * Appends the serialized form of [value].
+     */
+    fun append(value: Serializable) {
+        val bytesStream = ByteArrayOutputStream()
+
+        ObjectOutputStream(bytesStream).use { it.writeObject(value) }
+        append(bytesStream.toByteArray())
+    }
+
+    /**
+     * Appends the content of [file].
+     * The hash of a directory includes the relative path of its files. The one of a missing file
+     * holds its path.
+     */
+    fun append(file: File) {
+        when {
+            file.isFile -> {
+                append(file.length().toString())
+                file.forEachBlock(DEFAULT_BUFFER_SIZE, ::update)
+            }
+
+            file.isDirectory -> file.walkTopDown()
+                // A link can lead to a directory that holds it
+                .onEnter { it == file || !Files.isSymbolicLink(it.toPath()) }
+                .filter { it.isFile }
+                .sortedBy { it.relativeTo(file).path }
+                .forEach { childFile ->
+                    append(childFile.relativeTo(file).path)
+                    append(childFile)
+                }
+
+            else -> append("missing ${file.path}")
+        }
+    }
+
+    /**
+     * Appends the relative path and the content of each of [files].
+     */
+    fun append(files: FileCollection) {
+        files.asFileTree.visit {
+            if (!isDirectory) {
+                append(path)
+                append(file)
             }
         }
-
-        file.isDirectory -> file.walkTopDown()
-            .filter { it.isFile }
-            .sortedBy { it.relativeTo(file).path }
-            .forEach { childFile ->
-                val relativePathBytes = childFile.relativeTo(file).path.toByteArray()
-                update(relativePathBytes, 0, relativePathBytes.size)
-                append(childFile)
-            }
-
-        else -> error("File is not a regular file nor a directory")
     }
 }
 
-/**
- * Append [value]'s content to this hasher.
- */
-internal fun StreamingXXHash64.append(value: String) {
-    val bytes = value.toByteArray()
-    update(bytes, 0, bytes.size)
-}
+///////////////////////////////////////////////////////////////////////////
+// Functions
+///////////////////////////////////////////////////////////////////////////
 
 /**
- * Append [value]'s content to this hasher.
+ * Returns the hash of what [block] appends.
  */
-internal fun StreamingXXHash64.append(value: Serializable) {
-    val bytesStream = ByteArrayOutputStream()
-    val objectStream = ObjectOutputStream(bytesStream)
-
-    objectStream.writeObject(value)
-    val bytes = bytesStream.toByteArray()
-
-    update(bytes, 0, bytes.size)
-}
-
-/**
- * Invokes [block] for each element of [elements].
- */
-internal inline fun <E> StreamingXXHash64.append(
-    elements: List<E>,
-    block: StreamingXXHash64.(E) -> Unit
-) {
-    for (element in elements) {
-        block(element)
-    }
-}
+internal inline fun hashOf(block: Hash.() -> Unit): String = Hash().apply(block).value

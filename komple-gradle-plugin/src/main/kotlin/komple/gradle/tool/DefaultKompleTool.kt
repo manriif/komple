@@ -28,6 +28,7 @@ import komple.exec.plusAssign
 import komple.gradle.deps.DependencyGraph
 import komple.gradle.exec.DefaultExecEnvironment
 import komple.gradle.exec.ExecEnvironmentProvider
+import komple.platform.Host
 import komple.tool.KompleTool
 import komple.tool.configurator.KompleToolConfigurator
 import komple.tool.extension.KompleToolExtension
@@ -43,6 +44,7 @@ import org.gradle.kotlin.dsl.newInstance
  */
 internal class DefaultKompleTool<Extension : KompleToolExtension>(
     private val objects: ObjectFactory,
+    val host: Host,
     val configurator: KompleToolConfigurator<Extension>,
     val extension: Extension,
     val toolName: String,

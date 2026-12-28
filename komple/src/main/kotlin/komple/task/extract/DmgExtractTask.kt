@@ -21,28 +21,27 @@
  */
 package komple.task.extract
 
-import komple.exec.Bash
-import komple.exec.execOutput
-import komple.exec.invoke
 import komple.task.clearAndGetAsFile
 import komple.task.hasChanged
 import komple.task.singleFile
 import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
+import kotlin.io.path.createTempDirectory
 
 /**
- * Base for task extracting content from a `.dmg` file.
+ * The base of a task that extracts a tool from a disk image, the single `.dmg` file of its input. A
+ * [DmgContentExtractor] is enough when the copy only needs the two folders.
  *
- * The task performs the below operations:
- * 1. Mount the DMG
- * 2. Invokes [extractContent] with the path to the mounted image.
- * 3. Unmount the DMG
+ * The task opens the image, calls [extractContent] and closes the image. It only works on macOS.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class DmgExtractTask : ExtractTask() {
 
     /**
-     * Extracts files from DMG [mountPoint] unto [outputDirectory].
+     * Copies what the tool needs from [mountPoint], the folder of the open image, into
+     * [outputDirectory], which is empty.
      */
     protected abstract fun FileSystemOperations.extractContent(
         mountPoint: File,
@@ -58,32 +57,27 @@ public abstract class DmgExtractTask : ExtractTask() {
             return logger.lifecycle("Skipping DMG extraction")
         }
 
-        val inputDirectory = inputDirectory.get().asFile
+        val dmgFile = inputDirectory.get().asFile.singleFile
         val outputDirectory = fileOperations.clearAndGetAsFile(outputDirectory)
-        val dmgPath = inputDirectory.singleFile.absolutePath
+        val mountPoint = createTempDirectory("komple-dmg").toFile()
 
-        val mountPoint = execOperations.execOutput(
-            Bash("hdiutil", "attach", dmgPath, "-nobrowse", "-plist") {
-                pipe(
-                    "xpath",
-                    "-e",
-                    """'//key[.="mount-point"]/following-sibling::string[1]/text()'""",
-                    "2>/dev/null"
-                )
-
-                pipe("tail", "-1")
-            }
-        )
+        execOperations.exec {
+            commandLine(
+                "hdiutil", "attach", dmgFile,
+                "-mountpoint", mountPoint,
+                "-nobrowse", "-readonly", "-quiet"
+            )
+        }
 
         try {
-            fileOperations.extractContent(
-                File(mountPoint),
-                outputDirectory
-            )
+            fileOperations.extractContent(mountPoint, outputDirectory)
         } finally {
+            // The volume is read-only, so nothing is lost when another process still looks at it
             execOperations.exec {
-                commandLine("hdiutil", "detach", mountPoint)
+                commandLine("hdiutil", "detach", mountPoint, "-force", "-quiet")
             }
+
+            mountPoint.delete()
         }
     }
 }

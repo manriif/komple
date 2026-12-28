@@ -23,16 +23,20 @@ package komple.task.extract
 
 import komple.exec.Command
 import org.gradle.api.provider.Property
-import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Internal
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 /**
- * Task extracting files using a command obtained via [provider].
+ * Extracts a tool with the command of an [ExtractCommandProvider]. A tool registers it with
+ * [command][komple.tool.task.command].
  */
-@CacheableTask
+@DisableCachingByDefault(because = "The command is not an input")
 public abstract class DefaultCommandExtractTask : CommandExtractTask() {
 
+    /**
+     * Gives the command. Another command does not run the task again, since it is not an input.
+     */
     @get:Internal
     public abstract val provider: Property<ExtractCommandProvider>
 

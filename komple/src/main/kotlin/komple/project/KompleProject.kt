@@ -26,22 +26,40 @@ import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 
 /**
- * Komple project.
+ * A native project. The root project declares it once in `projects`, and each module finds it in
+ * its `komple { }` block, like `komple.projects.sqlite`.
+ *
+ * A [CProject][komple.project.c.CProject] holds C sources, and a
+ * [CppProject][komple.project.cpp.CppProject] holds C++ ones too.
  */
 public interface KompleProject : Named {
 
+    @Internal
+    override fun getName(): String
+
     /**
-     * Package name for the output files.
+     * The package of the bindings that a tool generates, for Kotlin and for Java. Their generation
+     * fails without it, and a project without bindings needs none.
      */
     @get:Input
+    @get:Optional
     public val packageName: Property<String>
 
     /**
-     * Sources files of the project.
+     * The files to compile.
+     *
+     * One of them can come from a tool. The compilation then waits for the installation of the
+     * tool.
+     *
+     * ```kotlin
+     * sourceFiles.from(tools.sqlite.installDirectory.map { it.file("sqlite3.c") })
+     * ```
      */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)

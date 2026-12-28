@@ -22,7 +22,8 @@
 package komple
 
 /**
- * Annotates API which are exposed publicly but are reserved for internal use.
+ * Marks a declaration that is only public for the modules of Komple. It can change in any version,
+ * so a build does not use it.
  */
 @RequiresOptIn(
     "This API is internal and should not be used outside of Komple namespace",

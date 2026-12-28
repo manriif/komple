@@ -24,6 +24,7 @@
 package komple.gradle.tool
 
 import komple.exec.ShellEnvironment
+import komple.gradle.KompleRegistry
 import komple.gradle.deps.DependencyGraph
 import komple.gradle.exec.DefaultExecEnvironment
 import komple.gradle.extension.KompleRootProjectExtension
@@ -35,17 +36,21 @@ import komple.gradle.problem.ProblemThrowerTask
 import komple.gradle.project.DefaultProjectConfigurationScope
 import komple.gradle.project.DefaultShellEnvironmentBuilderScope
 import komple.gradle.project.KompleProjectExtension
+import komple.gradle.tool.task.CleanUnusedToolsTask
 import komple.gradle.tool.task.DefaultDownloadTaskRegistrationScope
 import komple.gradle.tool.task.DefaultExtractTaskRegistrationScope
 import komple.gradle.tool.task.DefaultInstallTaskRegistrationScope
 import komple.gradle.tool.task.DefaultIntegrityTaskRegistrationScope
 import komple.gradle.tool.task.TASK_TOOL_INSTALL_POSTFIX
+import komple.gradle.tool.task.registerCleanTask
+import komple.gradle.tool.task.registerCleanUnusedTask
+import komple.gradle.tool.task.registerToolCleanTask
 import komple.gradle.tool.task.toolTaskName
 import komple.gradle.util.camelCased
 import komple.gradle.util.dashCased
-import komple.platform.Host
 import komple.project.ProjectConfigurator
 import komple.tool.configurator.KompleToolConfigurator
+import komple.tool.extension.HasVersionSupport
 import komple.tool.extension.KompleToolExtension
 import org.gradle.api.Project
 import org.gradle.api.file.Directory
@@ -57,31 +62,38 @@ import org.gradle.kotlin.dsl.newInstance
 import org.gradle.kotlin.dsl.register
 
 /**
- * Configures all tools.
+ * Configures all tools and adds them to [registry].
  */
-internal fun Project.configureTools(extension: KompleRootProjectExtension) {
+internal fun Project.configureTools(
+    extension: KompleRootProjectExtension,
+    registry: KompleRegistry
+) {
     val dependencyGraph = DependencyGraph<RootKompleTool>()
+    val cleanUnusedTask = registerCleanUnusedTask()
+
+    registerCleanTask()
 
     extension.toolConfigurators.all {
-        configureTool(
+        val tool = configureTool(
             project = this@configureTools,
             rootExtension = extension,
-            dependencyGraph = dependencyGraph
+            dependencyGraph = dependencyGraph,
+            cleanUnusedTask = cleanUnusedTask
         )
+
+        registry.tools.add(tool)
     }
 
-    extension.configuredTools.all kTool@{
-        extension.tools.extensions.add(RootKompleTool::class, this@kTool.name.camelCased(), this)
+    registry.tools.all { tool ->
+        extension.tools.extensions.add(RootKompleTool::class, tool.name.camelCased(), tool)
     }
 
     afterEvaluate {
-        extension.configuredTools.all {
-            val dependencies = dependencyGraph.getDependencies(this)
+        registry.tools.all { tool ->
+            dependencyGraph.getDependencies(tool).forEach { dependency ->
+                tool.addEnvironment(dependency.shellEnvironment)
 
-            dependencies.forEach { dependency ->
-                addEnvironment(dependency.shellEnvironment)
-
-                installTaskProvider.configure {
+                tool.installTaskProvider.configure {
                     dependsOn(dependency.installTaskProvider)
                 }
             }
@@ -95,8 +107,9 @@ internal fun Project.configureTools(extension: KompleRootProjectExtension) {
 private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.configureTool(
     project: Project,
     rootExtension: KompleRootProjectExtension,
-    dependencyGraph: DependencyGraph<RootKompleTool>
-) {
+    dependencyGraph: DependencyGraph<RootKompleTool>,
+    cleanUnusedTask: TaskProvider<CleanUnusedToolsTask>
+): DefaultKompleTool<Ext> {
     val toolName = this.name
     val objects = project.objects
     val host = rootExtension.host
@@ -123,15 +136,25 @@ private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.configureToo
         installExecEnvironment
     }
 
-    val cacheDirectory = project.gradle.kompleToolsCachesDirectory.dir(toolName.dashCased())
+    val cacheDirectory = project.kompleToolsCachesDirectory.dir(toolName.dashCased())
     val cacheDirectoryProvider = project.providers.provider { cacheDirectory }
     val allTaskProviders = registerToolTaskProviders(context, cacheDirectoryProvider)
     val installTaskProvider = allTaskProviders.last()
+
+    project.registerToolCleanTask(toolName)
+
+    cleanUnusedTask.configure {
+        usedFiles.from(allTaskProviders, cacheDirectory)
+    }
 
     val installDirectory = project.layout
         .dir(installTaskProvider.map { it.outputs.files.singleFile })
 
     val shellEnvironment = objects.newInstance<ShellEnvironment>()
+
+    if (extension is HasVersionSupport) {
+        shellEnvironment.toolVersions.put(toolName, extension.version.orElse(""))
+    }
 
     if (supportHost(host)) {
         DefaultShellEnvironmentBuilderScope(
@@ -142,8 +165,9 @@ private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.configureToo
         ).use { it.configureEnvironment() }
     }
 
-    val tool = DefaultKompleTool(
+    return DefaultKompleTool(
         objects = objects,
+        host = host,
         configurator = this,
         extension = context.extension,
         toolName = context.toolName,
@@ -154,13 +178,13 @@ private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.configureToo
         installTaskProvider = installTaskProvider,
         installDirectory = installDirectory
     )
-
-    rootExtension.configuredTools.add(tool)
 }
 
 /**
- * Registers and returns the tasks responsible for downloading, checking, extracting to installing
- * the tool, in that order. All tasks other than installing are optional.
+ * Registers the tasks of the four steps of the tool, and returns them in their order. A step that
+ * the tool skips gives the task of the step before.
+ *
+ * On a host that the tool does not support, there is a single task, which fails.
  */
 private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.registerToolTaskProviders(
     context: KompleToolConfigContext<Ext>,
@@ -190,7 +214,7 @@ private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.registerTool
                 TASK_TOOL_INSTALL_POSTFIX
             )
         ) {
-            outputs.dir(gradle.kompleToolsInstallsDirectory.dir(context.toolName))
+            outputs.dir(kompleToolsInstallsDirectory.dir(context.toolName.dashCased()))
             configureUnsupportedHost(context.toolName, context.host)
         }
     }
@@ -203,7 +227,6 @@ private fun <Ext : KompleToolExtension> KompleToolConfigurator<Ext>.registerTool
  */
 internal fun <Ext : KompleToolExtension> DefaultKompleTool<Ext>.configureProject(
     project: Project,
-    host: Host,
     projectExtension: KompleProjectExtension,
     projectConfigurator: ProjectConfigurator
 ) {

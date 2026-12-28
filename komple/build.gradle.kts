@@ -21,10 +21,23 @@
  */
 plugins {
     `kotlin-dsl`
-    alias(libs.plugins.conventions.gradle)
+    alias(konventionsLibs.plugins.common)
+    alias(konventionsLibs.plugins.jvm)
+    alias(libs.plugins.conventions.tested)
+}
+
+local {
+    name = "Komple"
+    description = "Core API for declaring Komple tools and native (C and C++) projects from Gradle."
 }
 
 dependencies {
-    compileOnly(libs.kotlin.gradlePlugin)
     implementation(libs.xz)
+}
+
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xcontext-parameters")
+        optIn.add("komple.KompleInternalApi")
+    }
 }

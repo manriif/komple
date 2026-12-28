@@ -27,22 +27,21 @@ import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
-import java.net.http.HttpClient
 
 /**
- * Task downloading a file from a single URL.
+ * Downloads a file. A tool registers it with [url][komple.tool.task.url].
  */
 @CacheableTask
 public abstract class UrlDownloadTask : DownloadTask() {
 
     /**
-     * Name of the file as it will be stored locally.
+     * The name of the file in [outputDirectory].
      */
     @get:Input
     public abstract val fileName: Property<String>
 
     /**
-     * Url of the file to download.
+     * The address of the file.
      */
     @get:Input
     public abstract val url: Property<String>
@@ -59,19 +58,9 @@ public abstract class UrlDownloadTask : DownloadTask() {
         val outputDirectory = fileOperations.clearAndGetAsFile(outputDirectory)
         val fileName = fileName.get()
         val url = url.get()
-        val file = outputDirectory.resolve(fileName)
-
-        val client = HttpClient.newBuilder()
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            .build()
 
         logger.lifecycle("Downloading $fileName from $url")
-
-        try {
-            client.downloadFile(file, url)
-            logger.lifecycle("Successfully downloaded file $fileName")
-        } catch (exception: Throwable) {
-            logger.error("Failed to download file $fileName", exception)
-        }
+        newHttpClient().downloadFile(outputDirectory.resolve(fileName), url)
+        logger.lifecycle("Successfully downloaded file $fileName")
     }
 }

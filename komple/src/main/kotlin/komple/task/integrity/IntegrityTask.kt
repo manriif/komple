@@ -26,12 +26,22 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
+import org.gradle.work.DisableCachingByDefault
 
 /**
- * Base for integrity task.
+ * The base of a task that checks the downloaded files of a tool, and fails when they are not the
+ * right ones. It writes nothing. A [ChecksumIntegrityTask] checks a checksum.
+ *
+ * Extend this class for the other cases, like a signature, and register it with
+ * [integrity][komple.tool.task.integrity].
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class IntegrityTask : ToolTask() {
 
+    /**
+     * The folder of the downloaded files. The functions `integrity` and `checksum` set it. Behind
+     * `register` or `tool`, the task sets it from the context.
+     */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     public abstract val inputDirectory: DirectoryProperty

@@ -22,10 +22,13 @@
 package komple.gradle.extension
 
 import komple.exec.ExecEnvironment
+import komple.gradle.KompleRegistry
+import komple.gradle.SharedElements
 import komple.gradle.exec.KompleExecEnvironmentsExtension
 import komple.gradle.project.KompleProjectExtension
 import komple.gradle.project.KompleProjectsExtension
 import komple.gradle.project.ProjectConfiguratorFactory
+import komple.gradle.tool.DefaultKompleTool
 import komple.gradle.tool.KompleToolsExtension
 import komple.gradle.tool.configureProject
 import komple.gradle.util.camelCased
@@ -36,19 +39,27 @@ import org.gradle.kotlin.dsl.add
 import org.gradle.kotlin.dsl.create
 
 /**
- * Komple extension for subproject.
- * The extension is designed for registered tools and projects consumption.
+ * The `komple { }` block of a module, which is any project but the root one. It gives what the root
+ * project declares.
+ *
+ * ```kotlin
+ * // Zig compiles the library once a task needs it
+ * val library = komple.projects.sqlite.createLibrary(CLibraryType.Shared, Platform.linuxX64)
+ * ```
  */
 public abstract class KompleSubProjectExtension : KompleExtension {
 
     /**
-     * Configured exec environments.
+     * The environments of the root project. Each one is a property with its name, like
+     * `execEnvironments.wasm`.
      */
     public val execEnvironments: KompleExecEnvironmentsExtension =
         extensions.create("execEnvironments", KompleExecEnvironmentsExtension::class)
 
     /**
-     * Configured projects.
+     * The native projects of the root project. Each one is a property with its name in camel case,
+     * like `projects.sqlite`. A name of one word becomes lower case, so `myLib` gives
+     * `projects.mylib`.
      */
     public val projects: KompleProjectsExtension =
         extensions.create("projects", KompleProjectsExtension::class)
@@ -65,42 +76,39 @@ public abstract class KompleSubProjectExtension : KompleExtension {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Configure `this` extension.
+ * Fills [extension] with what [registry] holds.
  */
 internal fun Project.configureSubProjectExtension(
     extension: KompleSubProjectExtension,
-    root: KompleRootProjectExtension
+    registry: KompleRegistry
 ) {
-    root.defaultExecEnvironments.all env@{
-        extension.execEnvironments.extensions.add(ExecEnvironment::class, this@env.name, this)
+    registry.execEnvironments.all { environment ->
+        extension.execEnvironments.extensions
+            .add(ExecEnvironment::class, environment.name, environment)
     }
 
-    root.projectConfiguratorFactories.all {
-        configureProjectFromTools(root, this, extension.projects.extensions)
+    registry.projectFactories.all { factory ->
+        configureProjectFromTools(factory, registry.tools, extension.projects.extensions)
     }
 
-    root.configuredTools.all kTool@{
-        extension.tools.extensions.add(KompleTool::class, this@kTool.name.camelCased(), this)
+    registry.tools.all { tool ->
+        extension.tools.extensions.add(KompleTool::class, tool.name.camelCased(), tool)
     }
 }
 
 private fun <Extension : KompleProjectExtension> Project.configureProjectFromTools(
-    root: KompleRootProjectExtension,
     factory: ProjectConfiguratorFactory<Extension>,
+    tools: SharedElements<DefaultKompleTool<*>>,
     container: ExtensionContainer
 ) {
-    val extension = container.create(
-        factory.kProject.name.camelCased(),
-        factory.extensionType,
-        factory.kProject
-    )
+    val extension = factory.createExtension(this)
+    container.add(factory.extensionType, factory.kProject.name.camelCased(), extension)
 
-    root.configuredTools.all {
-        configureProject(
-            project = this@configureProjectFromTools,
-            root.host,
+    tools.all { tool ->
+        tool.configureProject(
+            project = this,
             projectExtension = extension,
-            projectConfigurator = factory.createConfigurator(extension, this)
+            projectConfigurator = factory.createConfigurator(extension, tool)
         )
     }
 }

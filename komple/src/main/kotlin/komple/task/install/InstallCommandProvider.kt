@@ -25,15 +25,21 @@ import komple.exec.Command
 import java.io.File
 
 /**
- * Provides an extraction command.
+ * Gives the command that installs a tool.
+ *
+ * ```kotlin
+ * command { outputDirectory ->
+ *     Command("./configure", "--prefix=$outputDirectory/build") {
+ *         then("make", "install")
+ *     }
+ * }
+ * ```
  */
 public fun interface InstallCommandProvider {
 
     /**
-     * Returns a command used to install the tool.
-     *
-     * The extracted content is first copied into [outputDirectory].
-     * The working directory is set to [outputDirectory] before the command gets executed.
+     * Returns the command that installs the tool. It runs in [outputDirectory], which holds a copy
+     * of the extracted files.
      */
     public fun createCommand(outputDirectory: File): Command
 }

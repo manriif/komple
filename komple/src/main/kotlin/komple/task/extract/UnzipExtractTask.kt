@@ -28,17 +28,21 @@ import org.gradle.api.tasks.CacheableTask
 import java.io.File
 
 /**
- * Task extracting files from a `.zip` archive file.
+ * Extracts a `.zip` archive. A tool registers it with [unzip][komple.tool.task.unzip].
+ *
+ * The symbolic links of an archive of more than 4 GB become files.
  */
 @CacheableTask
 public abstract class UnzipExtractTask : UnarchiveExtractTask() {
 
     /**
-     * Returns the archive file.
-     * Default to the single file present in [inputDirectory].
+     * Returns the archive. By default, it is the only file of [inputDirectory].
      */
     protected open fun getZipFile(inputDirectory: File): File = inputDirectory.singleFile
 
     final override fun ArchiveOperations.createTree(inputDirectory: File): FileTree =
         zipTree(getZipFile(inputDirectory))
+
+    override fun symbolicLinks(inputDirectory: File): List<String> =
+        getZipFile(inputDirectory).zipSymbolicLinks()
 }

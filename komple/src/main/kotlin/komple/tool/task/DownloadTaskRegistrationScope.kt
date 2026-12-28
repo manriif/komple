@@ -32,17 +32,20 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Scope for download task registration.
+ * The receiver of `registerDownloadTask`, where a tool registers its download. The functions [url]
+ * and [download] are simpler than [register].
  */
 public interface DownloadTaskRegistrationScope<Extension : KompleToolExtension> :
     TaskRegistrationScope<Extension, DownloadTaskContext> {
 
     /**
-     * Registers a task of type [T], [configure]s it and returns it.
+     * Registers the download as a task of type [klass], and returns it.
      *
-     * The directory where downloaded file(s) must be written to can be obtained from the
-     * [DownloadTaskContext.outputDirectory] passed to [configure]. That directory must be
-     * registered as the task's only output directory.
+     * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+     * `@CacheableTask` of [klass] decides.
+     * @param configure configures the task when the build needs it. The task must declare the
+     * [outputDirectory][DownloadTaskContext.outputDirectory] of the context as its only output,
+     * since the next step finds its files there.
      */
     public override fun <T : Task> register(
         klass: KClass<T>,
@@ -51,7 +54,8 @@ public interface DownloadTaskRegistrationScope<Extension : KompleToolExtension> 
     ): TaskProvider<T>
 
     /**
-     * Registers a task that skips download, assuming the tool is already available on host.
+     * Says that the tool downloads nothing, like one that is already on the machine. The next step
+     * finds an empty folder.
      */
     override fun skip(): TaskProvider<*>
 }
@@ -61,11 +65,14 @@ public interface DownloadTaskRegistrationScope<Extension : KompleToolExtension> 
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Registers a task of type [T], [configure]s it and returns it.
+ * Registers the download as a task of type [T], and returns it. [download] is simpler for a task
+ * that extends [DownloadTask].
  *
- * The directory where downloaded file(s) must be written to can be obtained from the
- * [DownloadTaskContext.outputDirectory] passed to [configure]. That directory must be
- * registered as the task's only output directory.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
+ * @param configure configures the task when the build needs it. The task must declare the
+ * [outputDirectory][DownloadTaskContext.outputDirectory] of the context as its only output, since
+ * the next step finds its files there.
  */
 public inline fun <reified T : Task> DownloadTaskRegistrationScope<*>.register(
     cacheable: Boolean = false,
@@ -77,12 +84,17 @@ public inline fun <reified T : Task> DownloadTaskRegistrationScope<*>.register(
 )
 
 /**
- * Registers a task of type [T] subclass of [DownloadTask] and [configure]s it.
+ * Registers the download as a task of type [T], and returns it. Its environment, its tracker and
+ * its folder are set before [configure] runs, and the tracker is on.
  *
- * The [DownloadTask.execEnvironment], [DownloadTask.tracker] and [DownloadTask.outputDirectory]
- * properties are configured before [configure] is invoked.
+ * ```kotlin
+ * download<PartsDownloadTask> {
+ *     urls.add(extension.version.map { "https://example.com/demo-$it.zip" })
+ * }
+ * ```
  *
- * Tracking is enabled by default.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : DownloadTask> DownloadTaskRegistrationScope<*>.download(
     cacheable: Boolean = false,
@@ -93,10 +105,19 @@ public inline fun <reified T : DownloadTask> DownloadTaskRegistrationScope<*>.do
 }
 
 /**
- * Registers a download task downloading a single file named after [fileName] at [url].
+ * Registers the download of a single file, and returns its task.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * ```kotlin
+ * url(extension.version.map { version ->
+ *     "https://example.com/demo-$version.zip"
+ * })
+ * ```
+ *
+ * The file also goes into the build cache of Gradle, when the build uses it.
+ * [noCache][komple.task.noCache] keeps a large one out of it.
+ *
+ * @param fileName the name of the file. By default, it is what follows the last `/` of [url].
+ * @param configure configures the task when the build needs it
  */
 public fun DownloadTaskRegistrationScope<*>.url(
     url: Provider<String>,
@@ -109,10 +130,14 @@ public fun DownloadTaskRegistrationScope<*>.url(
 }
 
 /**
- * Registers a download task downloading a single file named after [fileName] at [url].
+ * Registers the download of a single file whose address is already known, and returns its task. A
+ * version that a script can set needs a provider instead.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * The file also goes into the build cache of Gradle, when the build uses it.
+ * [noCache][komple.task.noCache] keeps a large one out of it.
+ *
+ * @param fileName the name of the file. By default, it is what follows the last `/` of [url].
+ * @param configure configures the task when the build needs it
  */
 public fun DownloadTaskRegistrationScope<*>.url(
     url: String,

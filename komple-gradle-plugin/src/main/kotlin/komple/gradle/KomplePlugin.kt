@@ -22,7 +22,6 @@
 package komple.gradle
 
 import komple.KOMPLE_EXTENSION_NAME
-import komple.KOMPLE_PLUGIN_ID
 import komple.gradle.extension.KompleRootProjectExtension
 import komple.gradle.extension.KompleSubProjectExtension
 import komple.gradle.extension.configureConventions
@@ -30,18 +29,22 @@ import komple.gradle.extension.configureSubProjectExtension
 import komple.gradle.project.registerProjectFactories
 import komple.gradle.tool.configureTools
 import komple.loadKompleProperties
-import komple.util.getExtensionByName
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.create
 
 /**
- * Komple Gradle plugin.
+ * The Gradle plugin of Komple, `io.github.manriif.komple`. It adds the `komple { }` block to a
+ * project.
+ *
+ * In the root project, this block is a [KompleRootProjectExtension], which declares the tools, the
+ * environments and the native projects. In any other project, it is a [KompleSubProjectExtension],
+ * which gives them.
  */
 public class KomplePlugin : Plugin<Project> {
 
     override fun apply(project: Project) {
-        if (project.rootProject == project) {
+        if (project.parent == null) {
             applyRootProjectExtension(project)
         } else {
             applySubProjectExtension(project)
@@ -53,15 +56,15 @@ public class KomplePlugin : Plugin<Project> {
      */
     private fun applyRootProjectExtension(project: Project) {
         val extension = project.extensions.create<KompleRootProjectExtension>(KOMPLE_EXTENSION_NAME)
+        val registry = project.kompleRegistry
 
-        extension.run {
-            configureConventions()
-            project.registerProjectFactories(extensibleProjects, projectConfiguratorFactories)
-        }
+        extension.configureConventions()
+        extension.defaultExecEnvironments.all { registry.execEnvironments.add(this) }
 
         project.run {
+            registerProjectFactories(extension.extensibleProjects, registry.projectFactories)
             loadKompleProperties(KomplePlugin::class.java.classLoader)
-            configureTools(extension)
+            configureTools(extension, registry)
         }
     }
 
@@ -70,16 +73,7 @@ public class KomplePlugin : Plugin<Project> {
      * consumption.
      */
     private fun applySubProjectExtension(project: Project) {
-        val rootProject = project.rootProject
-
-        rootProject.pluginManager.withPlugin(KOMPLE_PLUGIN_ID) {
-            val extension =
-                project.extensions.create<KompleSubProjectExtension>(KOMPLE_EXTENSION_NAME)
-
-            val rootExtension =
-                rootProject.getExtensionByName<KompleRootProjectExtension>(KOMPLE_EXTENSION_NAME)
-
-            project.configureSubProjectExtension(extension, rootExtension)
-        }
+        val extension = project.extensions.create<KompleSubProjectExtension>(KOMPLE_EXTENSION_NAME)
+        project.configureSubProjectExtension(extension, project.kompleRegistry)
     }
 }

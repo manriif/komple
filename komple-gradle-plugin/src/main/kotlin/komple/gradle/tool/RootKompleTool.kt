@@ -25,22 +25,48 @@ import komple.exec.HasShellEnvironment
 import komple.tool.KompleTool
 
 /**
- * Komple tool with extended properties available in root Gradle project.
+ * A tool in the root project, which decides how the tools work together.
  */
 public interface RootKompleTool : KompleTool, HasShellEnvironment {
 
     /**
-     * Disables all the tools installation related tasks, from downloading to installation.
-     * This can be use
+     * Turns off the tasks that install this tool, for a machine that already has it. The commands
+     * then find the one of the machine.
+     *
+     * It suits a tool that only adds a folder to the `PATH`, like CMake or GNU sed. The Android
+     * NDK, Emscripten and jextract need the files that Komple installs. A copy that Komple has
+     * already installed still comes first, until the clean task of the tool deletes it.
+     *
+     * ```kotlin
+     * komple {
+     *     tools {
+     *         // The sed of Linux is already the one of GNU
+     *         if (host.operatingSystem == OperatingSystem.Linux) {
+     *             gnuSed.disableInstallationTasks()
+     *         }
+     *     }
+     * }
+     * ```
      */
     public fun disableInstallationTasks()
 
     /**
-     * Makes this tool depends on [other].
+     * Makes this tool need [other]. Komple installs [other] first, and the commands of this tool
+     * find it, from its installation on.
      *
-     * This implies that:
-     * - [other] is installed when `this` tool is required.
-     * - [other] contributes to the environment of `this` tool.
+     * ```kotlin
+     * komple {
+     *     tools {
+     *         wabt dependsOn cmake
+     *     }
+     * }
+     * ```
+     *
+     * What [other] needs itself comes with it. A named environment is not concerned, and only holds
+     * the tools that it names.
+     *
+     * The call fails when [other] already needs this tool. On a machine that [other] does not
+     * support, the installation of this tool fails.
      */
     public infix fun dependsOn(other: RootKompleTool)
 }

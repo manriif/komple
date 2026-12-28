@@ -25,17 +25,17 @@ import org.gradle.api.file.Directory
 import org.gradle.api.provider.Provider
 
 /**
- * Context for downloaded file(s) extraction.
+ * What the task of an extraction receives.
  */
 public interface ExtractTaskContext : OutputToolTaskContext {
 
     /**
-     * Directory containing previous step file(s).
+     * The folder of the downloaded files.
      */
     public val inputDirectory: Provider<Directory>
 
     /**
-     * Directory where extracted file(s) must be written to.
+     * The folder to extract the files to, `.komple/extracts/<tool>`.
      */
     override val outputDirectory: Directory
 }

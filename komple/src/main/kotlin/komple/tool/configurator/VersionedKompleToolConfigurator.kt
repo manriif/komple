@@ -29,8 +29,25 @@ import komple.tool.extension.createExtension
 import org.gradle.api.Project
 
 /**
- * Base for implementor of [KompleToolConfigurator] that do not need a custom extension and accept
- * a version.
+ * A [DefaultKompleToolConfigurator] for a tool whose only options are its version and its checksum.
+ *
+ * ```kotlin
+ * abstract class NinjaConfigurator @Inject constructor(name: String) :
+ *     VersionedKompleToolConfigurator(name) {
+ *
+ *     override fun supportHost(host: Host): Boolean = host.architecture == Architecture.X64
+ *
+ *     override fun Extension.configure(project: Project) {
+ *         version.convention("1.12.1")
+ *     }
+ *
+ *     override fun DownloadTaskRegistrationScope<Extension>.registerDownloadTask(): TaskProvider<*> =
+ *         url(extension.version.map { "https://example.com/ninja-$it.zip" })
+ *
+ *     override fun IntegrityTaskRegistrationScope<Extension>.registerIntegrityTask(): TaskProvider<*> =
+ *         checksum(extension.checksum, DigestAlgorithm.SHA_256)
+ * }
+ * ```
  */
 public abstract class VersionedKompleToolConfigurator(toolName: String) :
     DefaultKompleToolConfigurator<VersionedKompleToolConfigurator.Extension>(toolName) {
@@ -40,7 +57,7 @@ public abstract class VersionedKompleToolConfigurator(toolName: String) :
     }
 
     /**
-     * Configures the [Extension] with defaults values.
+     * Sets the default values of the version and of the checksum. The [project] is the root one.
      */
     protected abstract fun Extension.configure(project: Project)
 
@@ -55,7 +72,7 @@ public abstract class VersionedKompleToolConfigurator(toolName: String) :
     ///////////////////////////////////////////////////////////////////////////
 
     /**
-     * Extension for tools that do not need a custom extension and accept a version.
+     * The options of such a tool: its version and its checksum.
      */
     public interface Extension :
         KompleToolExtension,

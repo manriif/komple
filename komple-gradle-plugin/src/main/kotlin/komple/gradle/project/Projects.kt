@@ -58,7 +58,7 @@ internal fun projectDerivedName(projectName: String, postfix: String): String {
 }
 
 /**
- * Registers a project task and applies default configuration.
+ * Registers a task of a native project, which has a tracker and shows in the group of the projects.
  */
 internal fun <T : Task> TaskContainer.registerProjectTask(
     name: String,
@@ -71,7 +71,7 @@ internal fun <T : Task> TaskContainer.registerProjectTask(
 }
 
 /**
- * Registers a project task and applies default configuration.
+ * Registers a task of a native project, which has a tracker and shows in the group of the projects.
  */
 internal inline fun <reified T : Task> TaskContainer.registerProjectTask(
     name: String,

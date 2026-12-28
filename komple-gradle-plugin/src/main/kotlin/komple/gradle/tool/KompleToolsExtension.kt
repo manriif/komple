@@ -24,6 +24,8 @@ package komple.gradle.tool
 import org.gradle.api.plugins.ExtensionAware
 
 /**
- * Configured tools from root plugin.
+ * The tools of the build. Each one is a property with its name in camel case, like
+ * `komple.tools.androidNdk` for `Android NDK`. A name of one word becomes lower case, like
+ * `komple.tools.cmake` for `CMake`.
  */
 public interface KompleToolsExtension : ExtensionAware

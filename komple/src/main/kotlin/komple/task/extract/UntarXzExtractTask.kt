@@ -33,19 +33,21 @@ import java.io.InputStream
 import java.net.URI
 
 /**
- * Task extracting files from a `.tar.xz` archive file.
+ * Extracts a `.tar.xz` archive. A tool registers it with [untarXz][komple.tool.task.untarXz].
  */
 @CacheableTask
 public abstract class UntarXzExtractTask : UnarchiveExtractTask() {
 
     /**
-     * Returns the archive file.
-     * Default to the single file present in [inputDirectory].
+     * Returns the archive. By default, it is the only file of [inputDirectory].
      */
     protected open fun getTarXzFile(inputDirectory: File): File = inputDirectory.singleFile
 
     final override fun ArchiveOperations.createTree(inputDirectory: File): FileTree =
         tarTree(XzResourceInternal(getTarXzFile(inputDirectory)))
+
+    override fun openTar(inputDirectory: File): InputStream =
+        XZInputStream(getTarXzFile(inputDirectory).inputStream())
 
     ///////////////////////////////////////////////////////////////////////////
     // Resources
@@ -62,7 +64,7 @@ public abstract class UntarXzExtractTask : UnarchiveExtractTask() {
 
         override fun getURI(): URI = file.toURI()
 
-        override fun getBaseName(): String = file.name.removeSuffix(".gz")
+        override fun getBaseName(): String = file.name.removeSuffix(".xz")
     }
 
     /**

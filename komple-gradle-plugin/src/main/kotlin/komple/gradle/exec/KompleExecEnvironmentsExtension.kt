@@ -24,6 +24,8 @@ package komple.gradle.exec
 import org.gradle.api.plugins.ExtensionAware
 
 /**
- * Configured exec environments from root plugin.
+ * The environments of the root project, as a module sees them. Each one is a property with its
+ * name, like `komple.execEnvironments.wasm`, of type
+ * [ExecEnvironment][komple.exec.ExecEnvironment].
  */
 public interface KompleExecEnvironmentsExtension : ExtensionAware

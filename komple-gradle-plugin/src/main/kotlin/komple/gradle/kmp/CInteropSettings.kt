@@ -25,32 +25,45 @@ import org.gradle.api.provider.ListProperty
 import org.gradle.api.tasks.TaskProvider
 
 /**
- * Configuration settings for Kotlin/Native [cinterop tool](https://kotlinlang.org/docs/native-c-interop.html).
+ * The options of the bindings that Kotlin/Native makes with its
+ * [cinterop tool](https://kotlinlang.org/docs/native-c-interop.html).
+ *
+ * ```kotlin
+ * kotlin {
+ *     komple.projects.sqlite.createLibrary(CLibraryType.Static, linuxX64()) {
+ *         excludedFunctions.add("sqlite3_win32_set_directory8")
+ *         noStringConversion.add("sqlite3_prepare_v2")
+ *         extraOpts("-Xccall-mode", "direct")
+ *     }
+ * }
+ * ```
  */
 public interface CInteropSettings {
 
     /**
-     * Provider of the task responsible to generate the interop def file.
+     * The task that writes the `.def` file, which tells the cinterop tool what to read. A build
+     * configures it to add a dependency, for example.
      */
     public val generateDefFileTaskProvider: TaskProvider<GenerateCInteropDefTask>
 
     /**
-     * Include functions of the given names in the generated bindings.
+     * The names of the functions to leave out of the bindings.
      */
     public val excludedFunctions: ListProperty<String>
 
     /**
-     * Include functions of the given names in the generated bindings.
+     * The names of the functions whose `const char*` parameters stay pointers. Kotlin turns those
+     * of the other functions into a `String`.
      */
     public val noStringConversion: ListProperty<String>
 
     /**
-     * Adds additional options that are passed to the cinterop tool.
+     * Adds options of the cinterop tool, like `-Xccall-mode`, which Kotlin has from 2.3.20 on.
      */
     public fun extraOpts(vararg values: Any)
 
     /**
-     * Adds additional options that are passed to the cinterop tool.
+     * Adds options of the cinterop tool, like `-Xccall-mode`, which Kotlin has from 2.3.20 on.
      */
     public fun extraOpts(values: List<Any>)
 }

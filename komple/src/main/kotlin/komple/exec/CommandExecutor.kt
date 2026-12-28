@@ -27,12 +27,24 @@ import java.io.File
 import java.io.Serializable
 
 /**
- * Gives access to command execution in an environment where registered tools are available.
+ * Runs commands in an environment, so that they find its tools. A [KompleExecTask] creates one with
+ * `newCommandExecutor()`.
+ *
+ * Each call starts a shell of its own. A variable that a command sets, or a folder that it moves
+ * to, is gone for the next call.
  */
 public interface CommandExecutor {
 
     /**
-     * Executes the [command], in an environment configured by registered tools.
+     * Runs [command] and waits for its end. What it prints goes to the output of the build.
+     *
+     * The commands that prepare the environment run first, in the same shell. When one of them
+     * fails, [command] does not run, and the call fails. Only what follows a `;` in a text still
+     * runs.
+     *
+     * @param workingDirectory the folder to run in. By default, it is the one of the Gradle
+     * project.
+     * @return the result of the process, which succeeded. The call fails otherwise.
      */
     @IgnorableReturnValue
     public fun execute(
@@ -41,8 +53,12 @@ public interface CommandExecutor {
     ): ExecResult
 
     /**
-     * Executes the [command], in an environment configured by registered tools and returns the
-     * output.
+     * Runs [command] like [execute], and returns what it prints, without the spaces and the line
+     * breaks of the end. What the commands of the environment print is there too. The errors still
+     * go to the output of the build.
+     *
+     * @param workingDirectory the folder to run in. By default, it is the one of the Gradle
+     * project.
      */
     @IgnorableReturnValue
     public fun executeWithOutput(
@@ -55,12 +71,17 @@ public interface CommandExecutor {
     ///////////////////////////////////////////////////////////////////////////
 
     /**
-     * Factory for instantiating [CommandExecutor].
+     * Creates executors in a place that cannot have the environment itself, like a worker of
+     * Gradle.
+     *
+     * A task gets it from [ExecEnvironment.createCommandExecutorFactory], and hands it to the
+     * worker with its parameters.
      */
     public interface Factory : Serializable {
 
         /**
-         * Creates a new instance of [CommandExecutor] wrapping [execOperations].
+         * Returns an executor that starts its processes with [execOperations], which Gradle injects
+         * into a task or into a work action.
          */
         public fun create(execOperations: ExecOperations): CommandExecutor
     }
@@ -71,7 +92,14 @@ public interface CommandExecutor {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Executes the command built from [args], in an environment configured by registered tools.
+ * Runs the command made of [args], as [CommandExecutor.execute] does. [Command] tells how the shell
+ * reads them.
+ *
+ * ```kotlin
+ * executor.execute("cmake", "--build", buildDirectory, "--parallel")
+ * ```
+ *
+ * @param workingDirectory the folder to run in. By default, it is the one of the Gradle project.
  */
 @IgnorableReturnValue
 public fun CommandExecutor.execute(
@@ -82,8 +110,14 @@ public fun CommandExecutor.execute(
 }
 
 /**
- * Executes the command built from [args], in an environment configured by registered tools and
- * returns the output.
+ * Runs the command made of [args], and returns what it prints, as
+ * [CommandExecutor.executeWithOutput] does. [Command] tells how the shell reads them.
+ *
+ * ```kotlin
+ * val version = executor.executeWithOutput("cmake", "--version")
+ * ```
+ *
+ * @param workingDirectory the folder to run in. By default, it is the one of the Gradle project.
  */
 @IgnorableReturnValue
 public fun CommandExecutor.executeWithOutput(

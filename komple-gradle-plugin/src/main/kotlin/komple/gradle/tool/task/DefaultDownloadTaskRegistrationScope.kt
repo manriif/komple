@@ -22,14 +22,13 @@
 package komple.gradle.tool.task
 
 import komple.gradle.kompleToolsDownloadsDirectory
-import komple.gradle.problem.KompleUnsupportedOperationProblemId
 import komple.gradle.tool.KompleToolConfigContext
 import komple.tool.extension.KompleToolExtension
 import komple.tool.task.DownloadTaskContext
 import komple.tool.task.DownloadTaskRegistrationScope
+import org.gradle.api.DefaultTask
 import org.gradle.api.Task
 import org.gradle.api.tasks.TaskProvider
-import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
@@ -53,17 +52,18 @@ internal class DefaultDownloadTaskRegistrationScope<Extension : KompleToolExtens
         configure(
             DefaultDownloadTaskContext(
                 tracker = tracker,
-                outputDirectory = project.gradle.kompleToolsDownloadsDirectory.dir(toolNameCompat),
+                outputDirectory = project.kompleToolsDownloadsDirectory.dir(toolNameCompat),
                 execEnvironmentProvider = context.execEnvironmentProvider,
                 host = context.host,
             )
         )
     }
 
-    override fun skip(): TaskProvider<*> = registerProblemTask {
-        id = KompleUnsupportedOperationProblemId
-        message = "Unsupported operation"
-        details = "The tool $toolName does not download content"
-        solution = "Do not run this task"
+    override fun skip(): TaskProvider<*> = registerToolTask(DefaultTask::class, false) {
+        description = "Do nothing, since the $toolName tool has no download."
+        outputs.dir(project.kompleToolsDownloadsDirectory.dir(toolNameCompat))
+
+        // Gradle only creates the directory for a task that has an action
+        doLast {}
     }
 }

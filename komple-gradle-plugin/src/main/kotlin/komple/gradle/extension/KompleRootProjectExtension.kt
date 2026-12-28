@@ -28,13 +28,10 @@ import komple.exec.CommandInterpreter
 import komple.exec.ExtendableExecEnvironment
 import komple.gradle.exec.DefaultExecEnvironment
 import komple.gradle.platform.currentHost
-import komple.gradle.project.ProjectConfiguratorFactory
-import komple.gradle.tool.DefaultKompleTool
 import komple.gradle.tool.KompleToolsExtension
 import komple.platform.Host
 import komple.project.KompleProject
 import komple.tool.configurator.KompleToolConfigurator
-import org.gradle.api.DomainObjectSet
 import org.gradle.api.ExtensiblePolymorphicDomainObjectContainer
 import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.NamedDomainObjectProvider
@@ -49,10 +46,39 @@ import javax.inject.Inject
 import kotlin.reflect.KClass
 
 /**
- * Komple extension for the root project.
- * The extension is designed for tools and projects declaration.
+ * The `komple { }` block of the root project. It declares what the modules use: the tools, the
+ * environments and the native projects.
+ *
+ * ```kotlin
+ * komple {
+ *     // The options of a tool, in the block that its plugin adds
+ *     zig {
+ *         compilationParams {
+ *             linuxGlibcVersionMin = "2.28"
+ *         }
+ *     }
+ *
+ *     tools {
+ *         // Installs CMake first, and the installation of WABT finds it
+ *         wabt dependsOn cmake
+ *     }
+ *
+ *     execEnvironments {
+ *         register("wasm") {
+ *             addEnvironments(tools.emscripten, tools.wabt)
+ *         }
+ *     }
+ *
+ *     projects {
+ *         register<CProject>("sqlite") {
+ *             headerFile = file("sqlite/sqlite3.h")
+ *             sourceFiles.from(file("sqlite/sqlite3.c"))
+ *         }
+ *     }
+ * }
+ * ```
  */
-public abstract class KompleRootProjectExtension @Inject @Suppress("UnstableApiUsage") constructor(
+public abstract class KompleRootProjectExtension @Inject @Suppress("UnstableApiUsage") internal constructor(
     private val objects: ObjectFactory,
     internal val problems: Problems
 ) : KompleExtension,
@@ -62,8 +88,8 @@ public abstract class KompleRootProjectExtension @Inject @Suppress("UnstableApiU
     override val host: Host = currentHost()
 
     /**
-     * The interpreter to use for command execution.
-     * Default to [Bash].
+     * The shell that runs the commands of the whole build. By default, it is [Bash] on macOS and
+     * Linux, and [Cmd] on Windows. A choice that depends on the system reads [host].
      */
     public abstract val commandInterpreter: Property<CommandInterpreter>
 
@@ -73,7 +99,16 @@ public abstract class KompleRootProjectExtension @Inject @Suppress("UnstableApiU
     internal abstract val defaultExecEnvironments: NamedDomainObjectContainer<DefaultExecEnvironment>
 
     /**
-     * Execution environments.
+     * The environments that the build names. Each module finds them in its own
+     * `komple.execEnvironments`.
+     *
+     * ```kotlin
+     * execEnvironments {
+     *     register("wasm") {
+     *         addEnvironments(tools.emscripten, tools.wabt)
+     *     }
+     * }
+     * ```
      */
     public val execEnvironments: NamedDomainObjectContainer<out ExtendableExecEnvironment>
         get() = defaultExecEnvironments
@@ -84,12 +119,11 @@ public abstract class KompleRootProjectExtension @Inject @Suppress("UnstableApiU
     internal abstract val extensibleProjects: ExtensiblePolymorphicDomainObjectContainer<KompleProject>
 
     /**
-     * Registered project configurators.
-     */
-    internal abstract val projectConfiguratorFactories: DomainObjectSet<ProjectConfiguratorFactory<*>>
-
-    /**
-     * Komple projects.
+     * The native projects of the build, each registered as a [CProject][komple.project.c.CProject]
+     * or as a [CppProject][komple.project.cpp.CppProject].
+     *
+     * Each module finds them in its own `komple.projects`, where it compiles their libraries. The
+     * root project only declares them.
      */
     public val projects: PolymorphicDomainObjectContainer<KompleProject>
         get() = extensibleProjects
@@ -98,11 +132,6 @@ public abstract class KompleRootProjectExtension @Inject @Suppress("UnstableApiU
      * Registered tool configurators.
      */
     internal abstract val toolConfigurators: ExtensiblePolymorphicDomainObjectContainer<KompleToolConfigurator<*>>
-
-    /**
-     * Configured tools.
-     */
-    internal abstract val configuredTools: DomainObjectSet<DefaultKompleTool<*>>
 
     override val tools: KompleToolsExtension =
         extensions.create("tools", KompleToolsExtension::class)

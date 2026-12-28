@@ -24,12 +24,13 @@ package komple.gradle.extension
 import komple.gradle.tool.KompleToolsExtension
 
 /**
- * Base for Komple extensions.
+ * What the `komple { }` block has in every project.
  */
 public interface KompleExtension {
 
     /**
-     * Registered tools.
+     * The tools of the build. Each one is a property with its name in camel case, like
+     * `tools.androidNdk`. A name of one word becomes lower case, like `tools.cmake` for `CMake`.
      */
     public val tools: KompleToolsExtension
 }

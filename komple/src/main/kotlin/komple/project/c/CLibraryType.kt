@@ -22,9 +22,17 @@
 package komple.project.c
 
 /**
- * Type of library to generate.
+ * How the programs use a library.
  */
 public enum class CLibraryType {
+
+    /**
+     * A library that a program loads when it runs, like `libdemo.so`.
+     */
     Shared,
+
+    /**
+     * A library that the linker copies into the program, like `libdemo.a`.
+     */
     Static,
 }

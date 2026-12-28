@@ -22,17 +22,18 @@
 package komple.exec
 
 /**
- * Represents a command line, ready to execute.
+ * A process to start: an executable and its arguments, like `bash`, `-c` and `make -j4`. A
+ * [CommandInterpreter] makes it from a [Command].
  */
 public interface CommandLine {
 
     /**
-     * Returns all the command arguments.
+     * The executable, then its arguments.
      */
     public val args: Array<String>
 
     /**
-     * Returns the command as a string.
+     * Returns the executable and its arguments as a text, for a message.
      */
     public override fun toString(): String
 }

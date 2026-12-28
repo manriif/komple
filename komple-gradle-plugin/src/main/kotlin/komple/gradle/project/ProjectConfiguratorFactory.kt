@@ -23,6 +23,7 @@ package komple.gradle.project
 
 import komple.gradle.tool.DefaultKompleTool
 import komple.project.ProjectConfigurator
+import org.gradle.api.Project
 import kotlin.reflect.KClass
 
 /**
@@ -38,7 +39,12 @@ internal interface ProjectConfiguratorFactory<Extension : KompleProjectExtension
     /**
      * [KClass] of [Extension].
      */
-    val extensionType: KClass<out Extension>
+    val extensionType: KClass<Extension>
+
+    /**
+     * Returns the extension that gives [project] access to [kProject].
+     */
+    fun createExtension(project: Project): Extension
 
     /**
      * Returns a new [ProjectConfigurator].

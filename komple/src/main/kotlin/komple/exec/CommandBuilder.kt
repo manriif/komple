@@ -22,111 +22,143 @@
 package komple.exec
 
 /**
- * Fluent builder for composing shell-style command chains.
+ * Adds commands to a chain. It is the receiver of the block of `Command(…) { }`.
  *
- * Operator mapping:
- *  - pipe        → `|`
- *  - pipeAll     → `|&`
- *  - then        → `&&`
- *  - otherwise   → `||`
+ * Each function writes an operator of the shell, then a command. Only [append] writes no operator.
  *
- * Arguments are accepted as `Any` and are converted to strings by the implementation when
- * constructing the command line.
+ * ```kotlin
+ * // cat names.txt | sort && echo done || echo failed
+ * Command("cat", "names.txt") {
+ *     pipe("sort")
+ *     then("echo", "done")
+ *     otherwise("echo", "failed")
+ * }
+ * ```
+ *
+ * `bash` and `zsh` run the chain from left to right, while `cmd` takes `&&` before `||`. A pipe
+ * only reads the command right before it, not the whole chain, and hides its failure.
+ *
+ * [Command] tells how the shell reads the arguments.
  */
 public interface CommandBuilder {
 
     /**
-     * Adds [args] to the end of current arguments.
+     * Adds [args] to the last command, without any operator.
      */
     @IgnorableReturnValue
     public fun append(vararg args: Any): CommandBuilder
 
     /**
-     * Adds [args] to the end of current arguments.
+     * Adds [args] to the last command, without any operator.
      */
     @IgnorableReturnValue
     public fun append(args: Iterable<Any>): CommandBuilder
 
     /**
-     * Adds [command] to the end of current arguments.
+     * Adds the arguments of [command] to the last command, without any operator. After `env A=1`,
+     * the command `make` gives `env A=1 make`.
      */
     @IgnorableReturnValue
     public fun append(command: Command): CommandBuilder
 
     /**
-     * `|` — pipe stdout to the given command.
+     * Adds `|`, then the command made of [args], which reads the output of the command before it.
+     *
+     * A failure of the command before it does not stop the chain, since the shell only keeps the
+     * result of the last command of a pipe.
      */
     @IgnorableReturnValue
     public fun pipe(vararg args: Any): CommandBuilder
 
     /**
-     * `|` — pipe stdout to the given command.
+     * Adds `|`, then the command made of [args], which reads the output of the command before it.
+     *
+     * A failure of the command before it does not stop the chain, since the shell only keeps the
+     * result of the last command of a pipe.
      */
     @IgnorableReturnValue
     public fun pipe(args: Iterable<Any>): CommandBuilder
 
     /**
-     * `|` — pipe stdout to the given command.
+     * Adds `|`, then [command], which reads the output of the command before it. A chain stays in
+     * one piece.
+     *
+     * A failure of the command before it does not stop the chain, since the shell only keeps the
+     * result of the last command of a pipe.
      */
     @IgnorableReturnValue
     public fun pipe(command: Command): CommandBuilder
 
     /**
-     * `|&` — pipe stdout and stderr to the given command.
+     * Adds `2>&1 |`, then the command made of [args], which reads the output and the errors of the
+     * command before it.
+     *
+     * A failure of the command before it does not stop the chain, since the shell only keeps the
+     * result of the last command of a pipe.
      */
     @IgnorableReturnValue
     public fun pipeAll(vararg args: Any): CommandBuilder
 
     /**
-     * `|&` — pipe stdout and stderr to the given command.
+     * Adds `2>&1 |`, then the command made of [args], which reads the output and the errors of the
+     * command before it.
+     *
+     * A failure of the command before it does not stop the chain, since the shell only keeps the
+     * result of the last command of a pipe.
      */
     @IgnorableReturnValue
     public fun pipeAll(args: Iterable<Any>): CommandBuilder
 
     /**
-     * `|&` — pipe stdout and stderr to the given command.
+     * Adds `2>&1 |`, then [command], which reads the output and the errors of the command before
+     * it. A chain stays in one piece.
+     *
+     * A failure of the command before it does not stop the chain, since the shell only keeps the
+     * result of the last command of a pipe.
      */
     @IgnorableReturnValue
     public fun pipeAll(command: Command): CommandBuilder
 
     /**
-     * `&&` — execute only if the previous command succeeds.
+     * Adds `&&`, then the command made of [args], which only runs when what comes before succeeds.
      */
     @IgnorableReturnValue
     public fun then(vararg args: Any): CommandBuilder
 
     /**
-     * `&&` — execute only if the previous command succeeds.
+     * Adds `&&`, then the command made of [args], which only runs when what comes before succeeds.
      */
     @IgnorableReturnValue
     public fun then(args: Iterable<Any>): CommandBuilder
 
     /**
-     * `&&` — execute only if the previous command succeeds.
+     * Adds `&&`, then [command], which only runs when what comes before succeeds. A chain stays in
+     * one piece.
      */
     @IgnorableReturnValue
     public fun then(command: Command): CommandBuilder
 
     /**
-     * `||` — execute only if the previous command fails.
+     * Adds `||`, then the command made of [args], which only runs when what comes before fails.
      */
     @IgnorableReturnValue
     public fun otherwise(vararg args: Any): CommandBuilder
 
     /**
-     * `||` — execute only if the previous command fails.
+     * Adds `||`, then the command made of [args], which only runs when what comes before fails.
      */
     @IgnorableReturnValue
     public fun otherwise(args: Iterable<Any>): CommandBuilder
 
     /**
-     * `||` — execute only if the previous command fails.
+     * Adds `||`, then [command], which only runs when what comes before fails. A chain stays in one
+     * piece.
      */
     @IgnorableReturnValue
     public fun otherwise(command: Command): CommandBuilder
 
     /**
-     * Build the command.
+     * Returns the chain. What the builder adds afterwards does not change it.
      */
     public fun build(): Command
 }
@@ -136,12 +168,15 @@ public interface CommandBuilder {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Returns a new [CommandBuilder] initialized with [args].
+ * Returns a builder that starts with the command made of [args], with the executable first. It
+ * serves where the block of `Command(…) { }` does not fit.
+ *
+ * @throws IllegalStateException if [args] is empty
  */
 public fun CommandBuilder(vararg args: Any): CommandBuilder {
     check(args.isNotEmpty()) {
         "At least one argument is expected for a command"
     }
 
-    return ShellCommandBuilder(args)
+    return ShellCommandBuilder(args.asIterable())
 }

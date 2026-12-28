@@ -24,12 +24,12 @@ package komple.tool.task
 import org.gradle.api.file.Directory
 
 /**
- * Context for tool file(s) downloading.
+ * What the task of a download receives.
  */
 public interface DownloadTaskContext : OutputToolTaskContext {
 
     /**
-     * Directory where downloaded file(s) must be written to.
+     * The folder to download the files to, `.komple/downloads/<tool>`.
      */
     override val outputDirectory: Directory
 }

@@ -24,6 +24,7 @@ package komple.gradle.exec
 import komple.exec.CommandExecutor
 import komple.exec.CommandInterpreter
 import komple.exec.ExtendableExecEnvironment
+import komple.exec.ShellEnvironment
 import org.gradle.api.Named
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Internal
@@ -38,7 +39,7 @@ internal abstract class DefaultExecEnvironment
     Named {
 
     /**
-     * Interpreter that interpret tool commands.
+     * Shell that runs the commands.
      */
     @get:Internal
     abstract val commandInterpreter: Property<CommandInterpreter>
@@ -49,9 +50,7 @@ internal abstract class DefaultExecEnvironment
     }
 
     override fun createCommandExecutorFactory(): CommandExecutor.Factory {
-        val environments = shellEnvironments.get().toMutableList().apply {
-            add(this@DefaultExecEnvironment)
-        }
+        val environments = flatten()
 
         val parameters = DefaultCommandExecutor.Parameters(
             interpreter = commandInterpreter.get(),
@@ -64,4 +63,16 @@ internal abstract class DefaultExecEnvironment
 
         return DefaultCommandExecutor.Factory(parameters)
     }
+}
+
+///////////////////////////////////////////////////////////////////////////
+// Extensions
+///////////////////////////////////////////////////////////////////////////
+
+/**
+ * Returns the environments that `this` one extends, at any depth, followed by itself.
+ */
+private fun ShellEnvironment.flatten(): List<ShellEnvironment> = when (this) {
+    is ExtendableExecEnvironment -> shellEnvironments.get().flatMap { it.flatten() } + this
+    else -> listOf(this)
 }

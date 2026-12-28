@@ -26,12 +26,21 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
+import org.gradle.work.DisableCachingByDefault
 
 /**
- * Base for extraction task.
+ * The base of a task that extracts the downloaded files of a tool. The usual formats have a task
+ * that is ready, like [UnzipExtractTask] and [UntarGzipExtractTask].
+ *
+ * Extend this class for the other cases, and register it with [extract][komple.tool.task.extract].
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class ExtractTask : OutputToolTask() {
 
+    /**
+     * The folder of the downloaded files. The functions of the step, like `extract`, set it. Behind
+     * `register`, `tool` or `outputTool`, the task sets it from the context.
+     */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     public abstract val inputDirectory: DirectoryProperty

@@ -1,5 +1,3 @@
-import org.gradle.plugin.compatibility.compatibility
-
 /**
  * Copyright (C) 2026 Maanrifa Bacar Ali
  *
@@ -21,33 +19,17 @@ import org.gradle.plugin.compatibility.compatibility
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+
 plugins {
     `java-gradle-plugin`
-    com.gradle.`plugin-publish`
-    id("conventions-gradle")
+    id("conventions-tested")
 }
 
 dependencies {
-    api(project(":${projectNamespace.replace('.', '-')}"))
+    api(project(":komple"))
 }
 
-gradlePlugin {
-    website = projectWebsite
-    vcsUrl = projectGitUrl
-
-    plugins {
-        create(toolName) {
-            id = toolPluginId
-            implementationClass = localPluginClass
-            displayName = localName
-            description = localDescription
-            tags = localTags.split(',')
-
-            compatibility {
-                features {
-                    configurationCache = true
-                }
-            }
-        }
-    }
+extensions.configure<KotlinJvmProjectExtension> {
+    compilerOptions.optIn.add("komple.KompleInternalApi")
 }

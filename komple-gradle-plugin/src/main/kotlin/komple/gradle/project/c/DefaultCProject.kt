@@ -55,7 +55,8 @@ internal abstract class DefaultCProject @Inject constructor(projectName: String)
         platform: Platform,
         configure: Action<MutableMap<String, String>>
     ) {
-        val map = mutableMapOf<String, String>()
+        val map = platformDefinitions.getting(platform).getOrElse(emptyMap()).toMutableMap()
+
         configure.execute(map)
         platformDefinitions.put(platform, map.toMap())
     }
@@ -68,17 +69,24 @@ internal abstract class DefaultCProject @Inject constructor(projectName: String)
             .map { entries -> entries.map { "-D${it.key}=${it.value}" } }
     }
 
-    private fun list(configure: Action<MutableList<String>>): List<String> {
-        val list = mutableListOf<String>()
-        configure.execute(list)
-        return list.toList()
+    /**
+     * Runs [configure] on the options that `this` property already holds for [platform].
+     */
+    private fun MapProperty<Platform, List<String>>.addOptions(
+        platform: Platform,
+        configure: Action<MutableList<String>>
+    ) {
+        val options = getting(platform).getOrElse(emptyList()).toMutableList()
+
+        configure.execute(options)
+        put(platform, options.toList())
     }
 
     override fun compilerOptions(
         platform: Platform,
         configure: Action<MutableList<String>>
     ) {
-        platformCompilerOptions.put(platform, list(configure))
+        platformCompilerOptions.addOptions(platform, configure)
     }
 
     /**
@@ -93,7 +101,7 @@ internal abstract class DefaultCProject @Inject constructor(projectName: String)
         platform: Platform,
         configure: Action<MutableList<String>>
     ) {
-        platformLinkerOptions.put(platform, list(configure))
+        platformLinkerOptions.addOptions(platform, configure)
     }
 
     /**
@@ -113,7 +121,8 @@ internal abstract class DefaultCProject @Inject constructor(projectName: String)
 
     override fun optimization(platform: Platform): Provider<String> {
         return platformOptimizations
-            .zip(optimization) { platforms, default -> platforms[platform] ?: default }
+            .getting(platform)
+            .orElse(optimization)
             .map { "-O${it.value}" }
     }
 }
@@ -127,6 +136,7 @@ internal abstract class DefaultCProject @Inject constructor(projectName: String)
  */
 @Suppress("UnstableApiUsage")
 internal fun DefaultCProject.configureConventions(project: Project) {
+    libraryName.convention(name)
     headerFile.convention(project.provider { error("Main header file was not set") })
     headerFilters.convention(headerFile)
 }

@@ -31,24 +31,28 @@ import java.io.File
 import java.io.FileNotFoundException
 
 /**
- * Returns the single file present in this directory.
+ * The only file of this folder. The folders inside do not count.
+ *
+ * @throws FileNotFoundException if there is no file, or several ones
  */
 public val File.singleFile: File
     get() = listFiles()
         ?.singleOrNull(File::isFile)
-        ?: throw FileNotFoundException(
-            "Either the file is not a directory or it contains no file, more than one file " +
-                    "or the only present file is a directory"
-        )
+        ?: throw FileNotFoundException("Expected a directory with a single file at $this")
 
 /**
- * Returns a [Provider] resolving the single file present in the resolved directory.
+ * The only file of this folder. The folders inside do not count. The provider fails when there is
+ * no file, or several ones.
+ *
+ * Read it in the action of a task. As an input, the configuration cache would look for the file
+ * before the task that writes it.
  */
 public val Provider<Directory>.singleFile: Provider<RegularFile>
     get() = map { it.file(it.asFile.singleFile.name) }
 
 /**
- * Deletes [directory] and its content and returns the [File] to the [directory].
+ * Empties [directory], creates it when it is missing, and returns it. A task calls it before it
+ * writes its files.
  */
 public fun FileSystemOperations.clearAndGetAsFile(directory: Provider<Directory>): File {
     return directory.get().asFile.also { directory ->
@@ -58,7 +62,8 @@ public fun FileSystemOperations.clearAndGetAsFile(directory: Provider<Directory>
 }
 
 /**
- * Disables caching for the task provided by [provider].
+ * Keeps the outputs of a task out of the build cache of Gradle, and returns [provider]. It is for a
+ * step whose files are too large to be copied there, like those of the Android NDK.
  */
 public fun noCache(provider: TaskProvider<out Task>): TaskProvider<*> {
     provider.configure {
@@ -69,7 +74,15 @@ public fun noCache(provider: TaskProvider<out Task>): TaskProvider<*> {
 }
 
 /**
- * Disables caching for the task provided by [provider].
+ * Keeps the outputs of a task out of the build cache of Gradle, for a task that [provider]
+ * registers with the members of this object.
+ *
+ * ```kotlin
+ * extension.noCache {
+ *     // `version` is a property of `extension`
+ *     url(version.map { "https://example.com/demo-$it.zip" })
+ * }
+ * ```
  */
 public inline fun <R> R.noCache(
     provider: R.() -> TaskProvider<*>

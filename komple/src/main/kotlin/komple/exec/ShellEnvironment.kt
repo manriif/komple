@@ -24,28 +24,41 @@ package komple.exec
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.tasks.Input
-import org.gradle.api.tasks.Internal
 
 /**
- * Holds components for populating a shell.
+ * What a command finds in its shell: tools on its `PATH`, environment variables, and commands that
+ * prepare the shell. Each tool brings its own.
+ *
+ * An [ExtendableExecEnvironment] brings several of them together. It only shows its own values
+ * here, not theirs.
  */
 public interface ShellEnvironment {
 
     /**
-     * Commands that should be executed before the main command.
+     * The commands that run before the one of the task, in the same shell and in this order.
      */
-    @get:Internal
+    @get:Input
     public val commands: ListProperty<Command>
 
     /**
-     * Paths to executables.
+     * The folders to add to the `PATH`. They come before those of the machine, and the last one
+     * comes first.
      */
     @get:Input
     public val paths: ListProperty<String>
 
     /**
-     * Environment variables.
+     * The environment variables to set, by name. They replace those of the machine.
      */
     @get:Input
     public val variables: MapProperty<String, String>
+
+    /**
+     * The versions of the tools of this environment, by name of the tool.
+     *
+     * A tool keeps its folder when its version changes. Its version makes the tasks that use it run
+     * again.
+     */
+    @get:Input
+    public val toolVersions: MapProperty<String, String>
 }

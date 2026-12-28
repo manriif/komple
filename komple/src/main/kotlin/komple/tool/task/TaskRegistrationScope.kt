@@ -33,29 +33,35 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Base scope for task registration.
+ * What the scopes of the four steps of a tool share.
  */
 public interface TaskRegistrationScope<Extension : KompleToolExtension, Context : ToolTaskContext> :
     HasExtension<Extension>,
     HasHost {
 
     /**
-     * Name of the tool.
+     * The name that the plugin of the tool registered, like `Android NDK`.
      */
     public val toolName: String
 
     /**
-     * Name of the tool for maximum compatibility with file systems for example.
+     * The name of the tool in the paths, like `android-ndk`.
      */
     public val toolNameCompat: String
 
     /**
-     * Returns the project's [ProviderFactory].
+     * Creates providers, for a value that does not come from the options of the tool. Like [host],
+     * read it before a lambda that runs later.
      */
     public val providers: ProviderFactory
 
     /**
-     * Registers a task of type [T], [configure]s it and returns it.
+     * Registers the task of the step, of type [klass], and returns it.
+     *
+     * @param cacheable `true` to put its files into the build cache of Gradle. Otherwise, the
+     * `@CacheableTask` of [klass] decides.
+     * @param configure configures the task when the build needs it. The context gives the folders
+     * and the environment of the step.
      */
     public fun <T : Task> register(
         klass: KClass<T>,
@@ -64,12 +70,14 @@ public interface TaskRegistrationScope<Extension : KompleToolExtension, Context 
     ): TaskProvider<T>
 
     /**
-     * Returns a task that skips the operation.
+     * Says that the tool does not have this step. The next one works on the files of the step
+     * before.
      */
     public fun skip(): TaskProvider<*>
 
     /**
-     * Returns a task that always fails when executed.
+     * Registers a task that fails and says that the machine is not supported. It is for a case that
+     * `supportHost` does not see, in the middle of a `when`.
      */
     public fun unsupported(): TaskProvider<*>
 }
@@ -79,7 +87,12 @@ public interface TaskRegistrationScope<Extension : KompleToolExtension, Context 
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Registers a task of type [T], [configure]s it and returns that registered task.
+ * Registers the task of the step, of type [T], and returns it.
+ *
+ * @param cacheable `true` to put its files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
+ * @param configure configures the task when the build needs it. The context gives the folders and
+ * the environment of the step.
  */
 public inline fun <reified T: Task, C : ToolTaskContext> TaskRegistrationScope<*, C>.register(
     cacheable: Boolean = false,
@@ -91,9 +104,13 @@ public inline fun <reified T: Task, C : ToolTaskContext> TaskRegistrationScope<*
 )
 
 /**
- * Registers a task of type [T] subclass of [ToolTask] and [configure]s it.
+ * Registers the task of the step, of type [T], and returns it. Its environment is set before
+ * [configure] runs.
  *
- * The [ToolTask.execEnvironment] is configured before [configure] is invoked.
+ * Each step has a function that sets more, like [install].
+ *
+ * @param cacheable `true` to put its files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : ToolTask, C : ToolTaskContext> TaskRegistrationScope<*, C>.tool(
     cacheable: Boolean = false,
@@ -104,10 +121,14 @@ public inline fun <reified T : ToolTask, C : ToolTaskContext> TaskRegistrationSc
 }
 
 /**
- * Registers a task of type [T] subclass of [ToolTask] and [configure]s it.
+ * Registers the task of the step, of type [T], and returns it. Its environment, its tracker and its
+ * [outputDirectory][OutputToolTask.outputDirectory] are set before [configure] runs. The tracker is
+ * off.
  *
- * The [OutputToolTask.execEnvironment], [OutputToolTask.tracker] and
- * [OutputToolTask.outputDirectory] properties are configured before [configure] is invoked.
+ * Each step has a function that sets more, like [install].
+ *
+ * @param cacheable `true` to put its files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : OutputToolTask, C : OutputToolTaskContext> TaskRegistrationScope<*, C>.outputTool(
     cacheable: Boolean = false,

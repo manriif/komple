@@ -22,6 +22,12 @@
 package komple.tool.extension
 
 /**
- * Base for the extension of a tool.
+ * The options of a tool, which the root project sets in the block of the tool.
+ *
+ * Extend it for each tool. [HasVersionSupport] and [HasChecksumSupport] bring the usual options.
+ *
+ * ```kotlin
+ * interface NinjaExtension : KompleToolExtension, HasVersionSupport, HasChecksumSupport
+ * ```
  */
 public interface KompleToolExtension

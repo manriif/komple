@@ -52,17 +52,17 @@ internal class DefaultCommandExecutor(
         parameters.variables.forEach(::environment)
 
         if (parameters.paths.isNotEmpty()) {
-            val path = parameters.paths.fold(System.getenv(PATH)) { left, right ->
-                "$right${File.pathSeparator}$left"
-            }
+            // Windows calls it `Path`, and ignores the case. A second variable could hide this one.
+            val name = environment.keys
+                .firstOrNull { it.equals(PATH, ignoreCase = File.separatorChar == '\\') }
+                ?: PATH
 
-            environment(PATH, path)
+            val paths = parameters.paths.asReversed() + listOfNotNull(environment[name])
+            environment(name, paths.joinToString(File.pathSeparator))
         }
 
-        val command = if (parameters.commands.isEmpty()) mainCommand else {
-            parameters.commands.fold(mainCommand) { left, right ->
-                right.toBuilder().then(left).build()
-            }
+        val command = (parameters.commands + mainCommand).reduce { command, next ->
+            command.toBuilder().then(next).build()
         }
 
         command(line = command.interpret(parameters.interpreter))

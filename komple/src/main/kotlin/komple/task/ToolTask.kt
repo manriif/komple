@@ -27,24 +27,42 @@ import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.OutputDirectory
+import org.gradle.work.DisableCachingByDefault
 import javax.inject.Inject
 
 /**
- * Base for tool task.
+ * The base of the tasks that install a tool. Extend the class of a step instead, like
+ * [DownloadTask][komple.task.download.DownloadTask] or
+ * [InstallTask][komple.task.install.InstallTask].
+ *
+ * Its environment holds the tools that this one depends on.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class ToolTask : KompleExecTask()
 
 /**
- * Base for tool task that produces output.
+ * The base of the steps that write files: the download, the extraction and the installation.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class OutputToolTask : ToolTask() {
 
+    /**
+     * Copies and deletes files.
+     */
     @get:Inject
     protected abstract val fileOperations: FileSystemOperations
 
+    /**
+     * Tells whether the step has something to do. The functions of a step, like `install`, set it.
+     * Behind `register` or `tool`, the task sets it from the context.
+     */
     @get:Internal
     public abstract val tracker: Property<TaskStateTracker>
 
+    /**
+     * The folder to write to, where the next step finds its files. The functions of a step, like
+     * `install`, set it. Behind `register` or `tool`, the task sets it from the context.
+     */
     @get:OutputDirectory
     public abstract val outputDirectory: DirectoryProperty
 }

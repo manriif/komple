@@ -19,16 +19,13 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-@file:Suppress("UnstableApiUsage")
-
 package komple.gradle.project
 
 import komple.project.KompleProject
-import org.gradle.api.Project
 import org.gradle.api.tasks.Internal
 
 /**
- * Sealed set of Komple projects.
+ * Base for the implementations of [KompleProject].
  */
 internal abstract class DefaultKompleProject(@Internal private val projectName: String) :
     KompleProject {
@@ -37,11 +34,4 @@ internal abstract class DefaultKompleProject(@Internal private val projectName: 
     override fun getName(): String {
         return projectName
     }
-}
-
-/**
- * Configures the conventions values.
- */
-internal fun KompleProject.configureCommonConventions(project: Project) {
-    packageName.convention(project.provider { "No package name was provided" })
 }

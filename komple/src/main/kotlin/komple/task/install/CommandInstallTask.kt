@@ -25,18 +25,21 @@ import komple.exec.Command
 import komple.task.clearAndGetAsFile
 import komple.task.hasChanged
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 /**
- * Base for task configuring a tool using commandLine.
+ * The base of a task that installs a tool with a command, like `make`. An [InstallCommandProvider]
+ * is enough when the command only needs the folder.
+ *
+ * The task copies the extracted files into [outputDirectory], then runs the command there.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class CommandInstallTask : InstallTask() {
 
     /**
-     * Returns a command used to install the tool.
-     *
-     * The extracted content is first copied into [outputDirectory].
-     * The working directory is set to [outputDirectory] before the command gets executed.
+     * Returns the command that installs the tool. It runs in [outputDirectory], which holds a copy
+     * of the extracted files.
      */
     protected abstract fun buildCommand(outputDirectory: File): Command
 

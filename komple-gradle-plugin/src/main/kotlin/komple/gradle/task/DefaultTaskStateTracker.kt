@@ -21,10 +21,9 @@
  */
 package komple.gradle.task
 
-import komple.gradle.util.append
-import komple.gradle.util.xxHash64
+import komple.gradle.util.Hash
+import komple.gradle.util.hashOf
 import komple.task.TaskStateTracker
-import net.jpountz.xxhash.StreamingXXHash64
 import org.gradle.api.file.Directory
 import org.gradle.api.file.FileCollection
 import org.gradle.api.logging.Logger
@@ -56,30 +55,38 @@ internal class DefaultTaskStateTracker(
     private fun checksumFile(name: String): File = checksumDirectory.file(name).asFile
 
     /**
-     * Invokes [block] passing it a hasher and returns its result or `null` if hashing fails.
+     * Returns the hash of what [block] appends, or `null` if hashing fails.
      */
-    private inline fun computeChecksum(block: StreamingXXHash64.() -> Unit): String? = try {
-        xxHash64(block)
+    private inline fun computeChecksum(block: Hash.() -> Unit): String? = try {
+        hashOf(block)
     } catch (exception: Throwable) {
         logger.warn("Failed to compute checksum", exception)
         null
     }
 
     /**
-     * Appends [value] to this hasher.
+     * Appends [value] to this hash.
      */
-    private fun StreamingXXHash64.appendInputValue(value: Any?): Unit = when (value) {
+    private fun Hash.appendInputValue(value: Any?): Unit = when (value) {
         null -> append("null")
         is String -> append(value)
         is Enum<*> -> append(value.name)
         is Long, is Int, is Short, is Byte, is Double, is Float -> append(value.toString())
         is File -> append(value)
-        is FileCollection -> value.forEach(::append)
-        is Collection<*> -> value.forEach { appendInputValue(it) }
+        is FileCollection -> append(value)
 
-        is Map<*, *> -> value.forEach { (key, value) ->
-            appendInputValue(key)
-            appendInputValue(value)
+        is Collection<*> -> {
+            append(value.size.toString())
+            value.forEach { appendInputValue(it) }
+        }
+
+        is Map<*, *> -> {
+            append(value.size.toString())
+
+            value.forEach { (key, value) ->
+                appendInputValue(key)
+                appendInputValue(value)
+            }
         }
 
         is Serializable -> append(value)
@@ -99,7 +106,7 @@ internal class DefaultTaskStateTracker(
         }
 
         return computeChecksum {
-            files.forEach(::append)
+            append(files)
 
             properties.forEach { entry ->
                 append(entry.key)
@@ -125,6 +132,7 @@ internal class DefaultTaskStateTracker(
 
     /**
      * Returns whether the checksum supplied by [compute] differs from the one for [fileName].
+     * Without a checksum to compare, the state counts as changed.
      */
     private inline fun checksumChanged(
         fileName: String,
@@ -136,14 +144,14 @@ internal class DefaultTaskStateTracker(
             return true
         }
 
-        val newChecksum = compute() ?: return false
+        val newChecksum = compute() ?: return true
         val oldChecksum = file.readText()
 
         return newChecksum != oldChecksum
     }
 
     /**
-     * Returns whether the checksum supplied by [compute] differs from the one for [fileName].
+     * Writes the checksum supplied by [compute] to the file for [fileName].
      */
     private inline fun updateChecksum(
         fileName: String,
@@ -176,6 +184,12 @@ internal class DefaultTaskStateTracker(
 
     override fun hasOutputsChanged(): Boolean =
         !isOutputTrackingEnabled || checksumChanged(CHECKSUM_OUTPUTS, ::computeOutputsChecksum)
+
+    /**
+     * Returns whether the task can keep the files of its last run. Gradle asks at each build, so this
+     * does not read these files.
+     */
+    fun canKeepOutputs(): Boolean = !hasInputsChanged() && outputFiles.get().any(File::exists)
 
     /**
      * Computes the checksums of inputs and output files and writes them to the corresponding files.

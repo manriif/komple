@@ -1,0 +1,19 @@
+public abstract interface class komple/tool/andk/AndroidNdkChecksums {
+	public abstract fun getLinux ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMacos ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWindows ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/tool/andk/AndroidNdkExtension : komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+	public final fun getChecksums ()Lkomple/tool/andk/AndroidNdkChecksums;
+	public final fun getCompilationParams ()Lkomple/tool/andk/compile/AndroidNdkCompilationParams;
+}
+
+public final class komple/tool/andk/AndroidNdkPlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+
+public abstract interface class komple/tool/andk/compile/AndroidNdkCompilationParams {
+	public abstract fun getMinSdk ()Lorg/gradle/api/provider/Property;
+}
+

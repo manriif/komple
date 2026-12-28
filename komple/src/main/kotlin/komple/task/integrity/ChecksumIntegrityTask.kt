@@ -27,22 +27,27 @@ import org.gradle.api.provider.Property
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
+import java.io.OutputStream
+import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.util.HexFormat
 
 /**
- * Task checking the integrity of a single file.
+ * Checks that the downloaded file, the only one of its input, has the expected checksum. The task
+ * fails otherwise, and tells the checksum of the file. A tool registers it with
+ * [checksum][komple.tool.task.checksum].
  */
 @CacheableTask
 public abstract class ChecksumIntegrityTask : IntegrityTask() {
 
     /**
-     * Expected checksum value.
+     * The expected checksum, in hexadecimal, in lower case or in upper case.
      */
     @get:Input
     public abstract val checksum: Property<String>
 
     /**
-     * Algorithm to use for hash generation.
+     * The algorithm that gives the [checksum].
      */
     @get:Input
     public abstract val algorithm: Property<DigestAlgorithm>
@@ -50,32 +55,22 @@ public abstract class ChecksumIntegrityTask : IntegrityTask() {
     @TaskAction
     internal fun integrity() {
         val inputFile = inputDirectory.get().asFile.singleFile
-        val messageDigest = MessageDigest.getInstance(algorithm.get().toMessageDigestConstant())
+        val algorithm = algorithm.get().toMessageDigestConstant()
+        val messageDigest = MessageDigest.getInstance(algorithm)
         val expectedChecksum = checksum.get()
-        val actualChecksum: String
 
-        try {
-            inputFile.inputStream().use { stream ->
-                val buffer = ByteArray(1024)
-                var read: Int
-
-                while ((stream.read(buffer).also { read = it }) != -1) {
-                    messageDigest.update(buffer, 0, read)
-                }
-
-                actualChecksum = messageDigest.digest()
-                    .joinToString("") { "%02x".format(it) }
-            }
-        } catch (exception: Throwable) {
-            didWork = false
-            return logger.error("Failed to compute checksum", exception)
+        DigestInputStream(inputFile.inputStream(), messageDigest).use { stream ->
+            stream.transferTo(OutputStream.nullOutputStream())
         }
 
-        if (actualChecksum == expectedChecksum) {
-            didWork = true
-        } else {
-            didWork = false
-            throw GradleException("Checksum mismatch: $expectedChecksum vs $actualChecksum")
+        val actualChecksum = HexFormat.of().formatHex(messageDigest.digest())
+
+        if (!actualChecksum.equals(expectedChecksum, ignoreCase = true)) {
+            throw GradleException(
+                "The $algorithm checksum of $inputFile is $actualChecksum, but $expectedChecksum " +
+                        "was expected. If the expected checksum is right, delete the file and run " +
+                        "its download with --rerun."
+            )
         }
     }
 }

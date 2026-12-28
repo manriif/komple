@@ -27,18 +27,30 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.TaskProvider
 
 /**
- * Configured Komple tool.
+ * A tool of the build. A module finds it in its `komple { }` block, like `komple.tools.androidNdk`.
+ *
+ * ```kotlin
+ * tasks.register<Copy>("copyNdkNotice") {
+ *     // Installs the NDK before the copy
+ *     from(komple.tools.androidNdk.installDirectory.map { it.file("NOTICE") })
+ *     into(layout.buildDirectory)
+ * }
+ * ```
  */
 public interface KompleTool : Named {
 
     /**
-     * Provider of the task responsible for installing the tool.
+     * The task that ends the installation of the tool, for a task that depends on it. It is the
+     * last step that the tool has.
      */
     public val installTaskProvider: TaskProvider<*>
 
     /**
-     * Directory where the tool is installed.
-     * This can be passed to a task input to create an implicit dependency on [installTaskProvider].
+     * The folder of the installed tool. A task that takes it as an input waits for the
+     * installation.
+     *
+     * Its content must stay the same, or Komple installs the tool again. Read a file of it in the
+     * action of a task. In a `map`, the configuration cache would read it before the installation.
      */
     public val installDirectory: Provider<Directory>
 }

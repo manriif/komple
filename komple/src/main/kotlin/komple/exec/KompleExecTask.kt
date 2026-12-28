@@ -25,24 +25,60 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Nested
 import org.gradle.process.ExecOperations
+import org.gradle.work.DisableCachingByDefault
 import javax.inject.Inject
 
 /**
- * Base for Task requiring a [CommandExecutor].
+ * A task that runs commands with the tools of an environment. Extend it to write one.
+ *
+ * ```kotlin
+ * @CacheableTask
+ * abstract class CompileWasmTask : KompleExecTask() {
+ *
+ *     @get:InputFile
+ *     @get:PathSensitive(PathSensitivity.RELATIVE)
+ *     abstract val source: RegularFileProperty
+ *
+ *     @get:OutputFile
+ *     abstract val output: RegularFileProperty
+ *
+ *     @TaskAction
+ *     fun compile() {
+ *         // Fails the task when the command fails
+ *         newCommandExecutor().execute("emcc", source.get(), "-o", output.get())
+ *     }
+ * }
+ *
+ * tasks.register<CompileWasmTask>("compileWasm") {
+ *     execEnvironment = komple.execEnvironments.wasm
+ *     source = layout.projectDirectory.file("src/demo.c")
+ *     output = layout.buildDirectory.file("wasm/demo.wasm")
+ * }
+ * ```
+ *
+ * Gradle installs the tools of the environment before the task. It runs the task again when one of
+ * them changes its version. On a machine that a tool does not support, the task runs without this
+ * tool.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class KompleExecTask : DefaultTask() {
 
     @get:Inject
     internal abstract val execOperations: ExecOperations
 
     /**
-     * Note that it is the owner responsibility to set the value.
+     * The environment of the commands. A task that a script registers must set it, since it has no
+     * default.
+     *
+     * In a tool, `registerExecTask` and the functions of a step, like `install`, set it themselves.
+     * The functions `registerTask` and `register` do not.
      */
     @get:Nested
     public abstract val execEnvironment: Property<ExecEnvironment>
 
     /**
-     * Returns a new [CommandExecutor] instance.
+     * Returns an executor that runs its commands in [execEnvironment]. Call it from the action of
+     * the task.
      */
     protected fun newCommandExecutor(): CommandExecutor {
         return execEnvironment.get().createCommandExecutor(execOperations)

@@ -1,0 +1,880 @@
+public abstract interface annotation class komple/KompleInternalApi : java/lang/annotation/Annotation {
+}
+
+public final class komple/KompleKt {
+	public static final field KOMPLE_EXTENSION_NAME Ljava/lang/String;
+	public static final field KOMPLE_GROUP Ljava/lang/String;
+	public static final field KOMPLE_PLUGIN_ID Ljava/lang/String;
+	public static final fun kompleProperty (Lorg/gradle/api/Project;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun loadKompleProperties (Lorg/gradle/api/Project;Ljava/lang/ClassLoader;)V
+}
+
+public abstract interface class komple/KompleRootExtension {
+	public abstract fun getHost ()Lkomple/platform/Host;
+	public abstract fun registerTool (Ljava/lang/String;Lkotlin/reflect/KClass;[Ljava/lang/Object;)Lorg/gradle/api/NamedDomainObjectProvider;
+}
+
+public abstract interface class komple/exec/Command : java/io/Serializable {
+	public abstract fun interpret (Lkomple/exec/CommandInterpreter;)Lkomple/exec/CommandLine;
+	public abstract fun toBuilder ()Lkomple/exec/CommandBuilder;
+}
+
+public abstract interface class komple/exec/CommandBuilder {
+	public abstract fun append (Ljava/lang/Iterable;)Lkomple/exec/CommandBuilder;
+	public abstract fun append (Lkomple/exec/Command;)Lkomple/exec/CommandBuilder;
+	public abstract fun append ([Ljava/lang/Object;)Lkomple/exec/CommandBuilder;
+	public abstract fun build ()Lkomple/exec/Command;
+	public abstract fun otherwise (Ljava/lang/Iterable;)Lkomple/exec/CommandBuilder;
+	public abstract fun otherwise (Lkomple/exec/Command;)Lkomple/exec/CommandBuilder;
+	public abstract fun otherwise ([Ljava/lang/Object;)Lkomple/exec/CommandBuilder;
+	public abstract fun pipe (Ljava/lang/Iterable;)Lkomple/exec/CommandBuilder;
+	public abstract fun pipe (Lkomple/exec/Command;)Lkomple/exec/CommandBuilder;
+	public abstract fun pipe ([Ljava/lang/Object;)Lkomple/exec/CommandBuilder;
+	public abstract fun pipeAll (Ljava/lang/Iterable;)Lkomple/exec/CommandBuilder;
+	public abstract fun pipeAll (Lkomple/exec/Command;)Lkomple/exec/CommandBuilder;
+	public abstract fun pipeAll ([Ljava/lang/Object;)Lkomple/exec/CommandBuilder;
+	public abstract fun then (Ljava/lang/Iterable;)Lkomple/exec/CommandBuilder;
+	public abstract fun then (Lkomple/exec/Command;)Lkomple/exec/CommandBuilder;
+	public abstract fun then ([Ljava/lang/Object;)Lkomple/exec/CommandBuilder;
+}
+
+public final class komple/exec/CommandBuilderKt {
+	public static final fun CommandBuilder ([Ljava/lang/Object;)Lkomple/exec/CommandBuilder;
+}
+
+public abstract interface class komple/exec/CommandExecutor {
+	public abstract fun execute (Lkomple/exec/Command;Ljava/io/File;)Lorg/gradle/process/ExecResult;
+	public static synthetic fun execute$default (Lkomple/exec/CommandExecutor;Lkomple/exec/Command;Ljava/io/File;ILjava/lang/Object;)Lorg/gradle/process/ExecResult;
+	public abstract fun executeWithOutput (Lkomple/exec/Command;Ljava/io/File;)Ljava/lang/String;
+	public static synthetic fun executeWithOutput$default (Lkomple/exec/CommandExecutor;Lkomple/exec/Command;Ljava/io/File;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class komple/exec/CommandExecutor$DefaultImpls {
+	public static synthetic fun execute$default (Lkomple/exec/CommandExecutor;Lkomple/exec/Command;Ljava/io/File;ILjava/lang/Object;)Lorg/gradle/process/ExecResult;
+	public static synthetic fun executeWithOutput$default (Lkomple/exec/CommandExecutor;Lkomple/exec/Command;Ljava/io/File;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public abstract interface class komple/exec/CommandExecutor$Factory : java/io/Serializable {
+	public abstract fun create (Lorg/gradle/process/ExecOperations;)Lkomple/exec/CommandExecutor;
+}
+
+public final class komple/exec/CommandExecutorKt {
+	public static final fun execute (Lkomple/exec/CommandExecutor;[Ljava/lang/Object;Ljava/io/File;)Lorg/gradle/process/ExecResult;
+	public static synthetic fun execute$default (Lkomple/exec/CommandExecutor;[Ljava/lang/Object;Ljava/io/File;ILjava/lang/Object;)Lorg/gradle/process/ExecResult;
+	public static final fun executeWithOutput (Lkomple/exec/CommandExecutor;[Ljava/lang/Object;Ljava/io/File;)Ljava/lang/String;
+	public static synthetic fun executeWithOutput$default (Lkomple/exec/CommandExecutor;[Ljava/lang/Object;Ljava/io/File;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public abstract interface class komple/exec/CommandInterpreter : java/io/Serializable {
+	public abstract fun createCommandLine ([Ljava/lang/String;)Lkomple/exec/CommandLine;
+	public fun group (Ljava/lang/String;)Ljava/lang/String;
+	public fun quote (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class komple/exec/CommandInterpreter$DefaultImpls {
+	public static fun group (Lkomple/exec/CommandInterpreter;Ljava/lang/String;)Ljava/lang/String;
+	public static fun quote (Lkomple/exec/CommandInterpreter;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class komple/exec/CommandInterpreterKt {
+	public static final fun getBash ()Lkomple/exec/CommandInterpreter;
+	public static final fun getCmd ()Lkomple/exec/CommandInterpreter;
+	public static final fun getPwsh ()Lkomple/exec/CommandInterpreter;
+	public static final fun getZsh ()Lkomple/exec/CommandInterpreter;
+	public static final fun invoke (Lkomple/exec/CommandInterpreter;[Ljava/lang/Object;)Lkomple/exec/CommandLine;
+	public static final fun invoke (Lkomple/exec/CommandInterpreter;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Lkomple/exec/CommandLine;
+}
+
+public final class komple/exec/CommandKt {
+	public static final fun Command ([Ljava/lang/Object;)Lkomple/exec/Command;
+	public static final fun Command ([Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Lkomple/exec/Command;
+}
+
+public abstract interface class komple/exec/CommandLine {
+	public abstract fun getArgs ()[Ljava/lang/String;
+	public abstract fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class komple/exec/ExecEnvironment : komple/exec/ShellEnvironment {
+	public abstract fun createCommandExecutorFactory ()Lkomple/exec/CommandExecutor$Factory;
+}
+
+public final class komple/exec/ExecEnvironmentKt {
+	public static final fun createCommandExecutor (Lkomple/exec/ExecEnvironment;Lorg/gradle/process/ExecOperations;)Lkomple/exec/CommandExecutor;
+}
+
+public final class komple/exec/ExecOperationsKt {
+	public static final fun command (Lorg/gradle/process/ExecSpec;Lkomple/exec/CommandLine;)Lorg/gradle/process/ExecSpec;
+	public static final fun execOutput (Lorg/gradle/process/ExecOperations;Ljava/lang/Iterable;)Ljava/lang/String;
+	public static final fun execOutput (Lorg/gradle/process/ExecOperations;Lkomple/exec/CommandLine;)Ljava/lang/String;
+	public static final fun execOutput (Lorg/gradle/process/ExecOperations;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
+	public static final fun execOutput (Lorg/gradle/process/ExecOperations;[Ljava/lang/Object;)Ljava/lang/String;
+}
+
+public abstract interface class komple/exec/ExtendableExecEnvironment : komple/exec/ExecEnvironment {
+	public abstract fun getShellEnvironments ()Lorg/gradle/api/provider/ListProperty;
+}
+
+public final class komple/exec/ExtendableExecEnvironmentKt {
+	public static final fun addEnvironment (Lkomple/exec/ExtendableExecEnvironment;Lkomple/exec/HasShellEnvironment;)V
+	public static final fun addEnvironment (Lkomple/exec/ExtendableExecEnvironment;Lkomple/exec/ShellEnvironment;)V
+	public static final fun addEnvironments (Lkomple/exec/ExtendableExecEnvironment;[Lkomple/exec/HasShellEnvironment;)V
+	public static final fun addEnvironments (Lkomple/exec/ExtendableExecEnvironment;[Lkomple/exec/ShellEnvironment;)V
+	public static final fun plusAssign (Lkomple/exec/ExtendableExecEnvironment;Lkomple/exec/HasShellEnvironment;)V
+	public static final fun plusAssign (Lkomple/exec/ExtendableExecEnvironment;Lkomple/exec/ShellEnvironment;)V
+}
+
+public abstract interface class komple/exec/HasExecEnvironment {
+	public abstract fun getExecEnvironment ()Lkomple/exec/ExecEnvironment;
+}
+
+public abstract interface class komple/exec/HasShellEnvironment {
+	public abstract fun getShellEnvironment ()Lkomple/exec/ShellEnvironment;
+}
+
+public abstract class komple/exec/KompleExecTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getExecEnvironment ()Lorg/gradle/api/provider/Property;
+	protected final fun newCommandExecutor ()Lkomple/exec/CommandExecutor;
+}
+
+public abstract interface class komple/exec/ShellEnvironment {
+	public abstract fun getCommands ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPaths ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getToolVersions ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getVariables ()Lorg/gradle/api/provider/MapProperty;
+}
+
+public abstract interface class komple/exec/ShellEnvironmentBuilder {
+	public abstract fun command (Lorg/gradle/api/provider/Provider;)V
+	public abstract fun path (Lorg/gradle/api/provider/Provider;)V
+	public abstract fun variable (Ljava/lang/String;Lorg/gradle/api/provider/Provider;)V
+}
+
+public final class komple/exec/ShellEnvironmentBuilderKt {
+	public static final fun path (Lkomple/exec/ShellEnvironmentBuilder;Lorg/gradle/api/provider/Provider;)V
+	public static final fun variable (Lkomple/exec/ShellEnvironmentBuilder;Ljava/lang/String;Lorg/gradle/api/provider/Provider;)V
+}
+
+public abstract interface class komple/exec/ShellEnvironmentBuilderScope : komple/exec/ShellEnvironmentBuilder, komple/platform/HasHost, komple/tool/extension/HasExtension {
+	public abstract fun getCacheDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getInstallDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getProviders ()Lorg/gradle/api/provider/ProviderFactory;
+}
+
+public abstract interface class komple/platform/Architecture : java/io/Serializable {
+	public fun getAltName ()Ljava/lang/String;
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class komple/platform/Architecture$Arm32 : komple/platform/Architecture {
+	public static final field INSTANCE Lkomple/platform/Architecture$Arm32;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAltName ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/Architecture$Arm64 : komple/platform/Architecture$Host {
+	public static final field INSTANCE Lkomple/platform/Architecture$Arm64;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAltName ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/Architecture$DefaultImpls {
+	public static fun getAltName (Lkomple/platform/Architecture;)Ljava/lang/String;
+}
+
+public abstract interface class komple/platform/Architecture$Host : komple/platform/Architecture {
+}
+
+public final class komple/platform/Architecture$Host$DefaultImpls {
+	public static fun getAltName (Lkomple/platform/Architecture$Host;)Ljava/lang/String;
+}
+
+public final class komple/platform/Architecture$X64 : komple/platform/Architecture$Host {
+	public static final field INSTANCE Lkomple/platform/Architecture$X64;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAltName ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/Architecture$X86 : komple/platform/Architecture {
+	public static final field INSTANCE Lkomple/platform/Architecture$X86;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAltName ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class komple/platform/HasHost {
+	public abstract fun getHost ()Lkomple/platform/Host;
+}
+
+public abstract interface class komple/platform/Host : java/io/Serializable {
+	public fun component1 ()Lkomple/platform/OperatingSystem$Host;
+	public fun component2 ()Lkomple/platform/Architecture$Host;
+	public abstract fun getArchitecture ()Lkomple/platform/Architecture$Host;
+	public abstract fun getOperatingSystem ()Lkomple/platform/OperatingSystem$Host;
+}
+
+public final class komple/platform/Host$DefaultImpls {
+	public static fun component1 (Lkomple/platform/Host;)Lkomple/platform/OperatingSystem$Host;
+	public static fun component2 (Lkomple/platform/Host;)Lkomple/platform/Architecture$Host;
+}
+
+public final class komple/platform/Library : java/lang/Enum {
+	public static final field Darwin Lkomple/platform/Library;
+	public static final field Linux Lkomple/platform/Library;
+	public static final field MinGw Lkomple/platform/Library;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getSharedPrefix ()Ljava/lang/String;
+	public final fun getSharedSuffix ()Ljava/lang/String;
+	public final fun getStaticPrefix ()Ljava/lang/String;
+	public final fun getStaticSuffix ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lkomple/platform/Library;
+	public static fun values ()[Lkomple/platform/Library;
+}
+
+public abstract interface class komple/platform/OperatingSystem : java/io/Serializable {
+	public fun getAltName ()Ljava/lang/String;
+	public abstract fun getLibrary ()Lkomple/platform/Library;
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$Android : komple/platform/OperatingSystem$LinuxLike {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$Android;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class komple/platform/OperatingSystem$Darwin : komple/platform/OperatingSystem {
+	public fun getAltName ()Ljava/lang/String;
+	public final fun getLibrary ()Lkomple/platform/Library;
+}
+
+public final class komple/platform/OperatingSystem$DefaultImpls {
+	public static fun getAltName (Lkomple/platform/OperatingSystem;)Ljava/lang/String;
+}
+
+public abstract interface class komple/platform/OperatingSystem$Host : komple/platform/OperatingSystem {
+}
+
+public final class komple/platform/OperatingSystem$Host$DefaultImpls {
+	public static fun getAltName (Lkomple/platform/OperatingSystem$Host;)Ljava/lang/String;
+}
+
+public abstract class komple/platform/OperatingSystem$IOS : komple/platform/OperatingSystem$Darwin {
+	public static final field Default Lkomple/platform/OperatingSystem$IOS$Default;
+}
+
+public final class komple/platform/OperatingSystem$IOS$Default : komple/platform/OperatingSystem$IOS {
+	public fun getName ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$IOS$Simulator : komple/platform/OperatingSystem$IOS {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$IOS$Simulator;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$Linux : komple/platform/OperatingSystem$LinuxLike, komple/platform/OperatingSystem$Host {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$Linux;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class komple/platform/OperatingSystem$LinuxLike : komple/platform/OperatingSystem {
+	public fun getAltName ()Ljava/lang/String;
+	public final fun getLibrary ()Lkomple/platform/Library;
+}
+
+public final class komple/platform/OperatingSystem$MacOS : komple/platform/OperatingSystem$Darwin, komple/platform/OperatingSystem$Host {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$MacOS;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class komple/platform/OperatingSystem$TvOS : komple/platform/OperatingSystem$Darwin {
+	public static final field Default Lkomple/platform/OperatingSystem$TvOS$Default;
+}
+
+public final class komple/platform/OperatingSystem$TvOS$Default : komple/platform/OperatingSystem$TvOS {
+	public fun getName ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$TvOS$Simulator : komple/platform/OperatingSystem$TvOS {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$TvOS$Simulator;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class komple/platform/OperatingSystem$WatchOS : komple/platform/OperatingSystem$Darwin {
+	public static final field Default Lkomple/platform/OperatingSystem$WatchOS$Default;
+}
+
+public final class komple/platform/OperatingSystem$WatchOS$Default : komple/platform/OperatingSystem$WatchOS {
+	public fun getName ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$WatchOS$Device : komple/platform/OperatingSystem$WatchOS {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$WatchOS$Device;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$WatchOS$Simulator : komple/platform/OperatingSystem$WatchOS {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$WatchOS$Simulator;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/OperatingSystem$Windows : komple/platform/OperatingSystem$Host {
+	public static final field INSTANCE Lkomple/platform/OperatingSystem$Windows;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAltName ()Ljava/lang/String;
+	public fun getLibrary ()Lkomple/platform/Library;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/Platform : java/io/Serializable {
+	public static final field Companion Lkomple/platform/Platform$Companion;
+	public fun <init> (Lkomple/platform/OperatingSystem;Lkomple/platform/Architecture;)V
+	public final fun component1 ()Lkomple/platform/OperatingSystem;
+	public final fun component2 ()Lkomple/platform/Architecture;
+	public final fun copy (Lkomple/platform/OperatingSystem;Lkomple/platform/Architecture;)Lkomple/platform/Platform;
+	public static synthetic fun copy$default (Lkomple/platform/Platform;Lkomple/platform/OperatingSystem;Lkomple/platform/Architecture;ILjava/lang/Object;)Lkomple/platform/Platform;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAltName ()Ljava/lang/String;
+	public final fun getArchitecture ()Lkomple/platform/Architecture;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getOperatingSystem ()Lkomple/platform/OperatingSystem;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class komple/platform/Platform$Companion {
+	public final fun getAndroidArm32 ()Lkomple/platform/Platform;
+	public final fun getAndroidArm64 ()Lkomple/platform/Platform;
+	public final fun getAndroidX64 ()Lkomple/platform/Platform;
+	public final fun getAndroidX86 ()Lkomple/platform/Platform;
+	public final fun getIosArm64 ()Lkomple/platform/Platform;
+	public final fun getIosSimulatorArm64 ()Lkomple/platform/Platform;
+	public final fun getIosX64 ()Lkomple/platform/Platform;
+	public final fun getLinuxArm64 ()Lkomple/platform/Platform;
+	public final fun getLinuxX64 ()Lkomple/platform/Platform;
+	public final fun getMacosArm64 ()Lkomple/platform/Platform;
+	public final fun getMacosX64 ()Lkomple/platform/Platform;
+	public final fun getMingwArm64 ()Lkomple/platform/Platform;
+	public final fun getMingwX64 ()Lkomple/platform/Platform;
+	public final fun getTvosArm64 ()Lkomple/platform/Platform;
+	public final fun getTvosSimulatorArm64 ()Lkomple/platform/Platform;
+	public final fun getTvosX64 ()Lkomple/platform/Platform;
+	public final fun getWatchosArm32 ()Lkomple/platform/Platform;
+	public final fun getWatchosArm64 ()Lkomple/platform/Platform;
+	public final fun getWatchosDeviceArm64 ()Lkomple/platform/Platform;
+	public final fun getWatchosSimulatorArm64 ()Lkomple/platform/Platform;
+	public final fun getWatchosX64 ()Lkomple/platform/Platform;
+}
+
+public abstract interface class komple/project/CProjectConfigurator : komple/project/ProjectConfigurator {
+	public abstract fun getProject ()Lkomple/project/c/CProject;
+	public abstract fun registerCompileTask (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun registerCompileTask$default (Lkomple/project/CProjectConfigurator;Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class komple/project/CProjectConfigurator$DefaultImpls {
+	public static synthetic fun registerCompileTask$default (Lkomple/project/CProjectConfigurator;Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public abstract interface class komple/project/KompleProject : org/gradle/api/Named {
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun getPackageName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+}
+
+public abstract interface class komple/project/ProjectConfigurationScope : komple/exec/HasExecEnvironment, komple/platform/HasHost, komple/tool/extension/HasExtension {
+	public abstract fun createExtension (Ljava/lang/String;Lkotlin/reflect/KClass;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun createExtension$default (Lkomple/project/ProjectConfigurationScope;Ljava/lang/String;Lkotlin/reflect/KClass;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun generatedDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getConfigurator ()Lkomple/project/ProjectConfigurator;
+	public abstract fun getExecEnvironment ()Lkomple/exec/ExecEnvironment;
+	public abstract fun getInstallDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun registerTask (Ljava/lang/String;Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun registerTask$default (Lkomple/project/ProjectConfigurationScope;Ljava/lang/String;Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class komple/project/ProjectConfigurationScope$DefaultImpls {
+	public static synthetic fun createExtension$default (Lkomple/project/ProjectConfigurationScope;Ljava/lang/String;Lkotlin/reflect/KClass;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun registerTask$default (Lkomple/project/ProjectConfigurationScope;Ljava/lang/String;Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/project/ProjectConfigurator {
+	public abstract fun getProject ()Lkomple/project/KompleProject;
+}
+
+public abstract interface class komple/project/c/CCompilation {
+	public abstract fun getLibraryFile ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getLibraryType ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getPlatform ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract class komple/project/c/CCompileTask : komple/exec/KompleExecTask {
+	public fun <init> ()V
+	protected abstract fun configure (Lkomple/project/c/CCompileWorkAction$Parameters;)V
+	public abstract fun getCProject ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCompilation ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTracker ()Lorg/gradle/api/provider/Property;
+	protected abstract fun getWorkActionClass ()Lkotlin/reflect/KClass;
+	protected abstract fun getWorkerExecutor ()Lorg/gradle/workers/WorkerExecutor;
+}
+
+public abstract class komple/project/c/CCompileWorkAction : org/gradle/workers/WorkAction {
+	public fun <init> ()V
+	protected final fun compileShared ([Ljava/lang/Object;)V
+	protected final fun compileStatic ([Ljava/lang/Object;[Ljava/lang/Object;)V
+	protected final fun getCommandExecutor ()Lkomple/exec/CommandExecutor;
+}
+
+public abstract interface class komple/project/c/CCompileWorkAction$Parameters : org/gradle/workers/WorkParameters {
+	public abstract fun getCommandExecutorFactory ()Lorg/gradle/api/provider/Property;
+	public abstract fun getCompilerOptions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getDefinitions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getIncludeDirectories ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getLibraryFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLibraryType ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLinkerOptions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getPlatform ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceFiles ()Lorg/gradle/api/provider/ListProperty;
+}
+
+public final class komple/project/c/CLibraryType : java/lang/Enum {
+	public static final field Shared Lkomple/project/c/CLibraryType;
+	public static final field Static Lkomple/project/c/CLibraryType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lkomple/project/c/CLibraryType;
+	public static fun values ()[Lkomple/project/c/CLibraryType;
+}
+
+public final class komple/project/c/COptimization : java/lang/Enum {
+	public static final field Level0 Lkomple/project/c/COptimization;
+	public static final field Level1 Lkomple/project/c/COptimization;
+	public static final field Level2 Lkomple/project/c/COptimization;
+	public static final field Level3 Lkomple/project/c/COptimization;
+	public static final field Size Lkomple/project/c/COptimization;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lkomple/project/c/COptimization;
+	public static fun values ()[Lkomple/project/c/COptimization;
+}
+
+public abstract interface class komple/project/c/CProject : komple/project/KompleProject {
+	public abstract fun compilerOptions (Lkomple/platform/Platform;)Lorg/gradle/api/provider/Provider;
+	public abstract fun compilerOptions (Lkomple/platform/Platform;Lorg/gradle/api/Action;)V
+	public abstract fun definition (Lkomple/platform/Platform;Lorg/gradle/api/Action;)V
+	public abstract fun definitions (Lkomple/platform/Platform;)Lorg/gradle/api/provider/Provider;
+	public abstract fun getCompilerOptions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getDefinitions ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getHeaderFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getHeaderFilters ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getIncludeDirectories ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getLibraryName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLinkerOptions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getOptimization ()Lorg/gradle/api/provider/Property;
+	public abstract fun linkerOptions (Lkomple/platform/Platform;)Lorg/gradle/api/provider/Provider;
+	public abstract fun linkerOptions (Lkomple/platform/Platform;Lorg/gradle/api/Action;)V
+	public abstract fun optimization (Lkomple/platform/Platform;)Lorg/gradle/api/provider/Provider;
+	public abstract fun optimization (Lkomple/platform/Platform;Lkomple/project/c/COptimization;)V
+}
+
+public abstract class komple/project/cpp/CppCompileTask : komple/project/c/CCompileTask {
+	public fun <init> ()V
+	public synthetic fun configureProject$io_github_manriif_komple_komple (Lkomple/project/c/CCompileWorkAction$Parameters;Lkomple/project/c/CProject;Lkomple/platform/Platform;)V
+}
+
+public abstract class komple/project/cpp/CppCompileWorkAction : komple/project/c/CCompileWorkAction {
+	public fun <init> ()V
+	protected final fun compileShared ([Ljava/lang/Object;[Ljava/lang/Object;[Ljava/lang/Object;)V
+	protected final fun compileStatic ([Ljava/lang/Object;[Ljava/lang/Object;[Ljava/lang/Object;)V
+}
+
+public abstract interface class komple/project/cpp/CppCompileWorkAction$Parameters : komple/project/c/CCompileWorkAction$Parameters {
+	public abstract fun getCppCompilerOptions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getCppSourceFiles ()Lorg/gradle/api/provider/ListProperty;
+}
+
+public abstract interface class komple/project/cpp/CppProject : komple/project/c/CProject {
+	public abstract fun getCppSourceFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getCppStandard ()Lorg/gradle/api/provider/Property;
+}
+
+public final class komple/project/cpp/CppStandard : java/lang/Enum {
+	public static final field Cpp11 Lkomple/project/cpp/CppStandard;
+	public static final field Cpp14 Lkomple/project/cpp/CppStandard;
+	public static final field Cpp17 Lkomple/project/cpp/CppStandard;
+	public static final field Cpp20 Lkomple/project/cpp/CppStandard;
+	public static final field Cpp23 Lkomple/project/cpp/CppStandard;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getValue ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lkomple/project/cpp/CppStandard;
+	public static fun values ()[Lkomple/project/cpp/CppStandard;
+}
+
+public abstract class komple/task/OutputToolTask : komple/task/ToolTask {
+	public fun <init> ()V
+	protected abstract fun getFileOperations ()Lorg/gradle/api/file/FileSystemOperations;
+	public abstract fun getOutputDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getTracker ()Lorg/gradle/api/provider/Property;
+}
+
+public final class komple/task/TaskHelpersKt {
+	public static final fun clearAndGetAsFile (Lorg/gradle/api/file/FileSystemOperations;Lorg/gradle/api/provider/Provider;)Ljava/io/File;
+	public static final fun getSingleFile (Ljava/io/File;)Ljava/io/File;
+	public static final fun getSingleFile (Lorg/gradle/api/provider/Provider;)Lorg/gradle/api/provider/Provider;
+	public static final fun noCache (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun noCache (Lorg/gradle/api/tasks/TaskProvider;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/task/TaskStateTracker {
+	public abstract fun hasInputsChanged ()Z
+	public abstract fun hasOutputsChanged ()Z
+	public abstract fun isInputTrackingEnabled ()Z
+	public abstract fun isOutputTrackingEnabled ()Z
+	public abstract fun setInputTrackingEnabled (Z)V
+	public abstract fun setOutputTrackingEnabled (Z)V
+}
+
+public final class komple/task/TaskStateTrackerKt {
+	public static final fun disableTracking (Lkomple/task/TaskStateTracker;)V
+	public static final fun enableTracking (Lkomple/task/TaskStateTracker;)V
+	public static final fun hasChanged (Lkomple/task/TaskStateTracker;)Z
+}
+
+public abstract class komple/task/ToolTask : komple/exec/KompleExecTask {
+	public fun <init> ()V
+}
+
+public abstract class komple/task/download/DownloadTask : komple/task/OutputToolTask {
+	public fun <init> ()V
+	protected final fun downloadFile (Ljava/net/http/HttpClient;Ljava/io/File;Ljava/lang/String;)V
+	protected final fun newHttpClient ()Ljava/net/http/HttpClient;
+}
+
+public abstract class komple/task/download/UrlDownloadTask : komple/task/download/DownloadTask {
+	public fun <init> ()V
+	public abstract fun getFileName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUrl ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/task/extract/CommandExtractTask : komple/task/extract/ExtractTask {
+	public fun <init> ()V
+	protected abstract fun buildCommand (Ljava/io/File;Ljava/io/File;)Lkomple/exec/Command;
+}
+
+public abstract class komple/task/extract/DefaultCommandExtractTask : komple/task/extract/CommandExtractTask {
+	public fun <init> ()V
+	protected fun buildCommand (Ljava/io/File;Ljava/io/File;)Lkomple/exec/Command;
+	public abstract fun getProvider ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/task/extract/DefaultDmgExtractTask : komple/task/extract/DmgExtractTask {
+	public fun <init> ()V
+	protected fun extractContent (Lorg/gradle/api/file/FileSystemOperations;Ljava/io/File;Ljava/io/File;)V
+	public abstract fun getExtractor ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract interface class komple/task/extract/DmgContentExtractor {
+	public abstract fun extract (Lorg/gradle/api/file/FileSystemOperations;Ljava/io/File;Ljava/io/File;)V
+}
+
+public abstract class komple/task/extract/DmgExtractTask : komple/task/extract/ExtractTask {
+	public fun <init> ()V
+	protected abstract fun extractContent (Lorg/gradle/api/file/FileSystemOperations;Ljava/io/File;Ljava/io/File;)V
+}
+
+public abstract interface class komple/task/extract/ExtractCommandProvider {
+	public abstract fun createCommand (Ljava/io/File;Ljava/io/File;)Lkomple/exec/Command;
+}
+
+public abstract class komple/task/extract/ExtractTask : komple/task/OutputToolTask {
+	public fun <init> ()V
+	public abstract fun getInputDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class komple/task/extract/UnarchiveExtractTask : komple/task/extract/ExtractTask {
+	public fun <init> ()V
+	protected abstract fun createTree (Lorg/gradle/api/file/ArchiveOperations;Ljava/io/File;)Lorg/gradle/api/file/FileTree;
+	protected abstract fun getArchiveOperations ()Lorg/gradle/api/file/ArchiveOperations;
+	public abstract fun getEnclosedContent ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/task/extract/UntarGzipExtractTask : komple/task/extract/UnarchiveExtractTask {
+	public fun <init> ()V
+	protected final fun createTree (Lorg/gradle/api/file/ArchiveOperations;Ljava/io/File;)Lorg/gradle/api/file/FileTree;
+	protected fun getTarGzFile (Ljava/io/File;)Ljava/io/File;
+}
+
+public abstract class komple/task/extract/UntarXzExtractTask : komple/task/extract/UnarchiveExtractTask {
+	public fun <init> ()V
+	protected final fun createTree (Lorg/gradle/api/file/ArchiveOperations;Ljava/io/File;)Lorg/gradle/api/file/FileTree;
+	protected fun getTarXzFile (Ljava/io/File;)Ljava/io/File;
+}
+
+public abstract class komple/task/extract/UnzipExtractTask : komple/task/extract/UnarchiveExtractTask {
+	public fun <init> ()V
+	protected final fun createTree (Lorg/gradle/api/file/ArchiveOperations;Ljava/io/File;)Lorg/gradle/api/file/FileTree;
+	protected fun getZipFile (Ljava/io/File;)Ljava/io/File;
+}
+
+public abstract class komple/task/install/CommandInstallTask : komple/task/install/InstallTask {
+	public fun <init> ()V
+	protected abstract fun buildCommand (Ljava/io/File;)Lkomple/exec/Command;
+}
+
+public abstract class komple/task/install/DefaultCommandInstallTask : komple/task/install/CommandInstallTask {
+	public fun <init> ()V
+	protected fun buildCommand (Ljava/io/File;)Lkomple/exec/Command;
+	public abstract fun getProvider ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract interface class komple/task/install/InstallCommandProvider {
+	public abstract fun createCommand (Ljava/io/File;)Lkomple/exec/Command;
+}
+
+public abstract class komple/task/install/InstallTask : komple/task/OutputToolTask {
+	public fun <init> ()V
+	public abstract fun getInputDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract class komple/task/integrity/ChecksumIntegrityTask : komple/task/integrity/IntegrityTask {
+	public fun <init> ()V
+	public abstract fun getAlgorithm ()Lorg/gradle/api/provider/Property;
+	public abstract fun getChecksum ()Lorg/gradle/api/provider/Property;
+}
+
+public final class komple/task/integrity/DigestAlgorithm : java/lang/Enum {
+	public static final field MD2 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field MD5 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA1 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA3_224 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA3_256 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA3_384 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA3_512 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA_224 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA_256 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA_384 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA_512 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA_512_224 Lkomple/task/integrity/DigestAlgorithm;
+	public static final field SHA_512_256 Lkomple/task/integrity/DigestAlgorithm;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lkomple/task/integrity/DigestAlgorithm;
+	public static fun values ()[Lkomple/task/integrity/DigestAlgorithm;
+}
+
+public abstract class komple/task/integrity/IntegrityTask : komple/task/ToolTask {
+	public fun <init> ()V
+	public abstract fun getInputDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public abstract interface class komple/tool/KompleTool : org/gradle/api/Named {
+	public abstract fun getInstallDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getInstallTaskProvider ()Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract class komple/tool/KompleToolPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public final fun apply (Lorg/gradle/api/Project;)V
+	protected abstract fun configure (Lorg/gradle/api/Project;Lkomple/KompleRootExtension;)V
+}
+
+public abstract class komple/tool/configurator/DefaultKompleToolConfigurator : komple/tool/configurator/KompleToolConfigurator {
+	public fun <init> (Ljava/lang/String;)V
+	public fun configureEnvironment (Lkomple/exec/ShellEnvironmentBuilderScope;)V
+	public fun configureProject (Lkomple/project/ProjectConfigurationScope;)V
+	public fun getName ()Ljava/lang/String;
+	protected final fun getToolName ()Ljava/lang/String;
+	public fun registerDownloadTask (Lkomple/tool/task/DownloadTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public fun registerExtractTask (Lkomple/tool/task/ExtractTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public fun registerInstallTask (Lkomple/tool/task/InstallTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public fun registerIntegrityTask (Lkomple/tool/task/IntegrityTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/tool/configurator/KompleToolConfigurator : org/gradle/api/Named {
+	public abstract fun configureEnvironment (Lkomple/exec/ShellEnvironmentBuilderScope;)V
+	public abstract fun configureExtension (Lkomple/tool/extension/ExtensionConfigurationScope;)Lkomple/tool/extension/KompleToolExtension;
+	public abstract fun configureProject (Lkomple/project/ProjectConfigurationScope;)V
+	public abstract fun registerDownloadTask (Lkomple/tool/task/DownloadTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun registerExtractTask (Lkomple/tool/task/ExtractTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun registerInstallTask (Lkomple/tool/task/InstallTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun registerIntegrityTask (Lkomple/tool/task/IntegrityTaskRegistrationScope;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun supportHost (Lkomple/platform/Host;)Z
+}
+
+public abstract class komple/tool/configurator/VersionedKompleToolConfigurator : komple/tool/configurator/DefaultKompleToolConfigurator {
+	public fun <init> (Ljava/lang/String;)V
+	protected abstract fun configure (Lkomple/tool/configurator/VersionedKompleToolConfigurator$Extension;Lorg/gradle/api/Project;)V
+	public final fun configureExtension (Lkomple/tool/extension/ExtensionConfigurationScope;)Lkomple/tool/configurator/VersionedKompleToolConfigurator$Extension;
+	public synthetic fun configureExtension (Lkomple/tool/extension/ExtensionConfigurationScope;)Lkomple/tool/extension/KompleToolExtension;
+	public fun getName ()Ljava/lang/String;
+}
+
+public abstract interface class komple/tool/configurator/VersionedKompleToolConfigurator$Extension : komple/tool/extension/HasChecksumSupport, komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+}
+
+public abstract interface class komple/tool/extension/ExtensionConfigurationScope {
+	public abstract fun createExtension (Lkotlin/reflect/KClass;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Lkomple/tool/extension/KompleToolExtension;
+	public static synthetic fun createExtension$default (Lkomple/tool/extension/ExtensionConfigurationScope;Lkotlin/reflect/KClass;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkomple/tool/extension/KompleToolExtension;
+}
+
+public final class komple/tool/extension/ExtensionConfigurationScope$DefaultImpls {
+	public static synthetic fun createExtension$default (Lkomple/tool/extension/ExtensionConfigurationScope;Lkotlin/reflect/KClass;[Ljava/lang/Object;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkomple/tool/extension/KompleToolExtension;
+}
+
+public abstract interface class komple/tool/extension/ExtensionScope {
+	public abstract fun add (Lkotlin/reflect/KProperty1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun add$default (Lkomple/tool/extension/ExtensionScope;Lkotlin/reflect/KProperty1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getExtension ()Ljava/lang/Object;
+	public abstract fun getProject ()Lorg/gradle/api/Project;
+}
+
+public final class komple/tool/extension/ExtensionScope$DefaultImpls {
+	public static synthetic fun add$default (Lkomple/tool/extension/ExtensionScope;Lkotlin/reflect/KProperty1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class komple/tool/extension/ExtensionScopeKt {
+	public static final fun kompleProperty (Lkomple/tool/extension/ExtensionScope;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class komple/tool/extension/HasChecksumSupport {
+	public abstract fun getChecksum ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract interface class komple/tool/extension/HasExtension {
+	public abstract fun getExtension ()Lkomple/tool/extension/KompleToolExtension;
+}
+
+public abstract interface class komple/tool/extension/HasVersionSupport {
+	public abstract fun getVersion ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract interface class komple/tool/extension/KompleToolExtension {
+}
+
+public abstract interface class komple/tool/task/DownloadTaskContext : komple/tool/task/OutputToolTaskContext {
+	public abstract fun getOutputDirectory ()Lorg/gradle/api/file/Directory;
+}
+
+public abstract interface class komple/tool/task/DownloadTaskRegistrationScope : komple/tool/task/TaskRegistrationScope {
+	public abstract fun register (Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun skip ()Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class komple/tool/task/DownloadTaskRegistrationScopeKt {
+	public static final fun url (Lkomple/tool/task/DownloadTaskRegistrationScope;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun url (Lkomple/tool/task/DownloadTaskRegistrationScope;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun url$default (Lkomple/tool/task/DownloadTaskRegistrationScope;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun url$default (Lkomple/tool/task/DownloadTaskRegistrationScope;Lorg/gradle/api/provider/Provider;Lorg/gradle/api/provider/Provider;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/tool/task/ExtractTaskContext : komple/tool/task/OutputToolTaskContext {
+	public abstract fun getInputDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getOutputDirectory ()Lorg/gradle/api/file/Directory;
+}
+
+public abstract interface class komple/tool/task/ExtractTaskRegistrationScope : komple/tool/task/TaskRegistrationScope {
+	public abstract fun register (Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun skip ()Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class komple/tool/task/ExtractTaskRegistrationScopeKt {
+	public static final fun command (Lkomple/tool/task/ExtractTaskRegistrationScope;Lkomple/task/extract/ExtractCommandProvider;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun dmg (Lkomple/tool/task/ExtractTaskRegistrationScope;Lkomple/task/extract/DmgContentExtractor;Lkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun dmg$default (Lkomple/tool/task/ExtractTaskRegistrationScope;Lkomple/task/extract/DmgContentExtractor;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun untarGzip (Lkomple/tool/task/ExtractTaskRegistrationScope;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun untarGzip$default (Lkomple/tool/task/ExtractTaskRegistrationScope;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun untarXz (Lkomple/tool/task/ExtractTaskRegistrationScope;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun untarXz$default (Lkomple/tool/task/ExtractTaskRegistrationScope;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun unzip (Lkomple/tool/task/ExtractTaskRegistrationScope;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun unzip$default (Lkomple/tool/task/ExtractTaskRegistrationScope;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/tool/task/InstallTaskContext : komple/tool/task/OutputToolTaskContext {
+	public abstract fun getCacheDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getInputDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getOutputDirectory ()Lorg/gradle/api/file/Directory;
+}
+
+public abstract interface class komple/tool/task/InstallTaskRegistrationScope : komple/tool/task/TaskRegistrationScope {
+	public abstract fun register (Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun skip ()Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class komple/tool/task/InstallTaskRegistrationScopeKt {
+	public static final fun command (Lkomple/tool/task/InstallTaskRegistrationScope;Lkomple/task/install/InstallCommandProvider;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/tool/task/IntegrityTaskContext : komple/tool/task/ToolTaskContext {
+	public abstract fun getInputDirectory ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract interface class komple/tool/task/IntegrityTaskRegistrationScope : komple/tool/task/TaskRegistrationScope {
+	public abstract fun register (Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun skip ()Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class komple/tool/task/IntegrityTaskRegistrationScopeKt {
+	public static final fun checksum (Lkomple/tool/task/IntegrityTaskRegistrationScope;Ljava/lang/String;Lkomple/task/integrity/DigestAlgorithm;Lkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static final fun checksum (Lkomple/tool/task/IntegrityTaskRegistrationScope;Lorg/gradle/api/provider/Provider;Lkomple/task/integrity/DigestAlgorithm;Lkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun checksum$default (Lkomple/tool/task/IntegrityTaskRegistrationScope;Ljava/lang/String;Lkomple/task/integrity/DigestAlgorithm;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun checksum$default (Lkomple/tool/task/IntegrityTaskRegistrationScope;Lorg/gradle/api/provider/Provider;Lkomple/task/integrity/DigestAlgorithm;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/tool/task/OutputToolTaskContext : komple/tool/task/ToolTaskContext {
+	public abstract fun getOutputDirectory ()Lorg/gradle/api/file/Directory;
+	public abstract fun getTracker ()Lkomple/task/TaskStateTracker;
+}
+
+public abstract interface class komple/tool/task/TaskRegistrationScope : komple/platform/HasHost, komple/tool/extension/HasExtension {
+	public abstract fun getProviders ()Lorg/gradle/api/provider/ProviderFactory;
+	public abstract fun getToolName ()Ljava/lang/String;
+	public abstract fun getToolNameCompat ()Ljava/lang/String;
+	public abstract fun register (Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun register$default (Lkomple/tool/task/TaskRegistrationScope;Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun skip ()Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun unsupported ()Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public final class komple/tool/task/TaskRegistrationScope$DefaultImpls {
+	public static synthetic fun register$default (Lkomple/tool/task/TaskRegistrationScope;Lkotlin/reflect/KClass;ZLkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+}
+
+public abstract interface class komple/tool/task/ToolTaskContext : komple/exec/HasExecEnvironment, komple/platform/HasHost {
+}
+

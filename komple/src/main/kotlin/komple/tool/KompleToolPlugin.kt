@@ -27,10 +27,30 @@ import komple.kompleRootExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
+/**
+ * The base of a plugin that adds a tool to the build.
+ *
+ * ```kotlin
+ * class NinjaPlugin : KompleToolPlugin() {
+ *
+ *     override fun configure(
+ *         project: Project,
+ *         komple: KompleRootExtension
+ *     ) {
+ *         komple.registerTool<NinjaConfigurator>("Ninja")
+ *     }
+ * }
+ * ```
+ *
+ * The root project applies it, before or after the plugin of Komple. It does nothing without the
+ * plugin of Komple.
+ */
 public abstract class KompleToolPlugin : Plugin<Project> {
 
     /**
-     * Applies the plugin only if Komple was applied.
+     * Calls [configure] once the plugin of Komple is there.
+     *
+     * @throws IllegalStateException if [project] is not the root one
      */
     final override fun apply(project: Project) {
         check(project.parent == null) {
@@ -43,10 +63,9 @@ public abstract class KompleToolPlugin : Plugin<Project> {
     }
 
     /**
-     * Applies `this` plugin on [project].
+     * Registers the tool in [komple], the `komple { }` block of the root project.
      *
-     * It is guaranteed that the komple plugin was applied.
-     * It is not guaranteed that the kmp plugin was applied.
+     * The plugin of Komple is already there. The one of Kotlin can be missing.
      */
     protected abstract fun configure(
         project: Project,

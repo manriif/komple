@@ -19,46 +19,43 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-rootProject.name = "komple-project"
-
-enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-
 pluginManagement {
     includeBuild("build-logic")
 
     repositories {
+        mavenCentral()
         gradlePluginPortal()
+    }
+
+    plugins {
+        id("io.github.manriif.konventions") version file("konventions.version").readText().trim()
     }
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    id("io.github.manriif.konventions")
 }
 
-@Suppress("UnstableApiUsage")
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+rootProject.name = "komple-project"
 
-    repositories {
-        mavenCentral()
-    }
+konventions {
+    repository = "komple"
+    inceptionYear = 2026
+    license = Mit
 }
 
-include(":komple")
-include(":komple-catalog")
-include(":komple-gradle-plugin")
+includeProject("komple")
+includeProject("komple-catalog")
+includeProject("komple-gradle-plugin")
+includeProject("komple-tests")
 
-fun includeTool(name: String) {
-    val projectPath = ":komple-tools:$name"
-    include(projectPath)
-    project(projectPath).name = "komple-tool-$name"
+folder("komple-tool") {
+    includeProject("android-ndk")
+    includeProject("apple-xcode")
+    includeProject("cmake")
+    includeProject("emscripten")
+    includeProject("gnu-sed")
+    includeProject("jextract")
+    includeProject("wabt")
+    includeProject("zig")
 }
-
-includeTool("android-ndk")
-includeTool("apple-xcode")
-includeTool("cmake")
-includeTool("emscripten")
-includeTool("gnu-sed")
-includeTool("jextract")
-includeTool("wabt")
-includeTool("zig")

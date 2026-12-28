@@ -24,12 +24,12 @@ package komple.tool.extension
 import org.gradle.api.provider.Property
 
 /**
- * Tool checksum can be supplied.
+ * The options of a tool that downloads the same file on every machine, and checks its checksum.
  */
 public interface HasChecksumSupport {
 
     /**
-     * Checksum of the downloaded tool.
+     * The checksum of the downloaded file. Another version of the tool needs another checksum.
      */
     public val checksum: Property<String>
 }

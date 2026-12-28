@@ -27,12 +27,21 @@ import komple.project.c.CProject
 import kotlin.reflect.KClass
 
 /**
- * [KompleProject] configurator.
+ * Gives a native project to a tool. Its type tells what the tool can bring. C and C++ projects
+ * share [CProjectConfigurator].
+ *
+ * ```kotlin
+ * when (val configurator = configurator) {
+ *     is CProjectConfigurator -> configurator.registerCompileTask<GccCompileTask> { platform ->
+ *         platform == Platform.linuxX64
+ *     }
+ * }
+ * ```
  */
 public sealed interface ProjectConfigurator {
 
     /**
-     * The [KompleProject] to configure.
+     * The project, as the root project declared it.
      */
     public val project: KompleProject
 }
@@ -42,15 +51,25 @@ public sealed interface ProjectConfigurator {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Configurator for [komple.project.c.CProject].
+ * Gives a [CProject] to a tool, and takes the compilers of the tool. The project can be a
+ * [CppProject][komple.project.cpp.CppProject].
  */
 public interface CProjectConfigurator : ProjectConfigurator {
 
     override val project: CProject
 
     /**
-     * Register a [CCompileTask] that is created when a compilation is created and configured with
-     * [configure].
+     * Offers a compiler for the platforms that [platformFilter] accepts.
+     *
+     * A task of type [klass] exists for each library that a module asks for. The first tool that
+     * accepts a platform compiles for it, in the order of the plugins of the root project.
+     *
+     * A [CppProject][komple.project.cpp.CppProject] only takes a task that extends
+     * [CppCompileTask][komple.project.cpp.CppCompileTask]. It ignores any other one, which would
+     * leave the C++ sources out of the library.
+     *
+     * @param configure sets what the task needs from the tool. Komple has already set the project,
+     * the library and the environment.
      */
     public fun <Task : CCompileTask<*, *>> registerCompileTask(
         klass: KClass<out Task>,
@@ -60,8 +79,23 @@ public interface CProjectConfigurator : ProjectConfigurator {
 }
 
 /**
- * Register a [CCompileTask] that is created when a compilation is created and configured with
- * [configure].
+ * Offers a compiler for the platforms that [platformFilter] accepts.
+ *
+ * ```kotlin
+ * configurator.registerCompileTask<GccCompileTask> { platform ->
+ *     platform == Platform.linuxX64
+ * }
+ * ```
+ *
+ * A task of type [Task] exists for each library that a module asks for. The first tool that accepts
+ * a platform compiles for it, in the order of the plugins of the root project.
+ *
+ * A [CppProject][komple.project.cpp.CppProject] only takes a task that extends
+ * [CppCompileTask][komple.project.cpp.CppCompileTask]. It ignores any other one, which would leave
+ * the C++ sources out of the library.
+ *
+ * @param configure sets what the task needs from the tool. Komple has already set the project, the
+ * library and the environment.
  */
 public inline fun <reified Task : CCompileTask<*, *>> CProjectConfigurator.registerCompileTask(
     noinline configure: (Task.() -> Unit)? = null,

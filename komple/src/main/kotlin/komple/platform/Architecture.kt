@@ -26,23 +26,23 @@ package komple.platform
 import java.io.Serializable
 
 /**
- * CPU Architectures.
+ * The architecture of a processor.
  */
 public sealed interface Architecture : Serializable {
 
     /**
-     * Primary name.
+     * The name that Komple uses, like `x86_64`.
      */
     public val name: String
 
     /**
-     * Alternative name.
+     * The name that Kotlin uses, like `x64`.
      */
     public val altName: String
         get() = name
 
     /**
-     * Supported by toolchains for compilation.
+     * An architecture that Komple runs on.
      */
     public sealed interface Host : Architecture
 
@@ -50,6 +50,9 @@ public sealed interface Architecture : Serializable {
     // ARM
     ///////////////////////////////////////////////////////////////////////////
 
+    /**
+     * ARM with 64 bits, like Apple silicon.
+     */
     public data object Arm64 : Host {
 
         override val name: String
@@ -61,6 +64,9 @@ public sealed interface Architecture : Serializable {
         private fun readResolve(): Any = Arm64
     }
 
+    /**
+     * ARM with 32 bits.
+     */
     public data object Arm32 : Architecture {
 
         override val name: String
@@ -76,6 +82,9 @@ public sealed interface Architecture : Serializable {
     // x86
     ///////////////////////////////////////////////////////////////////////////
 
+    /**
+     * x86 with 64 bits, like the processors of Intel and AMD.
+     */
     public data object X64 : Host {
 
         override val name: String
@@ -87,6 +96,9 @@ public sealed interface Architecture : Serializable {
         private fun readResolve(): Any = X64
     }
 
+    /**
+     * x86 with 32 bits.
+     */
     public data object X86 : Architecture {
 
         override val name: String

@@ -1,4 +1,5 @@
-@file:Suppress("UnstableApiUsage")
+// Gradle 9.9 deprecates these factories. Their replacement does not exist in Gradle 9.0.
+@file:Suppress("UnstableApiUsage", "DEPRECATION")
 
 package komple.gradle.problem
 
@@ -9,6 +10,3 @@ internal val KompleProblemGroup = ProblemGroup.create("komple", "Komple")
 
 internal val KompleHostUnsupportedProblemId =
     ProblemId.create("komple-host", "Host is not supported", KompleProblemGroup)
-
-internal val KompleUnsupportedOperationProblemId =
-    ProblemId.create("komple-task", "Unsupported operation", KompleProblemGroup)

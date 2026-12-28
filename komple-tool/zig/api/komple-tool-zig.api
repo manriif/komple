@@ -1,0 +1,14 @@
+public abstract class komple/tool/zig/ZigExtension : komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+	public final fun getCompilationParams ()Lkomple/tool/zig/compile/ZigCompilationParams;
+	public abstract fun getPublicKey ()Lorg/gradle/api/provider/Property;
+}
+
+public final class komple/tool/zig/ZigPlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+
+public abstract interface class komple/tool/zig/compile/ZigCompilationParams {
+	public abstract fun getLinuxGlibcVersionMin ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWindowsVersionMin ()Lorg/gradle/api/provider/Property;
+}
+

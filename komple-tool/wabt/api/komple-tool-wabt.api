@@ -1,0 +1,4 @@
+public final class komple/tool/wabt/WabtPlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+
