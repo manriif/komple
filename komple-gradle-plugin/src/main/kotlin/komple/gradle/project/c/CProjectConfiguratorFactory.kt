@@ -24,6 +24,7 @@ package komple.gradle.project.c
 import komple.gradle.project.ProjectConfiguratorFactory
 import komple.gradle.tool.DefaultKompleTool
 import komple.project.ProjectConfigurator
+import org.gradle.api.Project
 import kotlin.reflect.KClass
 
 /**
@@ -32,8 +33,11 @@ import kotlin.reflect.KClass
 internal class CProjectConfiguratorFactory(override val kProject: DefaultCProject) :
     ProjectConfiguratorFactory<CProjectExtension> {
 
-    override val extensionType: KClass<out CProjectExtension>
+    override val extensionType: KClass<CProjectExtension>
         get() = CProjectExtension::class
+
+    override fun createExtension(project: Project): CProjectExtension =
+        DefaultCProjectExtension(kProject, project)
 
     override fun createConfigurator(
         extension: CProjectExtension,

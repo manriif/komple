@@ -22,7 +22,8 @@
 package komple.task.integrity
 
 /**
- * Available message digest algorithms.
+ * The algorithm of a checksum. Take [SHA_256], or a longer one, when the publisher of the tool
+ * gives the choice. [MD2], [MD5] and [SHA1] are weak.
  */
 public enum class DigestAlgorithm {
     MD2,

@@ -25,12 +25,31 @@ import org.gradle.api.provider.ListProperty
 import org.gradle.api.tasks.Nested
 
 /**
- * [ExecEnvironment] that can be extended with other [ShellEnvironment]s.
+ * An environment that brings several other ones together, like those of several tools. The root
+ * project registers it, and each module finds it in `komple.execEnvironments`.
+ *
+ * ```kotlin
+ * // build.gradle.kts of the root project
+ * komple {
+ *     execEnvironments {
+ *         register("wasm") {
+ *             addEnvironments(tools.emscripten, tools.gnuSed, tools.wabt)
+ *         }
+ *     }
+ * }
+ * ```
+ *
+ * The order matters. When two of them have an executable or a variable of the same name, the last
+ * one wins. What the environment holds itself, like its own [variables], comes after them all.
+ *
+ * The [commands] run once the `PATH` and the variables are set, so what they change wins over both,
+ * like the `EM_CACHE` of Emscripten.
  */
 public interface ExtendableExecEnvironment : ExecEnvironment {
 
     /**
-     * Extras [ShellEnvironment]s.
+     * The environments that this one brings together. [addEnvironment] and [addEnvironments] fill
+     * it.
      */
     @get:Nested
     public val shellEnvironments: ListProperty<ShellEnvironment>
@@ -41,7 +60,7 @@ public interface ExtendableExecEnvironment : ExecEnvironment {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Adds [other] environment to this [ExtendableExecEnvironment].
+ * Adds [other] after the environments that are already there.
  */
 @IgnorableReturnValue
 public fun ExtendableExecEnvironment.addEnvironment(other: ShellEnvironment) {
@@ -49,7 +68,7 @@ public fun ExtendableExecEnvironment.addEnvironment(other: ShellEnvironment) {
 }
 
 /**
- * Adds [others] environments to this [ExtendableExecEnvironment].
+ * Adds [others], in this order, after the environments that are already there.
  */
 @IgnorableReturnValue
 public fun ExtendableExecEnvironment.addEnvironments(vararg others: ShellEnvironment) {
@@ -57,7 +76,8 @@ public fun ExtendableExecEnvironment.addEnvironments(vararg others: ShellEnviron
 }
 
 /**
- * Adds [other]'s environment to this [ExtendableExecEnvironment].
+ * Adds the environment of [other], like a tool, after those that are already there. The tools that
+ * it depends on do not come with it.
  */
 @IgnorableReturnValue
 public fun ExtendableExecEnvironment.addEnvironment(other: HasShellEnvironment) {
@@ -65,7 +85,8 @@ public fun ExtendableExecEnvironment.addEnvironment(other: HasShellEnvironment) 
 }
 
 /**
- * Adds [others]'s environments to this [ExtendableExecEnvironment].
+ * Adds the environments of [others], like several tools, in this order, after those that are
+ * already there. The tools that they depend on do not come with them.
  */
 @IgnorableReturnValue
 public fun ExtendableExecEnvironment.addEnvironments(vararg others: HasShellEnvironment) {
@@ -73,30 +94,21 @@ public fun ExtendableExecEnvironment.addEnvironments(vararg others: HasShellEnvi
 }
 
 /**
- * Adds [other] environment to this [ExtendableExecEnvironment].
- */
-@IgnorableReturnValue
-public operator fun ExtendableExecEnvironment.plus(other: ShellEnvironment) {
-    addEnvironment(other)
-}
-
-/**
- * Adds [other] environment to this [ExtendableExecEnvironment].
+ * Adds [other] after the environments that are already there, like [addEnvironment].
  */
 public operator fun ExtendableExecEnvironment.plusAssign(other: ShellEnvironment) {
     addEnvironment(other)
 }
 
 /**
- * Adds [other]'s environment to this [ExtendableExecEnvironment].
- */
-@IgnorableReturnValue
-public operator fun ExtendableExecEnvironment.plus(other: HasShellEnvironment) {
-    addEnvironment(other)
-}
-
-/**
- * Adds [other]'s environment to this [ExtendableExecEnvironment].
+ * Adds the environment of [other], like a tool, after those that are already there, like
+ * [addEnvironment].
+ *
+ * ```kotlin
+ * register("wasm") {
+ *     this += tools.emscripten
+ * }
+ * ```
  */
 public operator fun ExtendableExecEnvironment.plusAssign(other: HasShellEnvironment) {
     addEnvironment(other)

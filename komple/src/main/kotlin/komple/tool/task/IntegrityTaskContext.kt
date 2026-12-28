@@ -25,12 +25,12 @@ import org.gradle.api.file.Directory
 import org.gradle.api.provider.Provider
 
 /**
- * Context for tool file(s) integrity.
+ * What the task of an integrity check receives.
  */
 public interface IntegrityTaskContext : ToolTaskContext {
 
     /**
-     * Directory containing previous step file(s).
+     * The folder of the downloaded files.
      */
     public val inputDirectory: Provider<Directory>
 }

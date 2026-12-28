@@ -55,7 +55,7 @@ internal class DefaultInstallTaskRegistrationScope<Extension : KompleToolExtensi
         configure(
             DefaultInstallTaskContext(
                 tracker = tracker,
-                outputDirectory = project.gradle.kompleToolsInstallsDirectory.dir(toolNameCompat),
+                outputDirectory = project.kompleToolsInstallsDirectory.dir(toolNameCompat),
                 cacheDirectory = cacheDirectory,
                 inputDirectory = extractTask.outputDirectory(project.layout),
                 execEnvironmentProvider = context.execEnvironmentProvider,

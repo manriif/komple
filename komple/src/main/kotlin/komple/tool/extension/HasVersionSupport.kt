@@ -24,12 +24,13 @@ package komple.tool.extension
 import org.gradle.api.provider.Property
 
 /**
- * Tool version can be supplied.
+ * The options of a tool that has a version. The tasks that use the tool run again when the version
+ * changes.
  */
 public interface HasVersionSupport {
 
     /**
-     * Version of the tool.
+     * The version of the tool to install.
      */
     public val version: Property<String>
 }

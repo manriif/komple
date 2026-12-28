@@ -21,47 +21,12 @@
  */
 package komple.gradle.util
 
-import java.util.*
-
-///////////////////////////////////////////////////////////////////////////
-// Constants
-///////////////////////////////////////////////////////////////////////////
-
 private val SplitRegex = Regex("""[^a-zA-Z0-9]""")
 
-private val HardKeywords = arrayOf(
-    "as", "break", "class", "continue", "do", "else", "false", "for", "fun", "if", "in",
-    "interface", "is", "null", "object", "package", "return", "super", "this", "throw",
-    "true", "try", "typealias", "typeof", "val", "var", "when", "while"
-)
-
-///////////////////////////////////////////////////////////////////////////
-// Format
-///////////////////////////////////////////////////////////////////////////
-
 /**
- * Capitalizes [this] first character.
+ * Capitalizes [this] first character, whatever the language of the machine.
  */
-@Suppress("NOTHING_TO_INLINE")
-internal inline fun String.capitalize() = replaceFirstChar { char ->
-    if (char.isLowerCase()) {
-        char.titlecase(Locale.getDefault())
-    } else {
-        char.toString()
-    }
-}
-
-/**
- * Decapitalizes [this] first character.
- */
-@Suppress("NOTHING_TO_INLINE")
-internal inline fun String.decapitalize() = replaceFirstChar { char ->
-    if (char.isUpperCase()) {
-        char.lowercase(Locale.getDefault())
-    } else {
-        char.toString()
-    }
-}
+internal fun String.capitalize(): String = replaceFirstChar(Char::uppercaseChar)
 
 /**
  * Transforms [this] to word [separator] separated.
@@ -118,12 +83,13 @@ internal fun String.pascalCased(): String {
 }
 
 /**
- * Returns a valid Kotlin property name (camelCase) from `this` [String].
+ * Returns the camel case form of `this` name, like `androidNdk` for `Android NDK`. A name of one word
+ * becomes lower case.
  */
 internal fun String.camelCased(): String {
     val words = split(SplitRegex)
 
-    val name = if (words.size == 1) {
+    return if (words.size == 1) {
         words.first().lowercase()
     } else {
         words
@@ -135,11 +101,5 @@ internal fun String.camelCased(): String {
                 }
             }
             .joinToString("")
-    }
-
-    return if (name in HardKeywords) {
-        "`$name`"
-    } else {
-        name
     }
 }

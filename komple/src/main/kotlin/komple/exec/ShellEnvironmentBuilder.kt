@@ -25,22 +25,29 @@ import org.gradle.api.file.FileSystemLocation
 import org.gradle.api.provider.Provider
 
 /**
- * Builder for populating a [ShellEnvironment].
+ * Fills the environment of a tool. Each function adds to what the earlier calls gave.
+ *
+ * A provider without a value makes the tasks that use the tool fail.
  */
 public interface ShellEnvironmentBuilder {
 
     /**
-     * Registers a command that will be executed first.
+     * Adds a command that runs before those that use the tool, in the same shell. The first one
+     * added runs first.
+     *
+     * ```kotlin
+     * command(installDirectory.map { Command("source", it.file("environment.sh")) })
+     * ```
      */
     public fun command(commandProvider: Provider<Command>)
 
     /**
-     * Adds [pathProvider] to the environment path variable.
+     * Adds a folder to the `PATH`. The last one added comes first.
      */
     public fun path(pathProvider: Provider<String>)
 
     /**
-     * Defines [valueProvider] as environment variable for [name].
+     * Sets the environment variable [name] to the value of [valueProvider].
      */
     public fun variable(
         name: String,
@@ -53,14 +60,22 @@ public interface ShellEnvironmentBuilder {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Adds [pathProvider] resolved absolute path to the environment path variable.
+ * Adds a folder to the `PATH`. The last one added comes first.
+ *
+ * ```kotlin
+ * path(installDirectory.map { it.dir("bin") })
+ * ```
  */
 public fun ShellEnvironmentBuilder.path(pathProvider: Provider<out FileSystemLocation>) {
     path(pathProvider.map { it.asFile.absolutePath })
 }
 
 /**
- * Defines [valueProvider] resolved absolute path as environment variable for [name].
+ * Sets the environment variable [name] to the absolute path of a folder or of a file.
+ *
+ * ```kotlin
+ * variable("ANDROID_NDK_HOME", installDirectory)
+ * ```
  */
 public fun ShellEnvironmentBuilder.variable(
     name: String,

@@ -22,12 +22,16 @@
 package komple.platform
 
 /**
- * Represents a Komple entity associated with a [Host].
+ * Something that knows the machine that runs the build, like the scopes where a tool registers its
+ * tasks.
  */
 public interface HasHost {
 
     /**
-     * The [Host] associated with the entity.
+     * The machine that runs the build.
+     *
+     * In a tool, read it before a lambda that runs later, like the one of `map` or of a task. The
+     * scope is closed by then, and the call fails.
      */
     public val host: Host
 }

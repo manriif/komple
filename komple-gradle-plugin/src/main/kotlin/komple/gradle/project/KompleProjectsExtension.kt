@@ -24,6 +24,8 @@ package komple.gradle.project
 import org.gradle.api.plugins.ExtensionAware
 
 /**
- * Projects configured by tools.
+ * The native projects of the root project, as a module sees them. Each one is a property with its
+ * name in camel case, like `komple.projects.sqlite`. A name of one word becomes lower case, so
+ * `myLib` gives `komple.projects.mylib`.
  */
 public interface KompleProjectsExtension : ExtensionAware

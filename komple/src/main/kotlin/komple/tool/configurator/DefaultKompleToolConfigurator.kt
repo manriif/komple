@@ -32,8 +32,33 @@ import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.TaskProvider
 
 /**
- * Base for implementor of [KompleToolConfigurator] with a default implementation for common properties and
- * methods.
+ * A [KompleToolConfigurator] that skips each step and brings nothing, so that a tool only writes
+ * what it has.
+ *
+ * ```kotlin
+ * abstract class NinjaConfigurator @Inject constructor(name: String) :
+ *     DefaultKompleToolConfigurator<NinjaExtension>(name) {
+ *
+ *     override fun supportHost(host: Host): Boolean = host.architecture == Architecture.X64
+ *
+ *     override fun ExtensionConfigurationScope<NinjaExtension>.configureExtension(): NinjaExtension =
+ *         createExtension {
+ *             extension.version.convention("1.12.1")
+ *         }
+ *
+ *     override fun DownloadTaskRegistrationScope<NinjaExtension>.registerDownloadTask(): TaskProvider<*> =
+ *         url(extension.version.map { "https://example.com/ninja-$it.zip" })
+ *
+ *     override fun ExtractTaskRegistrationScope<NinjaExtension>.registerExtractTask(): TaskProvider<*> =
+ *         unzip()
+ *
+ *     override fun ShellEnvironmentBuilderScope<NinjaExtension>.configureEnvironment() {
+ *         path(installDirectory)
+ *     }
+ * }
+ * ```
+ *
+ * @property toolName the name that the plugin of the tool registered
  */
 public abstract class DefaultKompleToolConfigurator<Extension : KompleToolExtension>(
     @Internal protected val toolName: String

@@ -47,7 +47,7 @@ internal abstract class DefaultTaskContext(
 }
 
 /**
- * Default implementation of [ExtractTaskContext].
+ * Base for implementors of [OutputToolTaskContext].
  */
 internal abstract class DefaultOutputTaskContext(
     override val tracker: TaskStateTracker,

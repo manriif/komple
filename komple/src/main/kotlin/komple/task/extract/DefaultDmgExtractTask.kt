@@ -28,11 +28,15 @@ import org.gradle.api.tasks.Internal
 import java.io.File
 
 /**
- * Task extracting files from a `.dmg` file by delegating to [extractor].
+ * Extracts a tool from a disk image with a [DmgContentExtractor]. A tool registers it with
+ * [dmg][komple.tool.task.dmg].
  */
 @CacheableTask
 public abstract class DefaultDmgExtractTask : DmgExtractTask() {
 
+    /**
+     * Copies the files. Another extractor does not run the task again, since it is not an input.
+     */
     @get:Internal
     public abstract val extractor: Property<DmgContentExtractor>
 

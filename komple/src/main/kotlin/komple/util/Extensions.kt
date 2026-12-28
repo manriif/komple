@@ -25,7 +25,9 @@ import komple.KompleInternalApi
 import org.gradle.api.Project
 
 /**
- * Returns the extension of type [Extension] registered as [name].
+ * Returns the extension called [name].
+ *
+ * @throws IllegalStateException if there is none of type [Extension]
  */
 @KompleInternalApi
 public inline fun <reified Extension> Project.getExtensionByName(name: String): Extension {

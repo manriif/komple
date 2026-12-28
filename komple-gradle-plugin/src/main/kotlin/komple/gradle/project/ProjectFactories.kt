@@ -21,12 +21,14 @@
  */
 package komple.gradle.project
 
+import komple.gradle.SharedElements
 import komple.gradle.project.c.CProjectConfiguratorFactory
 import komple.gradle.project.c.DefaultCProject
 import komple.gradle.project.c.configureConventions
+import komple.gradle.project.cpp.DefaultCppProject
 import komple.project.KompleProject
 import komple.project.c.CProject
-import org.gradle.api.DomainObjectSet
+import komple.project.cpp.CppProject
 import org.gradle.api.ExtensiblePolymorphicDomainObjectContainer
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.newInstance
@@ -36,9 +38,16 @@ import org.gradle.kotlin.dsl.newInstance
  */
 internal fun Project.registerProjectFactories(
     projects: ExtensiblePolymorphicDomainObjectContainer<KompleProject>,
-    factories: DomainObjectSet<ProjectConfiguratorFactory<*>>
+    factories: SharedElements<ProjectConfiguratorFactory<*>>
 ) {
     registerProjectFactory<CProject, DefaultCProject>(
+        projects = projects,
+        factories = factories,
+        configureConventions = DefaultCProject::configureConventions,
+        createFactory = ::CProjectConfiguratorFactory
+    )
+
+    registerProjectFactory<CppProject, DefaultCppProject>(
         projects = projects,
         factories = factories,
         configureConventions = DefaultCProject::configureConventions,
@@ -54,14 +63,13 @@ internal fun Project.registerProjectFactories(
  */
 internal inline fun <reified P : KompleProject, reified I : P> Project.registerProjectFactory(
     projects: ExtensiblePolymorphicDomainObjectContainer<KompleProject>,
-    factories: DomainObjectSet<ProjectConfiguratorFactory<*>>,
+    factories: SharedElements<ProjectConfiguratorFactory<*>>,
     crossinline configureConventions: (I, Project) -> Unit,
     crossinline createFactory: (I) -> ProjectConfiguratorFactory<*>,
     vararg args: Any
 ) {
     projects.registerFactory(P::class.java) { name ->
         objects.newInstance<I>(name, *args).apply {
-            configureCommonConventions(this@registerProjectFactory)
             configureConventions(this, this@registerProjectFactory)
             factories.add(createFactory(this))
         }

@@ -24,29 +24,35 @@ package komple.platform
 import java.io.Serializable
 
 /**
- * Host for which project is applied.
+ * The machine that runs the build. The `komple { }` block of the root project gives it as `host`,
+ * and so do the scopes where a tool registers its tasks.
+ *
+ * ```kotlin
+ * val (operatingSystem, architecture) = host
+ * ```
  */
 public interface Host : Serializable {
 
     /**
-     * Operating system the host is running.
+     * The system of the machine.
      */
     public val operatingSystem: OperatingSystem.Host
 
     /**
-     * CPU architecture of the host.
+     * The architecture of the JDK that runs Gradle. It is the one of the machine, unless the system
+     * emulates the JDK, like an x64 one on Apple silicon.
      */
     public val architecture: Architecture.Host
 
     /**
-     * Returns the [operatingSystem] when destructuring.
+     * Returns [operatingSystem], as the first part of the host.
      */
     public operator fun component1(): OperatingSystem.Host {
         return operatingSystem
     }
 
     /**
-     * Returns the [architecture] when destructuring.
+     * Returns [architecture], as the second part of the host.
      */
     public operator fun component2(): Architecture.Host {
         return architecture

@@ -37,19 +37,20 @@ internal const val TASK_TOOL_DOWNLOAD_POSTFIX = "Download"
 internal const val TASK_TOOL_INTEGRITY_POSTFIX = "Integrity"
 internal const val TASK_TOOL_EXTRACT_POSTFIX = "Extract"
 internal const val TASK_TOOL_INSTALL_POSTFIX = "Install"
+internal const val TASK_TOOL_CLEAN_POSTFIX = "Clean"
 
 ///////////////////////////////////////////////////////////////////////////
 // Registration
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Returns a conventional name for a task and for the tool.
+ * Returns the name of a task of the tool [toolName], like `androidNdkInstall`.
  */
 internal fun toolTaskName(toolName: String, postfix: String): String =
     "${toolName.camelCased()}$postfix"
 
 /**
- * Registers tool task and applies default configuration.
+ * Registers a task of a tool, which has a tracker and shows in the group of the tools.
  */
 internal fun <T : Task> TaskContainer.registerToolTask(
     name: String,

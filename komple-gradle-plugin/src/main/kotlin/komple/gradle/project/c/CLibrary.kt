@@ -27,24 +27,31 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.TaskProvider
 
 /**
- * C Library.
+ * A library that a module asked for, with [createLibrary][CProjectExtension.createLibrary]. Komple
+ * compiles it once a task needs its file.
+ *
+ * ```kotlin
+ * tasks.register<Copy>("collectLibrary") {
+ *     // Compiles the library before the copy
+ *     from(library.libraryFile)
+ *     into(layout.buildDirectory.dir("collected"))
+ * }
+ * ```
  */
 public interface CLibrary {
 
     /**
-     * Library related compilation.
+     * The platform, the type and the file of the library.
      */
     public val compilation: CCompilation
 
     /**
-     * Provider of the task responsible for compiling the library.
-     * The generated library is the task output.
+     * The task that compiles the library, for a task that depends on it.
      */
     public val compileTaskProvider: TaskProvider<*>
 
     /**
-     * Generated library file.
-     * This can be passed to a task input to create an implicit dependency on [compileTaskProvider].
+     * The file of the library. A task that takes it as an input compiles the library first.
      */
     public val libraryFile: Provider<RegularFile>
 }

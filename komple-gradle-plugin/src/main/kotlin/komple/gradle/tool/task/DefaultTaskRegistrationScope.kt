@@ -21,6 +21,7 @@
  */
 package komple.gradle.tool.task
 
+import komple.gradle.kompleToolsInstallsDirectory
 import komple.gradle.platform.configureUnsupportedHost
 import komple.gradle.problem.ProblemThrowerTask
 import komple.gradle.tool.KompleToolConfigContext
@@ -86,6 +87,7 @@ internal abstract class DefaultTaskRegistrationScope<E : KompleToolExtension, C 
             type = ProblemThrowerTask::class,
             cacheable = false
         ) {
+            outputs.dir(project.kompleToolsInstallsDirectory.dir(toolNameCompat))
             configure()
         }
 

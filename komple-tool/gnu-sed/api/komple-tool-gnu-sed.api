@@ -1,0 +1,15 @@
+public abstract interface class komple/tool/gnused/GnuSedChecksums {
+	public abstract fun getLinuxAarch64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLinuxX64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMacosAarch64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMacosX64 ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/tool/gnused/GnuSedExtension : komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+	public final fun getChecksums ()Lkomple/tool/gnused/GnuSedChecksums;
+}
+
+public final class komple/tool/gnused/GnuSedPlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+

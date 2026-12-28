@@ -42,18 +42,26 @@ import komple.task.enableTracking
 import org.gradle.api.file.Directory
 import org.gradle.api.file.ProjectLayout
 import org.gradle.api.model.ObjectFactory
+import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskContainer
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.kotlin.dsl.assign
 import org.gradle.kotlin.dsl.newInstance
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
-import javax.inject.Inject
 
 /**
- * Extension for a configured C project.
+ * A C or C++ project, as a module sees it, like `komple.projects.sqlite`. It compiles the libraries
+ * of the project, and binds them to Kotlin/Native.
+ *
+ * ```kotlin
+ * val libraries = listOf(Platform.linuxX64, Platform.macosArm64)
+ *     // Only a Mac compiles for macOS
+ *     .filter { komple.projects.sqlite.hasCompiler(it) }
+ *     .map { komple.projects.sqlite.createLibrary(CLibraryType.Shared, it) }
+ * ```
  */
-public abstract class CProjectExtension @Inject internal constructor(
+public abstract class CProjectExtension internal constructor(
     internal val cProject: DefaultCProject,
     internal val tasks: TaskContainer,
     internal val layout: ProjectLayout,
@@ -95,22 +103,30 @@ public abstract class CProjectExtension @Inject internal constructor(
     }
 
     /**
-     * Indicates whether there is a registered compiler able to produces a library for [platform].
+     * Returns whether a tool of the build compiles for [platform] on this machine.
+     *
+     * It does not look at the type of the library. The task of a shared one fails for Android, iOS,
+     * tvOS and watchOS.
      */
     public fun hasCompiler(platform: Platform): Boolean =
         compileTaskFactories.any { it.platformFilter(platform) }
 
     /**
-     * Indicates whether there is a registered compiler able to produces a library for [target].
+     * Returns whether a tool of the build compiles for the platform of [target] on this machine.
+     *
+     * It does not look at the type of the library. The task of a shared one fails for Android, iOS,
+     * tvOS and watchOS.
      */
     public fun hasCompiler(target: KotlinNativeTarget): Boolean =
         target.konanTarget.toPlatform()?.let(::hasCompiler) ?: false
 
     /**
-     * Registers a task that generate a library of type [type] for the provided [platform].
+     * Registers the task that compiles the library of type [type] for [platform], and returns the
+     * library. It returns `null` when no tool of the build compiles for [platform] on this machine.
      *
-     * If no library could be created for [platform] then `null` is returned and no task is
-     * registered
+     * The first tool that accepts the platform compiles it, in the order of the plugins of the root
+     * project. A module asks once for each type and each platform. The next time, the call fails,
+     * since the task is already there.
      */
     public fun createLibraryOrNull(
         type: CLibraryType,
@@ -150,10 +166,19 @@ public abstract class CProjectExtension @Inject internal constructor(
     }
 
     /**
-     * Registers a task that generate a library of type [type] for the provided [platform].
+     * Registers the task that compiles the library of type [type] for [platform], and returns the
+     * library.
      *
-     * @throws CompilerNotFoundException if there is no compiler able to produce a library for
-     * [platform].
+     * ```kotlin
+     * val library = komple.projects.sqlite.createLibrary(CLibraryType.Shared, Platform.linuxX64)
+     * ```
+     *
+     * The first tool that accepts the platform compiles it, in the order of the plugins of the root
+     * project. A module asks once for each type and each platform. The next time, the call fails,
+     * since the task is already there.
+     *
+     * The call also fails when no tool of the build compiles for [platform] on this machine.
+     * [hasCompiler] tells it beforehand, and [createLibraryOrNull] returns `null` instead.
      */
     public fun createLibrary(
         type: CLibraryType,
@@ -164,11 +189,14 @@ public abstract class CProjectExtension @Inject internal constructor(
     )
 
     /**
-     * Registers a task that generates a library of type [type] for the provided [target].
-     * Note that the `LINUX_ARM32_HFP` target is not supported.
+     * Registers the task that compiles the library of type [type] for [target], binds the library
+     * to this target, and returns it. It returns `null` when no tool of the build compiles for
+     * [target] on this machine, or when Komple does not have its platform, like the one of
+     * `linuxArm32Hfp`.
      *
-     * If no library could be created for [target] then `null` is returned and no task is
-     * registered.
+     * [createLibrary] tells more about the bindings, and about a second call.
+     *
+     * @param configureInterop sets the options of the bindings
      */
     public fun createLibraryOrNull(
         type: CLibraryType,
@@ -192,6 +220,7 @@ public abstract class CProjectExtension @Inject internal constructor(
                 ) {
                     this.cProject = kProject
                     this.platform = platform
+                    this.libraryType = type
                     this.libraryFile = library.libraryFile
                 }
 
@@ -201,17 +230,30 @@ public abstract class CProjectExtension @Inject internal constructor(
                 configureInterop?.invoke(settings)
 
                 val cInteropDir = layout.projectGeneratedOutputDir(cProject.name, "cinterops")
-                val defFileName = "${cProject.name.dashCased()}-${platform.altName}.def"
-                val defFileProvider = cInteropDir.map { it.file(defFileName) }
+                val fileName = "${cProject.name.dashCased()}-${platform.altName}"
+                val defFileProvider = cInteropDir.map { it.file("$fileName.def") }
 
                 generateDef.configure {
                     this.excludedFunctions = settings.excludedFunctions
                     this.noStringConversion = settings.noStringConversion
                     this.definitionFile = defFileProvider
+                    this.macroHeaderFile = cInteropDir.map { it.file("$fileName.h") }
                 }
 
                 project.tasks.named(interopProcessingTaskName).configure {
                     dependsOn(generateDef)
+
+                    // The interop reads the files that the `.def` file names, but Kotlin only tracks
+                    // the `.def` file (Kotlin 2.5.0)
+                    inputs.file(generateDef.flatMap { it.libraryFile })
+                        .withPropertyName("kompleLibraryFile")
+                        .withPathSensitivity(PathSensitivity.NONE)
+                        .optional()
+
+                    // Most projects do not have this one
+                    inputs.files(generateDef.flatMap { it.macroHeaderFile })
+                        .withPropertyName("kompleMacroHeaderFile")
+                        .withPathSensitivity(PathSensitivity.NONE)
                 }
 
                 definitionFile = defFileProvider
@@ -223,11 +265,26 @@ public abstract class CProjectExtension @Inject internal constructor(
     }
 
     /**
-     * Registers a task that generates a library of type [type] for the provided [target].
-     * Note that the `LINUX_ARM32_HFP` target is not supported.
+     * Registers the task that compiles the library of type [type] for [target], binds the library
+     * to this target, and returns it.
      *
-     * @throws CompilerNotFoundException if there is no compiler able to produce a library for
-     * [target].
+     * ```kotlin
+     * kotlin {
+     *     komple.projects.sqlite.createLibrary(CLibraryType.Static, linuxX64()) {
+     *         excludedFunctions.add("sqlite3_win32_set_directory8")
+     *     }
+     * }
+     * ```
+     *
+     * The main compilation of the target gets the bindings, in the package of the project. They
+     * hold a static library. A program looks for a shared one when it starts.
+     *
+     * A target takes a single library of a project, shared or static. A second call for it fails.
+     *
+     * The call fails when no tool of the build compiles for [target] on this machine. [hasCompiler]
+     * tells it beforehand, and [createLibraryOrNull] returns `null` instead.
+     *
+     * @param configureInterop sets the options of the bindings
      */
     public fun createLibrary(
         type: CLibraryType,

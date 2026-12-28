@@ -23,24 +23,25 @@ package komple
 
 import org.gradle.api.Project
 import org.gradle.api.resources.MissingResourceException
-import org.gradle.internal.extensions.core.extra
-import java.util.*
+import org.gradle.kotlin.dsl.extra
+import java.util.Properties
 
 private const val PROPERTIES_FILE = "komple.properties"
 private const val PROPERTIES_PREFIX = "komple"
 
 /**
- * Identifier of the Komple group.
+ * The group of the artifacts of Komple.
  */
 public const val KOMPLE_GROUP: String = "io.github.manriif.komple"
 
 /**
- * Identifier of the Komple Gradle plugin.
+ * The identifier of the Gradle plugin of Komple.
  */
 public const val KOMPLE_PLUGIN_ID: String = KOMPLE_GROUP
 
 /**
- * Name of the [KompleRootExtension].
+ * The name of the extension that the plugin adds to a project, for the `komple { }` block of its
+ * script. The one of the root project is a [KompleRootExtension].
  */
 public const val KOMPLE_EXTENSION_NAME: String = "komple"
 
@@ -49,19 +50,19 @@ public const val KOMPLE_EXTENSION_NAME: String = "komple"
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Injects [PROPERTIES_FILE]'s properties into project.
+ * Gives this project the default versions and checksums of the built-in tools, which [loader] finds
+ * in the file `komple.properties`. They become extra properties, with `komple.` in front of their
+ * names.
+ *
+ * A property that the project already has keeps its value.
  */
 @KompleInternalApi
 public fun Project.loadKompleProperties(loader: ClassLoader) {
-    val resource = try {
-        loader.getResource(PROPERTIES_FILE)
-    } catch (cause: Throwable) {
-        throw MissingResourceException("File $PROPERTIES_FILE is missing", cause)
-    }
+    val stream = loader.getResourceAsStream(PROPERTIES_FILE)
+        ?: throw MissingResourceException("File $PROPERTIES_FILE is missing")
 
-    val properties = Properties().apply {
-        load(resource.openStream())
-    }
+    val properties = Properties()
+    stream.use(properties::load)
 
     properties.forEach { (key, value) ->
         val propertyName = "$PROPERTIES_PREFIX.$key"
@@ -73,10 +74,11 @@ public fun Project.loadKompleProperties(loader: ClassLoader) {
 }
 
 /**
- * Returns the value of the komple property [name] as a [String] using [extra].
+ * Returns the value of [name] in `komple.properties`, like the one of `cmake.version`. A project
+ * that sets it itself, like in `gradle.properties`, has its own value.
  *
- * @throws ClassCastException if the returned value is not a [String].
- * @throws NullPointerException if the returned value is `null` or do not exist.
+ * @throws NullPointerException if there is no such property
+ * @throws ClassCastException if the project gave it a value that is not a [String]
  */
 @KompleInternalApi
 public fun Project.kompleProperty(name: String): String {

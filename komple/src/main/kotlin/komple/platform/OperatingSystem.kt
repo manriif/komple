@@ -26,28 +26,29 @@ package komple.platform
 import java.io.Serializable
 
 /**
- * Operating Systems.
+ * An operating system. A library can be compiled for each of them, and those that Komple runs on
+ * are [Host] too.
  */
 public sealed interface OperatingSystem : Serializable {
 
     /**
-     * Primary name.
+     * The name that Komple uses, like `windows`.
      */
     public val name: String
 
     /**
-     * Alternative name.
+     * The other name of the system. Only Windows has one, `mingw`, as Kotlin calls it.
      */
     public val altName: String
         get() = name
 
     /**
-     * Library information.
+     * How the system names the files of its libraries.
      */
     public val library: Library
 
     /**
-     * Supported by toolchains for compilation.
+     * A system that Komple runs on.
      */
     public sealed interface Host : OperatingSystem
 
@@ -55,12 +56,18 @@ public sealed interface OperatingSystem : Serializable {
     // Darwin
     ///////////////////////////////////////////////////////////////////////////
 
+    /**
+     * A system of Apple.
+     */
     public sealed class Darwin : OperatingSystem {
 
         final override val library: Library
             get() = Library.Darwin
     }
 
+    /**
+     * macOS.
+     */
     public data object MacOS : Darwin(), Host {
 
         override val name: String
@@ -69,8 +76,14 @@ public sealed interface OperatingSystem : Serializable {
         private fun readResolve(): Any = MacOS
     }
 
+    /**
+     * iOS. `OperatingSystem.IOS` alone is the one of the devices.
+     */
     public sealed class IOS : Darwin() {
 
+        /**
+         * iOS in the simulator of Xcode, which needs libraries of its own.
+         */
         public data object Simulator : IOS() {
 
             override val name: String
@@ -79,6 +92,9 @@ public sealed interface OperatingSystem : Serializable {
             private fun readResolve(): Any = Simulator
         }
 
+        /**
+         * iOS on the devices.
+         */
         public companion object Default : IOS() {
 
             override val name: String
@@ -90,8 +106,14 @@ public sealed interface OperatingSystem : Serializable {
         }
     }
 
+    /**
+     * tvOS. `OperatingSystem.TvOS` alone is the one of the devices.
+     */
     public sealed class TvOS : Darwin() {
 
+        /**
+         * tvOS in the simulator of Xcode, which needs libraries of its own.
+         */
         public data object Simulator : TvOS() {
 
             override val name: String
@@ -100,6 +122,9 @@ public sealed interface OperatingSystem : Serializable {
             private fun readResolve(): Any = Simulator
         }
 
+        /**
+         * tvOS on the devices.
+         */
         public companion object Default : TvOS() {
 
             override val name: String
@@ -112,8 +137,15 @@ public sealed interface OperatingSystem : Serializable {
         }
     }
 
+    /**
+     * watchOS. `OperatingSystem.WatchOS` alone is the one of the watches whose pointers have 32
+     * bits.
+     */
     public sealed class WatchOS : Darwin() {
 
+        /**
+         * watchOS on the watches whose pointers have 64 bits.
+         */
         public data object Device : WatchOS() {
 
             override val name: String
@@ -122,6 +154,9 @@ public sealed interface OperatingSystem : Serializable {
             private fun readResolve(): Any = Device
         }
 
+        /**
+         * watchOS in the simulator of Xcode, which needs libraries of its own.
+         */
         public data object Simulator : WatchOS() {
 
             override val name: String
@@ -130,6 +165,9 @@ public sealed interface OperatingSystem : Serializable {
             private fun readResolve(): Any = Simulator
         }
 
+        /**
+         * watchOS on the watches whose pointers have 32 bits.
+         */
         public companion object Default : WatchOS() {
 
             override val name: String
@@ -145,12 +183,18 @@ public sealed interface OperatingSystem : Serializable {
     // Linux
     ///////////////////////////////////////////////////////////////////////////
 
+    /**
+     * A system that names its libraries as Linux does.
+     */
     public sealed class LinuxLike : OperatingSystem {
 
         final override val library: Library
             get() = Library.Linux
     }
 
+    /**
+     * Android.
+     */
     public data object Android : LinuxLike() {
 
         override val name: String
@@ -159,6 +203,9 @@ public sealed interface OperatingSystem : Serializable {
         private fun readResolve(): Any = Android
     }
 
+    /**
+     * Linux.
+     */
     public data object Linux : LinuxLike(), Host {
 
         override val name: String
@@ -171,6 +218,9 @@ public sealed interface OperatingSystem : Serializable {
     // Windows
     ///////////////////////////////////////////////////////////////////////////
 
+    /**
+     * Windows.
+     */
     public data object Windows : Host {
 
         override val name: String

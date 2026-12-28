@@ -25,14 +25,19 @@ import komple.exec.Command
 import java.io.File
 
 /**
- * Provides an extraction command.
+ * Gives the command that extracts a tool.
+ *
+ * ```kotlin
+ * command { inputDirectory, outputDirectory ->
+ *     Command("7z", "x", inputDirectory.singleFile, "-o$outputDirectory")
+ * }
+ * ```
  */
 public fun interface ExtractCommandProvider {
 
     /**
-     * Returns the command used to extract content from [inputDirectory] into [outputDirectory].
-     *
-     * The working directory is set to [inputDirectory] before the command gets executed.
+     * Returns the command that extracts the files of [inputDirectory] into [outputDirectory], which
+     * is empty. It runs in [inputDirectory].
      */
     public fun createCommand(
         inputDirectory: File,

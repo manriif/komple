@@ -52,7 +52,7 @@ internal class DefaultExtractTaskRegistrationScope<Extension : KompleToolExtensi
         configure(
             DefaultExtractTaskContext(
                 tracker = tracker,
-                outputDirectory = project.gradle.kompleToolsExtractsDirectory.dir(toolNameCompat),
+                outputDirectory = project.kompleToolsExtractsDirectory.dir(toolNameCompat),
                 inputDirectory = integrityTask.outputDirectory(project.layout),
                 execEnvironmentProvider = context.execEnvironmentProvider,
                 host = context.host,

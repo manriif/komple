@@ -21,49 +21,35 @@
  */
 plugins {
     `version-catalog`
-    alias(libs.plugins.conventions.common)
+    alias(konventionsLibs.plugins.common)
+    alias(libs.plugins.conventions.tested)
 }
 
-private val SplitRegex = Regex("""[^a-zA-Z0-9]""")
-
-private fun String.toPluginAlias(): String {
-    val prefix: String
-
-    val words = split(SplitRegex)
-        .also { prefix = it[0] }
-        .drop(1)
-
-    val alias = if (words.size == 1) words.first() else {
-        words
-            .mapIndexed { index, word ->
-                if (index == 0) {
-                    word.lowercase()
-                } else {
-                    word.replaceFirstChar(Char::titlecase)
-                }
-            }
-            .joinToString("")
-    }
-
-    return "$prefix-$alias"
+local {
+    name = "Komple Version Catalog"
+    description = "Version catalog for Komple runtime and tools."
 }
+
+/**
+ * Returns the camel case form of `this` folder name, like `androidNdk` for `android-ndk`.
+ */
+private fun String.camelCased(): String = split('-')
+    .joinToString("") { it.replaceFirstChar(Char::uppercaseChar) }
+    .replaceFirstChar(Char::lowercaseChar)
 
 catalog {
     versionCatalog {
         val komple = "komple"
-        val group = projectGroup
+        val group = project.group.toString()
 
-        version(komple, libs.versions.komple.get())
+        version(komple, project.version.toString())
         plugin(komple, group).versionRef(komple)
 
         library(komple, group, komple).versionRef(komple)
         library("kompleGradlePlugin", group, "komple-gradle-plugin").versionRef(komple)
 
-        rootProject.subprojects.forEach { project ->
-            if (project.path.startsWith(":komple-tools:")) {
-                plugin(project.toolName.toPluginAlias(), project.toolPluginId)
-                    .versionRef(komple)
-            }
+        toolNames.forEach { tool ->
+            plugin("tool-${tool.camelCased()}", "$group-tool-$tool").versionRef(komple)
         }
     }
 }

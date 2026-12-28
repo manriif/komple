@@ -1,106 +1,115 @@
-[ksqlite]: https://github.com/manriif/ksqlite
-
-[website]: https://manriif.github.io/komple
-
 # Komple
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![API](https://img.shields.io/badge/API-dokka-green)][website]
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![API](https://img.shields.io/badge/API-dokka-green)](https://manriif.github.io/komple/docs/)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.manriif.komple/komple-gradle-plugin?label=Maven%20Central&logo=apache-maven)](https://central.sonatype.com/artifact/io.github.manriif.komple/komple-gradle-plugin)
 [![Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/io.github.manriif.komple?label=Plugin%20Portal&logo=gradle)](https://plugins.gradle.org/plugin/io.github.manriif.komple)
 
-Komple is a Gradle plugin that downloads, verifies, installs and exposes native development
-tools, such as compilers, SDKs and CLI utilities, directly from your build. There's no need for
-a system-wide package manager or a pre-provisioned CI image. Your build declares the tools it
-needs, Komple pulls them into the project's own cache, and hands them back through a composable
-shell environment and, for compilers, a native project abstraction any registered tool can
-contribute to.
-
-## Table of contents
-
-- [Why](#why)
-- [Concepts](#concepts)
-- [Requirements](#requirements)
-- [Getting started](#getting-started)
-    - [Installing Komple](#installing-komple)
-    - [Installing tools](#installing-tools)
-    - [Configuring tools](#configuring-tools)
-    - [Consuming tools](#consuming-tools)
-- [Tool dependencies](#tool-dependencies)
-- [Execution environments](#execution-environments)
-- [Creating a (C) project](#creating-a-c-project)
-- [Creating a custom tool](#creating-a-custom-tool)
-- [Cache](#cache)
-- [Real-world example](#real-world-example)
-- [Modules](#modules)
-- [Documentation](#documentation)
-- [License](#license)
-- [Contributing](#contributing)
-
-## Why
-
-Komple started as part of **[Ksqlite][ksqlite]**, a Kotlin Multiplatform SQLite bindings
-library. As Ksqlite grew to need more toolchains (Android NDK, Xcode, Emscripten, ...) that had
-nothing to do with SQLite itself, that part of the build was carved out into its own project,
-called Komple.
-
-## Concepts
-
-- **Tool.** An external toolchain Komple can download, verify, extract and install on behalf of
-  a build, from a full compiler to a plain CLI utility.
-- **Shell.** The composable execution environment (`PATH` entries, environment variables) a tool
-  exposes once installed. Other tools and custom tasks can depend on it to run the tool's
-  executables.
-- **Project.** A typed unit of native sources. Currently a C project (header, include
-  directories, per-platform compiler/linker options, etc.) that installed tools can contribute a
-  compiler or a binding generator to.
-
-## Requirements
-
-- Gradle 9.0.0 or newer (older versions probably work too, but that's untested)
-- JDK 17 or above
-- A few gigabytes of free disk space (SSD recommended). The exact amount depends on which tools
-  you apply
-- `make` available on Unix, required by tools that are built from source
-
-> [!CAUTION]
-> Windows support is shaky, mainly because I don't own a machine running it. Expect missing
-> features or rough edges on the tools I couldn't personally test. Development happens on Apple
-> Silicon. Linux should work too, but "should" is doing a lot of heavy lifting in that sentence.
-
-> [!NOTE]
-> Komple is built with Kotlin scripts (`build.gradle.kts`) in mind and hasn't been tested with
-> Groovy, so your mileage may vary.
-
-## Getting started
-
-### Installing Komple
-
-Komple is published as
-a [version catalog](https://docs.gradle.org/current/userguide/version_catalogs.html#sec:importing-published-catalog)
-that bundles a single `komple` version for every module and tool plugin:
+A Gradle plugin that downloads, verifies and installs native development tools, like compilers and
+SDKs, and compiles C and C++ projects with them.
 
 ```kotlin
-// settings.gradle.kts
-dependencyResolutionManagement {
-    versionCatalogs {
-        create("kompleLibs") {
-            from("io.github.manriif.komple:komple-catalog:<version>")
+// build.gradle.kts of the root project
+import komple.project.c.CProject
+
+plugins {
+    alias(kompleLibs.plugins.komple)
+    alias(kompleLibs.plugins.tool.zig)
+}
+
+komple {
+    projects {
+        register<CProject>("sqlite") {
+            headerFile = file("sqlite/sqlite3.h")
+            sourceFiles.from(file("sqlite/sqlite3.c"))
         }
     }
 }
 ```
 
-That gives you the `komple` plugin alias, one `tool-<name>` plugin alias per built-in tool (e.g.
-`tool-cmake`, `tool-androidNdk`, `tool-gnuSed`), and the `kompleGradlePlugin` library alias if
-you need it in your `build-logic`.
+```kotlin
+// build.gradle.kts of a module
+import komple.platform.Platform
+import komple.project.c.CLibraryType
 
-### Installing tools
+plugins {
+    alias(kompleLibs.plugins.komple)
+}
 
-Apply the Komple plugin on the **root project**, plus one plugin per tool the build needs:
+// Installs Zig the first time that a task needs the library
+val library = komple.projects.sqlite.createLibrary(CLibraryType.Shared, Platform.linuxX64)
+```
+
+## Table of contents
+
+- [Why Komple](#why-komple)
+- [What it offers](#what-it-offers)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Usage](#usage)
+- [Project state](#project-state)
+- [Modules](#modules)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Why Komple
+
+Komple started as part of [Ksqlite](https://github.com/manriif/ksqlite), a Kotlin Multiplatform
+library that binds SQLite. The build of Ksqlite needed more and more toolchains, like the Android
+NDK, Xcode and Emscripten, which had nothing to do with SQLite. That part became Komple.
+
+## What it offers
+
+- **Tools that the build declares.** Nobody installs a package or prepares a CI image. Komple
+  downloads a tool, checks it, and installs it in the folder of the project, only when a task needs
+  it. [Built-in tools](#built-in-tools) lists those that come with Komple.
+- **C and C++ projects.** The root project declares the sources once. A module asks for a shared or
+  a static library for a platform, and the tool that supports the platform compiles it. The built-in
+  tools cover Android, Linux, Windows and the platforms of Apple.
+- **Kotlin/Native bindings.** A library for a Kotlin/Native target comes with its cinterop.
+- **Java bindings.** jextract generates them from the header of the project.
+- **Environments.** A task runs commands with the tools that it names on its `PATH`.
+- **Custom tools.** A build brings its own tools through the API that the built-in ones use.
+
+Komple supports the configuration cache and Isolated Projects of Gradle.
+
+## Requirements
+
+- Gradle 9.0 or later.
+- JDK 17 or later.
+- Build scripts in Kotlin. Groovy is not tested.
+- `bash` and `tar` on macOS and Linux, which nearly every machine has.
+  [Another shell](docs/environments.md#the-shell) can take the place of `bash`.
+
+Some tools need more, like Xcode. The table of the [built-in tools](#built-in-tools) tells what.
+
+The Kotlin plugin is only needed to bind a project to Kotlin/Native, from version 2.2.21 on.
+
+## Getting started
+
+Komple publishes a version catalog that names its plugins. Import it in the settings.
 
 ```kotlin
-// root build.gradle.kts
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+
+    versionCatalogs {
+        create("kompleLibs") {
+            from("io.github.manriif.komple:komple-catalog:1.0.0")
+        }
+    }
+}
+```
+
+Apply `komple` to the root project, with one plugin per tool, and `komple` alone to each module that
+uses the tools.
+
+```kotlin
+// build.gradle.kts of the root project
 plugins {
     alias(kompleLibs.plugins.komple)
     alias(kompleLibs.plugins.tool.cmake)
@@ -108,28 +117,29 @@ plugins {
 }
 ```
 
-Without the catalog, the same works with the plugins' raw IDs (`io.github.manriif.komple` and
-`io.github.manriif.komple-tool-<name>`, e.g. `io.github.manriif.komple-tool-cmake`):
-
 ```kotlin
-// root build.gradle.kts
+// build.gradle.kts of a module
 plugins {
-    id("io.github.manriif.komple") version "<version>"
-    id("io.github.manriif.komple-tool-cmake") version "<version>"
-    id("io.github.manriif.komple-tool-zig") version "<version>"
+    alias(kompleLibs.plugins.komple)
 }
 ```
 
-Each built-in tool plugin registers itself on apply. Komple installs tools lazily, only when
-they're actually required, and every built-in tool is configuration-cache safe.
+Without the catalog, the plugins are `io.github.manriif.komple` and
+`io.github.manriif.komple-tool-<name>`, like `io.github.manriif.komple-tool-cmake`.
 
-### Configuring tools
+Komple installs the tools in the `.komple` folder of the root project. Add it to `.gitignore`.
 
-Every tool exposes its options under `komple { }` on the root project, named after the tool
-(e.g. `cmake`, `androidNdk`, `zig`):
+## Usage
+
+**Read [Things to know](docs/things-to-know.md) first.** It lists the pitfalls of the tools, of the
+projects and of the cache.
+
+### Tools
+
+Each tool has a block in the `komple` extension of the root project. Every option has a default, so
+a tool works without any.
 
 ```kotlin
-// root build.gradle.kts
 komple {
     androidNdk {
         compilationParams {
@@ -137,384 +147,155 @@ komple {
         }
     }
 
-    zig {
-        version = "0.15.2"
-    }
-}
-```
-
-Every option of a built-in tool has a default (version, checksums, ...) sourced from the
-project's own [`komple.properties`](komple.properties) and baked into each release, so a tool
-can be applied and used without configuring anything. Set the corresponding property explicitly,
-as shown above, to override a default.
-
-> [!WARNING]
-> Some tools let you change their version, but under normal circumstances there's no reason to.
-> If you do, you must also supply the checksum(s) for the new artifact. Check the tool's source
-> code to see where it fetches its files from.
-
-### Consuming tools
-
-The Komple plugin must be applied on any subproject that needs access to the tools applied on
-the root. Every tool registered on the root is mirrored on the subproject's `komple.tools`
-extension, so its install task and directory can be wired as task inputs:
-
-```kotlin
-// subproject build.gradle.kts
-plugins {
-    alias(kompleLibs.plugins.komple)
-}
-
-val myTask = tasks.register("myTask") {
-    // Make this task depend on the cmake installation
-    dependsOn(komple.tools.cmake.installTaskProvider)
-}
-
-// Accessing a tool's `installDirectory` creates an implicit dependency on its installation task
-val androidNdkDirectory = komple.tools.androidNdk.installDirectory
-```
-
-## Tool dependencies
-
-A tool can depend on another so that its install task waits for the dependency, and its shell
-inherits the dependency's `PATH` and environment variables.
-
-```kotlin
-// root build.gradle.kts
-komple {
     tools {
+        // Installs CMake first, and puts it on the PATH of the installation of WABT
         wabt dependsOn cmake
     }
 }
 ```
 
-All dependencies are declared in the root build script. Some built-in tools carry dependencies
-of their own that still need to be expressed there manually. Komple detects cycles between
-tools and throws before your build has a chance to get confused about it.
-
-## Execution environments
-
-Beyond what a single tool contributes, `execEnvironments` composes several tools' shells into
-one named environment a custom task can run commands against:
+A module finds the same tools in `komple.tools`.
 
 ```kotlin
-// root build.gradle.kts
+tasks.register<Copy>("copyNdkNotice") {
+    // Installs the NDK before the copy
+    from(komple.tools.androidNdk.installDirectory.map { it.file("NOTICE") })
+    into(layout.buildDirectory)
+}
+```
+
+Each of the [built-in tools](#built-in-tools) has a page with its options.
+
+Three kinds of tasks delete tools from `.komple`. A tool that a build needs is installed again.
+
+```shell
+./gradlew emscriptenClean    # One tool, with its cache. Each tool has such a task
+./gradlew kompleCleanUnused  # What no tool uses, like the files of a tool that left the build
+./gradlew kompleClean        # Everything
+```
+
+The `clean` task of Gradle leaves the tools alone.
+
+### C and C++ projects
+
+The root project declares a project, and a module asks for its libraries.
+
+```kotlin
+// build.gradle.kts of the root project
+import komple.project.cpp.CppProject
+import komple.project.cpp.CppStandard
+
+komple {
+    projects {
+        register<CppProject>("engine") {
+            packageName = "engine"
+            headerFile = file("engine/include/engine.h")
+            cppSourceFiles.from(fileTree("engine/src") { include("**/*.cpp") })
+            includeDirectories.from(file("engine/include"))
+            cppStandard = CppStandard.Cpp20
+        }
+    }
+}
+```
+
+```kotlin
+// build.gradle.kts of a module
+import komple.project.c.CLibraryType
+
+kotlin {
+    // Compiles the library and binds it to the target
+    komple.projects.engine.createLibrary(CLibraryType.Static, linuxX64())
+}
+```
+
+[Native projects](docs/native-projects.md) has every option, the shared libraries and the bindings.
+
+### Environments
+
+An environment brings several tools together. A task runs its commands in it.
+
+```kotlin
+// build.gradle.kts of the root project
 import komple.exec.addEnvironments
 
 komple {
     execEnvironments {
         register("wasm") {
+            // The commands of this environment find `emcc`, `sed` and `wat2wasm`
             addEnvironments(tools.emscripten, tools.gnuSed, tools.wabt)
         }
     }
 }
 ```
 
-Root-level environments are mirrored on every subproject's `execEnvironments` extension, ready
-to be turned into a command executor from a task. Registering an environment doesn't
-automatically create task dependencies, though:
+[Environments](docs/environments.md) tells how to write such a task.
+
+### Custom tools
+
+A tool is a class that says how to download, check, extract and install it. Komple brings the tasks
+for the usual cases.
 
 ```kotlin
-// subproject build.gradle.kts
-plugins {
-    alias(kompleLibs.plugins.komple)
-}
+override fun DownloadTaskRegistrationScope<Extension>.registerDownloadTask(): TaskProvider<*> =
+    url(extension.version.map { "https://example.com/tool-$it.zip" })
 
-val compileWasm = tasks.register("compileWasm") {
-    val requiredTools = komple.tools.run {
-        listOf(emscripten, gnuSed, wabt)
-            .map(KompleTool::installTaskProvider)
-            .toTypedArray()
-    }
-
-    // Ensure that emscripten, gnuSed and WABT are installed before the task runs
-    dependsOn(*requiredTools)
-
-    val wasmEnv = komple.execEnvironments.wasm
-    val execOperations = serviceOf<ExecOperations>()
-
-    // Implicit dependency on the sqlite tool; it could also be declared in requiredTools
-    val sqliteDirectory = komple.tools.sqlite.installDirectory
-
-    doLast {
-        // Commands run through this executor see emscripten, gnuSed and WABT on the PATH; they
-        // may run their own setup commands before yours are processed
-        val executor = wasmEnv.createCommandExecutor(execOperations)
-        val sqliteDir = sqliteDirectory.get().asFile
-        val sqliteSrc = sqliteDir.resolve("sqlite3.c")
-
-        executor.execute(
-            command = Command("./configure") {
-                then("make", "-j4", "64bit", "sqlite.c=${sqliteSrc.absolutePath}")
-            },
-            workingDirectory = sqliteDir
-        )
-    }
-}
+override fun ExtractTaskRegistrationScope<Extension>.registerExtractTask(): TaskProvider<*> =
+    unzip()
 ```
 
-> [!WARNING]
-> The example above is unsafe. Prefer implementing a proper `Task` so Gradle and Komple can
-> track its inputs and outputs correctly.
+[Custom tools](docs/custom-tools.md) builds one from start to end.
 
-## Creating a (C) project
+## Project state
 
-Declare a C project once on the root, with a header, its include directories, and any
-per-platform definitions, compiler/linker options and optimization level:
+Komple is used in production by [Ksqlite](https://github.com/manriif/ksqlite), which compiles SQLite
+for every target of Kotlin with it.
 
-```kotlin
-// root build.gradle.kts
-import komple.platform.Platform
-import komple.project.c.COptimization
-import komple.project.c.CProject
+The API is stable. Only a new major version can break a build, and the [migration
+guide](docs/migration.md) tells what to change. A minor version can add to the API and bring newer
+default versions of the tools. C++ support is incubating, so it can still change in a minor version.
 
-komple {
-    projects {
-        register<CProject>("sqlite") {
-            packageName = "sqlite" // used by code generator tools
-            libraryName = "sqlite" // produces libsqlite.<a/so/dylib>, sqlite.dll, etc.
-            headerFile = file("sqlite/sqlite.h")
-            headerFilters.from(headerFile)
-            sourceFiles.from(file("sqlite/sqlite3.c"))
-            includeDirectories.from(file("sqlite"))
-
-            // Affects all platforms
-            definitions = mapOf("SQLITE_OMIT_AUTOINIT" to "1")
-            optimization = COptimization.Level2
-            compilerOptions.addAll("-g0", "-DNDEBUG")
-
-            // Per-platform configuration
-            optimization(Platform.androidArm64, COptimization.Size) // override the default
-
-            Platform.run {
-                listOf(linuxArm64, linuxX64, macosArm64, macosX64).forEach { platform ->
-                    definition(platform) {
-                        put("IS_UNIX", "1")
-                    }
-
-                    linkerOptions(platform) {
-                        addAll("-lpthread")
-                    }
-                }
-            }
-        }
-    }
-}
-```
-
-The project is then handed to every registered tool, which can contribute to it however it
-likes. The `jextract` tool, for instance, declares a DSL for generating bindings from the
-project's sources.
-
-On a subproject, ask for a library on a given platform. Whichever registered tool supports that
-platform compiles it (an error is thrown if none does):
-
-```kotlin
-// subproject build.gradle.kts
-plugins {
-    alias(kompleLibs.plugins.komple)
-}
-
-val libraries = Platform.run {
-    listOf(linuxArm64, macosArm64, mingwArm64).map { platform ->
-        // Declare a shared library for platform
-        // The library is generated only when required
-        komple.projects.sqlite.createLibrary(CLibraryType.Shared, platform)
-    }
-}
-
-kotlin {
-    jvm {
-        compilations.named(KotlinCompilation.MAIN_COMPILATION_NAME).configure {
-            tasks.named<ProcessResources>(processResourcesTaskName).configure {
-                libraries.forEach { library ->
-                    // library.libraryFile creates an implicit dependency on the library
-                    // compilation task
-                    from(library.libraryFile) {
-                        into(library.compilation.platform.map { platform ->
-                            "native/${platform.name}"
-                        })
-                    }
-                }
-            }
-        }
-    }
-}
-```
-
-For a Kotlin/Native target, the overload taking a `KotlinNativeTarget` additionally generates
-and wires a `.def` file into the target's `cinterops`, so the compiled library is usable from
-Kotlin/Native without a handwritten one:
-
-```kotlin
-// subproject build.gradle.kts
-plugins {
-    alias(kompleLibs.plugins.komple)
-}
-
-kotlin {
-    val linux = linuxX64()
-
-    // Declare a static library for linux
-    // The library is generated only when required, but cinterop triggers it immediately
-    komple.projects.sqlite.createLibrary(CLibraryType.Static, linux) {
-        generateDefFileTaskProvider.configure {
-            // Ensure the sqlite tool is installed and its sources are available
-            dependsOn(komple.tools.sqlite.installTaskProvider)
-        }
-
-        // Add extra instructions to the .def file generator task
-        excludedFunctions.add("sqlite3_win32_set_directory8")
-        noStringConversion.addAll("sqlite3_prepare_v2", "sqlite3_prepare_v3")
-
-        extraOpts("-Xccall-mode", "direct")
-    }
-}
-```
-
-For Kotlin/Native, the static library currently ends up bundled inside the `.klib`.
-
-## Creating a custom tool
-
-A custom tool is a class implementing
-[`KompleToolConfigurator`](komple/src/main/kotlin/komple/tool/configurator/KompleToolConfigurator.kt)
-([`DefaultKompleToolConfigurator`](komple/src/main/kotlin/komple/tool/configurator/DefaultKompleToolConfigurator.kt)
-and [`VersionedKompleToolConfigurator`](komple/src/main/kotlin/komple/tool/configurator/VersionedKompleToolConfigurator.kt)
-are convenience base classes). It's asked, in order, to check host support, configure its own
-DSL extension, register its download/integrity/extract/install tasks, configure the shell it
-contributes, and optionally contribute a compiler to a project type. See the built-in tools for 
-real examples.
-
-Komple also ships several optional built-in tasks for common operations, such as downloading
-from a URL, SHA-x integrity checks, unarchiving (`.zip`, `.tar.gz`, `.tar.xz`), `.dmg`
-extraction, and extraction/installation from a command. Use them as-is, or extend them for more
-advanced cases.
-
-A custom tool is registered from a
-[`KompleToolPlugin`](komple/src/main/kotlin/komple/tool/KompleToolPlugin.kt) and applied on the
-root project like any other tool plugin:
-
-```kotlin
-// build-logic/src/main/kotlin/MyToolPlugin.kt
-import komple.KompleRootExtension
-import komple.registerTool
-import komple.tool.KompleToolPlugin
-
-class MyToolPlugin : KompleToolPlugin() {
-    override fun configure(project: Project, komple: KompleRootExtension) {
-        komple.registerTool<MyToolConfigurator>("My Tool")
-    }
-}
-```
-
-```kotlin
-// root build.gradle.kts
-plugins {
-    alias(kompleLibs.plugins.komple)
-    alias(kompleLibs.plugins.tool.appleXcode)
-
-    // Custom plugin
-    alias(libs.plugins.myToolPlugin)
-}
-```
-
-## Cache
-
-Downloaded archives, extracted files and installed tools are cached under
-`<rootDir>/.komple/{downloads,extracts,installs}`.
-
-> [!TIP]
-> Add `<rootDir>/.komple` to your VCS ignore list. Nobody needs several gigabytes of toolchains
-> sitting in their git history.
-
-Komple also provides a tracking mechanism that works independently of Gradle's own snapshotting 
-system, and can block the execution of a task that Gradle marked as OUT-OF-DATE. Per-task checksums
-live under `<rootDir>/.komple/checksums` and track a task's inputs and output files, though only a 
-subset of input types is currently supported.
-
-Both the Komple tracker and Gradle's build cache can be enabled for the same task. Gradle's
-cache can skip the task entirely, while Komple's tracker spends a few milliseconds comparing
-checksums. For large files, though, those milliseconds pay for themselves many times over,
-saving seconds to minutes depending on your hardware and the size of the task's inputs and
-outputs.
-
-A [TaskStateTracker](komple/src/main/kotlin/komple/task/TaskStateTracker.kt) is always passed to the 
-download, extract and install task of a tool when using one of the built-in tasks. For other tasks:
-
-```kotlin
-import komple.gradle.task.track
-import komple.task.TaskStateTracker
-import komple.task.enableTracking
-import komple.task.hasChanged
-
-@DisableCachingByDefault
-abstract class MyDownloadTask: DefaultTask() {
-
-    // TaskStateTracker must not be declared as task input
-    @get:Internal
-    abstract val tracker: Property<TaskStateTracker>
-
-    @TaskAction
-    fun theAction() {
-        if (tracker.get().hasChanged()) {
-            downloadTheContent()
-        }
-    }
-}
-
-val myDownloadTask = tasks.register<MyDownloadTask>("myDownloadTask") {
-    track { tracker ->
-        this.tracker = tracker
-        // Tracking is disabled by default
-        tracker.enableTracking()
-    }
-
-    // No action should be added to the task starting from here
-}
-```
-
-## Real-world example
-
-**[Ksqlite][ksqlite]**, the project Komple was extracted from, is a complete real-world
-consumer:
-
-- its root `build.gradle.kts` registers and configures tools and a C project
-- its `compile-logic` included build implements custom tools (including SQLite itself, built
-  from source)
-- its `ksqlite-foreign` and `ksqlite-wasm-resources` subprojects generate native static and
-  shared libraries, consume jextract-generated bindings, and use a custom `wasm` execution
-  environment
-
-> [!NOTE]
-> The current built-in tools are exactly the ones needed to compile SQLite for every Kotlin
-> target **Ksqlite** supports, nothing more, nothing less.
+The tests run on macOS, Linux and Windows, with the oldest supported Gradle and with the current
+one.
 
 ## Modules
 
-| Module                                                 | Plugin ID                                   | Description                                                                |
-|--------------------------------------------------------|---------------------------------------------|----------------------------------------------------------------------------|
-| [`komple`](komple)                                     | -                                           | Core API.                                                                  |
-| [`komple-gradle-plugin`](komple-gradle-plugin)         | `io.github.manriif.komple`                  | The Gradle plugin gluing tools, shells and projects together.              |
-| [`komple-catalog`](komple-catalog)                     | -                                           | Version catalog publishing every Komple artifact and tool.                 |
-| [`komple-tools/android-ndk`](komple-tools/android-ndk) | `io.github.manriif.komple-tool-android-ndk` | [Android NDK](https://developer.android.com/ndk) — C compiler for Android. |
-| [`komple-tools/apple-xcode`](komple-tools/apple-xcode) | `io.github.manriif.komple-tool-apple-xcode` | Local Xcode toolchain — C compiler for macOS, iOS, tvOS, watchOS.          |
-| [`komple-tools/cmake`](komple-tools/cmake)             | `io.github.manriif.komple-tool-cmake`       | [CMake](https://cmake.org/).                                               |
-| [`komple-tools/emscripten`](komple-tools/emscripten)   | `io.github.manriif.komple-tool-emscripten`  | [Emscripten SDK](https://emscripten.org/).                                 |
-| [`komple-tools/gnu-sed`](komple-tools/gnu-sed)         | `io.github.manriif.komple-tool-gnu-sed`     | [GNU sed](https://www.gnu.org/software/sed/).                              |
-| [`komple-tools/jextract`](komple-tools/jextract)       | `io.github.manriif.komple-tool-jextract`    | [jextract](https://jdk.java.net/jextract/) — Java FFM binding generator.   |
-| [`komple-tools/wabt`](komple-tools/wabt)               | `io.github.manriif.komple-tool-wabt`        | [WABT](https://github.com/WebAssembly/wabt) — WebAssembly Binary Toolkit.  |
-| [`komple-tools/zig`](komple-tools/zig)                 | `io.github.manriif.komple-tool-zig`         | [Zig](https://ziglang.org/) — C compiler via `zig cc`.                     |
+| Module                                         | Plugin                                      | Description                                                         |
+|------------------------------------------------|---------------------------------------------|---------------------------------------------------------------------|
+| [`komple`](komple)                             | -                                           | The API that a tool builds on.                                      |
+| [`komple-gradle-plugin`](komple-gradle-plugin) | `io.github.manriif.komple`                  | The plugin that installs the tools and compiles the projects.       |
+| [`komple-catalog`](komple-catalog)             | -                                           | The version catalog.                                                |
+| [`komple-tool`](komple-tool)                   | `io.github.manriif.komple-tool-<name>`      | One module per built-in tool.                                       |
+| [`komple-tests`](komple-tests)                 | -                                           | The builds that test the published modules. It is not published.    |
+
+### Built-in tools
+
+The tools that Komple brings, the systems that they run on, and what they need there.
+
+| Tool                                   | What it gives                                        | Hosts                         | Needs                                  |
+|----------------------------------------|------------------------------------------------------|-------------------------------|----------------------------------------|
+| [Android NDK](komple-tool/android-ndk) | Compiles C and C++ for Android                       | macOS, Linux X64, Windows X64 | 4 GB of disk space                     |
+| [Apple Xcode](komple-tool/apple-xcode) | Compiles C and C++ for macOS, iOS, tvOS and watchOS  | macOS                         | Xcode                                  |
+| [CMake](komple-tool/cmake)             | `cmake`                                              | macOS, Linux, Windows         | -                                      |
+| [Emscripten](komple-tool/emscripten)   | `emcc` and the rest of the Emscripten SDK            | macOS, Linux, Windows         | Python 3, 2 GB of disk space           |
+| [GNU sed](komple-tool/gnu-sed)         | `sed`                                                | macOS, Linux                  | -                                      |
+| [jextract](komple-tool/jextract)       | Generates Java bindings for the foreign function API | macOS, Linux, Windows X64     | -                                      |
+| [WABT](komple-tool/wabt)               | `wat2wasm`, `wasm2wat` and the rest of the toolkit   | macOS, Linux                  | `make`, a C++ compiler, the CMake tool |
+| [Zig](komple-tool/zig)                 | Compiles C and C++ for Linux and Windows             | macOS, Linux, Windows         | -                                      |
 
 ## Documentation
 
-API documentation is generated with [Dokka](https://kotlinlang.org/docs/dokka-introduction.html)
-and published [here][website].
-
-## License
-
-Komple is licensed under the [MIT License](LICENSE).
+- [API reference](https://manriif.github.io/komple/docs/)
+- [Native projects](docs/native-projects.md): C and C++ projects, their libraries and their
+  bindings.
+- [Environments](docs/environments.md): running commands with the tools.
+- [Custom tools](docs/custom-tools.md): writing a tool, from its download to its compiler.
+- [Things to know](docs/things-to-know.md): the pitfalls.
+- [Migration](docs/migration.md): moving a build from one version to the next.
 
 ## Contributing
 
-Contributions are welcome, whether it's a bug fix or a brand new tool plugin. Feel free to open
-an issue or a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md) tells how to build, test and release Komple.
+
+## License
+
+Komple is released under the [MIT License](LICENSE).

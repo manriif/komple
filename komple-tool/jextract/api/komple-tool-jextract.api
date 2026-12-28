@@ -1,0 +1,43 @@
+public abstract class komple/tool/jext/JextractCProjectExtension {
+	public final fun getBindingGenerators ()Lorg/gradle/api/NamedDomainObjectContainer;
+}
+
+public abstract interface class komple/tool/jext/JextractChecksums {
+	public abstract fun getLinuxAarch64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLinuxX64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMacosAarch64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMacosX64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWindowsX64 ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/tool/jext/JextractExtension : komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+	public final fun getChecksums ()Lkomple/tool/jext/JextractChecksums;
+	public abstract fun getJdkVersion ()Lorg/gradle/api/provider/Property;
+}
+
+public final class komple/tool/jext/JextractPlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+
+public abstract interface class komple/tool/jext/generator/JextractBindingGenerator : org/gradle/api/Named {
+	public abstract fun getCProject ()Lkomple/project/c/CProject;
+	public abstract fun getGenerateDirectory ()Lorg/gradle/api/provider/Provider;
+	public abstract fun getGenerateTaskProvider ()Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun getOptions ()Lkomple/tool/jext/generator/JextractCommandLineOptions;
+	public abstract fun options (Lorg/gradle/api/Action;)V
+}
+
+public abstract interface class komple/tool/jext/generator/JextractCommandLineOptions {
+	public abstract fun getHeaderClassName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIncludeConstants ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getIncludeFunctions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getIncludeStructs ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getIncludeTypedefs ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getIncludeUnions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getIncludeVars ()Lorg/gradle/api/provider/ListProperty;
+}
+
+public abstract class komple/tool/jext/generator/JextractGenerateBindingsTask : komple/exec/KompleExecTask {
+	public abstract fun getBuildDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+}
+

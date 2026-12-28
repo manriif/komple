@@ -1,0 +1,86 @@
+name: Run tests
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      test_windows:
+        description: 'Run test-windows'
+        required: false
+        type: boolean
+        default: true
+      test_linux:
+        description: 'Run test-linux'
+        required: false
+        type: boolean
+        default: true
+      test_macos:
+        description: 'Run test-macos'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  # A runner has 16 GB, or 7 GB on macOS. The Kotlin daemon takes the ceiling of Gradle as its own
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g
+
+jobs:
+  test-windows:
+    if: github.event_name != 'workflow_dispatch' || inputs.test_windows
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          cache-disabled: true
+      - name: Run the tests, then install every tool of Windows
+        shell: bash
+        run: ./gradlew test installationTest --continue
+
+  test-linux:
+    if: github.event_name != 'workflow_dispatch' || inputs.test_linux
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          cache-disabled: true
+      - name: Run the tests, then install every tool of Linux
+        run: ./gradlew test installationTest --continue
+
+  test-macos:
+    if: github.event_name != 'workflow_dispatch' || inputs.test_macos
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.5.0
+        with:
+          cache-disabled: true
+      - name: Check the API and run the tests, then install every tool of macOS
+        run: ./gradlew check installationTest --continue

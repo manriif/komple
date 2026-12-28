@@ -43,12 +43,12 @@ internal class DefaultHost(
  * Returns the current host.
  */
 internal fun currentHost() = DefaultHost(
-    operatingSystem = org.gradle.internal.os.OperatingSystem.current().run {
+    operatingSystem = System.getProperty("os.name").let { name ->
         when {
-            isMacOsX -> OperatingSystem.MacOS
-            isWindows -> OperatingSystem.Windows
-            isLinux -> OperatingSystem.Linux
-            else -> error("Unsupported operation system: $this")
+            name.startsWith("Mac") -> OperatingSystem.MacOS
+            name.startsWith("Windows") -> OperatingSystem.Windows
+            name.startsWith("Linux") -> OperatingSystem.Linux
+            else -> error("Unsupported operating system: $name")
         }
     },
     architecture = when (val architecture = System.getProperty("os.arch").lowercase()) {
@@ -59,7 +59,7 @@ internal fun currentHost() = DefaultHost(
 )
 
 /**
- * Configures this [ProblemThrowerTask].
+ * Makes this task say that the tool [toolName] does not run on [host].
  */
 internal fun ProblemThrowerTask.configureUnsupportedHost(
     toolName: String,

@@ -32,19 +32,20 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Scope for integrity task registration.
+ * The receiver of `registerIntegrityTask`, where a tool registers the check of its files. The
+ * functions [checksum] and [integrity] are simpler than [register].
  */
 public interface IntegrityTaskRegistrationScope<Extension : KompleToolExtension> :
     TaskRegistrationScope<Extension, IntegrityTaskContext> {
 
     /**
-     * Registers a task of type [T], [configure]s it and returns it.
-     * 
-     * Downloaded file(s) lives in the [IntegrityTaskContext.inputDirectory] passed to [configure].
-     * The task should only perform integrity checking against downloaded file(s). That directory
-     * should eventually be registered as task's input.
+     * Registers the check as a task of type [klass], and returns it.
      *
-     * The task must not register any output.
+     * @param cacheable has no effect here. The files belong to the download, so Gradle never caches
+     * them for the check.
+     * @param configure configures the task when the build needs it. With the
+     * [inputDirectory][IntegrityTaskContext.inputDirectory] of the context as an input, the task
+     * waits for the download. It cannot declare an output, since a check writes nothing.
      */
     public override fun <T : Task> register(
         klass: KClass<T>,
@@ -53,10 +54,8 @@ public interface IntegrityTaskRegistrationScope<Extension : KompleToolExtension>
     ): TaskProvider<T>
 
     /**
-     * Returns a task that skips integrity checking, causing downloaded files to be considered safe.
-     *
-     * Note that skipping integrity check is discouraged if the tools is getting downloaded from an
-     * external source. It is however possible to perform the check in the download task directly.
+     * Says that nothing checks the files. A download from the internet needs a check, here or in
+     * its own task.
      */
     override fun skip(): TaskProvider<*>
 }
@@ -66,13 +65,14 @@ public interface IntegrityTaskRegistrationScope<Extension : KompleToolExtension>
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Registers a task of type [T], [configure]s it and returns it.
+ * Registers the check as a task of type [T], and returns it. [integrity] is simpler for a task that
+ * extends [IntegrityTask].
  *
- * Downloaded file(s) lives in the [IntegrityTaskContext.inputDirectory] passed to [configure].
- * The task should only perform integrity checking against downloaded file(s). That directory
- * should eventually be registered as task's input.
- *
- * The task must not register any output.
+ * @param cacheable has no effect here. The files belong to the download, so Gradle never caches
+ * them for the check.
+ * @param configure configures the task when the build needs it. With the
+ * [inputDirectory][IntegrityTaskContext.inputDirectory] of the context as an input, the task waits
+ * for the download. It cannot declare an output, since a check writes nothing.
  */
 public inline fun <reified T : Task> IntegrityTaskRegistrationScope<*>.register(
     cacheable: Boolean = false,
@@ -84,10 +84,11 @@ public inline fun <reified T : Task> IntegrityTaskRegistrationScope<*>.register(
 )
 
 /**
- * Registers a task of type [T] subclass of [IntegrityTask] and [configure]s it.
+ * Registers the check as a task of type [T], and returns it. Its environment and its folder are set
+ * before [configure] runs.
  *
- * The [IntegrityTask.execEnvironment] and [IntegrityTask.inputDirectory] properties are configured
- * before [configure] is invoked.
+ * @param cacheable has no effect here. The files belong to the download, so Gradle never caches
+ * them for the check.
  */
 public inline fun <reified T : IntegrityTask> IntegrityTaskRegistrationScope<*>.integrity(
     cacheable: Boolean = false,
@@ -98,11 +99,15 @@ public inline fun <reified T : IntegrityTask> IntegrityTaskRegistrationScope<*>.
 }
 
 /**
- * Registers an integrity task that validate the file integrity against [checksum] using
- * [algorithm].
+ * Registers the check of the only downloaded file, which must have this [checksum] for this
+ * [algorithm], and returns its task.
  *
- * It is assumed that only a single file has been downloaded.
- * Note that the returned task is cacheable.
+ * ```kotlin
+ * checksum(extension.checksum, DigestAlgorithm.SHA_256)
+ * ```
+ *
+ * @param checksum the expected checksum, in hexadecimal
+ * @param configure configures the task when the build needs it
  */
 public fun IntegrityTaskRegistrationScope<*>.checksum(
     checksum: Provider<String>,
@@ -115,11 +120,11 @@ public fun IntegrityTaskRegistrationScope<*>.checksum(
 }
 
 /**
- * Registers an integrity task that validate the file integrity against [checksum] using
- * [algorithm].
+ * Registers the check of the only downloaded file, which must have this [checksum] for this
+ * [algorithm], and returns its task. A checksum that a script can set needs a provider instead.
  *
- * It is assumed that only a single file has been downloaded.
- * Note that the returned task is cacheable.
+ * @param checksum the expected checksum, in hexadecimal
+ * @param configure configures the task when the build needs it
  */
 public fun IntegrityTaskRegistrationScope<*>.checksum(
     checksum: String,

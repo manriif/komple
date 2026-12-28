@@ -40,19 +40,22 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Scope for extract task registration.
+ * The receiver of `registerExtractTask`, where a tool registers its extraction. The functions
+ * [unzip], [untarGzip], [untarXz], [dmg], [command] and [extract] are simpler than [register].
  */
 public interface ExtractTaskRegistrationScope<Extension : KompleToolExtension> :
     TaskRegistrationScope<Extension, ExtractTaskContext> {
 
     /**
-     * Registers a task of type [T], [configure]s it and returns it.
+     * Registers the extraction as a task of type [klass], and returns it.
      *
-     * The directory where downloaded file(s) lives and where extracted file(s) must be written to
-     * can be obtained from the [ExtractTaskContext.inputDirectory] and
-     * [ExtractTaskContext.outputDirectory] passed to [configure]. The input directory should
-     * eventually be registered as task's input. The output directory must be registered as the
-     * task's only output directory.
+     * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+     * `@CacheableTask` of [klass] decides.
+     * @param configure configures the task when the build needs it. With the
+     * [inputDirectory][ExtractTaskContext.inputDirectory] of the context as an input, the task
+     * waits for the step before. It must declare the
+     * [outputDirectory][ExtractTaskContext.outputDirectory] as its only output, since the next step
+     * finds its files there.
      */
     public override fun <T : Task> register(
         klass: KClass<T>,
@@ -61,7 +64,7 @@ public interface ExtractTaskRegistrationScope<Extension : KompleToolExtension> :
     ): TaskProvider<T>
 
     /**
-     * Registers a task that skips extraction, causing downloaded files to be used as extracted
+     * Says that the tool has nothing to extract. The installation then works on the downloaded
      * files.
      */
     override fun skip(): TaskProvider<*>
@@ -72,13 +75,15 @@ public interface ExtractTaskRegistrationScope<Extension : KompleToolExtension> :
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Registers a task of type [T], [configure]s it and returns it.
+ * Registers the extraction as a task of type [T], and returns it. [extract] is simpler for a task
+ * that extends [ExtractTask].
  *
- * The directory where downloaded file(s) lives and where extracted file(s) must be written to
- * can be obtained from the [ExtractTaskContext.inputDirectory] and
- * [ExtractTaskContext.outputDirectory] passed to [configure]. The input directory should
- * eventually be registered as task's input. The output directory must be registered as the
- * task's only output directory.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
+ * @param configure configures the task when the build needs it. With the
+ * [inputDirectory][ExtractTaskContext.inputDirectory] of the context as an input, the task waits
+ * for the step before. It must declare the [outputDirectory][ExtractTaskContext.outputDirectory] as
+ * its only output, since the next step finds its files there.
  */
 public inline fun <reified T : Task> ExtractTaskRegistrationScope<*>.register(
     cacheable: Boolean = false,
@@ -90,12 +95,11 @@ public inline fun <reified T : Task> ExtractTaskRegistrationScope<*>.register(
 )
 
 /**
- * Registers a task of type [T] subclass of [ExtractTask] and [configure]s it.
+ * Registers the extraction as a task of type [T], and returns it. Its environment, its tracker and
+ * its folders are set before [configure] runs, and the tracker is on.
  *
- * The [ExtractTask.execEnvironment], [ExtractTask.tracker], [ExtractTask.outputDirectory] and
- * [ExtractTask.inputDirectory] properties are configured before [configure] is invoked.
- *
- * Tracking is enabled by default.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : ExtractTask> ExtractTaskRegistrationScope<*>.extract(
     cacheable: Boolean = false,
@@ -107,13 +111,13 @@ public inline fun <reified T : ExtractTask> ExtractTaskRegistrationScope<*>.extr
 }
 
 /**
- * Registers a task of type [T] subclass of [UnarchiveExtractTask] and [configure]s it.
+ * Registers the extraction of an archive as a task of type [T], and returns it. Its environment,
+ * its tracker and its folders are set before [configure] runs, and the tracker is on.
  *
- * The [UnarchiveExtractTask.execEnvironment], [UnarchiveExtractTask.tracker],
- * [UnarchiveExtractTask.outputDirectory], [UnarchiveExtractTask.inputDirectory] and
- * [UnarchiveExtractTask.enclosedContent] properties are configured before [configure] is invoked.
- *
- * Tracking is enabled by default.
+ * @param enclosedContent whether the content of the archive is in a single folder, which must go.
+ * The file `demo-1.0/bin/demo` then becomes `bin/demo`.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : UnarchiveExtractTask> ExtractTaskRegistrationScope<*>.unarchive(
     enclosedContent: Boolean,
@@ -125,13 +129,14 @@ public inline fun <reified T : UnarchiveExtractTask> ExtractTaskRegistrationScop
 }
 
 /**
- * Registers a task that untar downloaded file.
+ * Registers the extraction of a `.tar.gz` archive, the only downloaded file, and returns its task.
  *
- * The returned task assumes that a single file has been downloaded and that downloaded file is a
- * valid `.tar.gz`.
+ * The files also go into the build cache of Gradle, when the build uses it.
+ * [noCache][komple.task.noCache] keeps large ones out of it.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * @param enclosedContent whether the content of the archive is in a single folder, which must go.
+ * The file `demo-1.0/bin/demo` then becomes `bin/demo`.
+ * @param configure configures the task when the build needs it
  */
 public fun ExtractTaskRegistrationScope<*>.untarGzip(
     enclosedContent: Boolean = false,
@@ -142,13 +147,14 @@ public fun ExtractTaskRegistrationScope<*>.untarGzip(
 )
 
 /**
- * Registers a task that untar downloaded file.
+ * Registers the extraction of a `.tar.xz` archive, the only downloaded file, and returns its task.
  *
- * The returned task assumes that a single file has been downloaded and that downloaded file is a
- * valid `.tar.xz`.
+ * The files also go into the build cache of Gradle, when the build uses it.
+ * [noCache][komple.task.noCache] keeps large ones out of it.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * @param enclosedContent whether the content of the archive is in a single folder, which must go.
+ * The file `demo-1.0/bin/demo` then becomes `bin/demo`.
+ * @param configure configures the task when the build needs it
  */
 public fun ExtractTaskRegistrationScope<*>.untarXz(
     enclosedContent: Boolean = false,
@@ -159,13 +165,14 @@ public fun ExtractTaskRegistrationScope<*>.untarXz(
 )
 
 /**
- * Registers a task that unzip downloaded file.
+ * Registers the extraction of a `.zip` archive, the only downloaded file, and returns its task.
  *
- * The returned task assumes that a single file has been downloaded and that downloaded file is a
- * valid `.zip`.
+ * The files also go into the build cache of Gradle, when the build uses it.
+ * [noCache][komple.task.noCache] keeps large ones out of it.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * @param enclosedContent whether the content of the archive is in a single folder, which must go.
+ * The file `demo-1.0/bin/demo` then becomes `bin/demo`.
+ * @param configure configures the task when the build needs it
  */
 public fun ExtractTaskRegistrationScope<*>.unzip(
     enclosedContent: Boolean = false,
@@ -176,13 +183,11 @@ public fun ExtractTaskRegistrationScope<*>.unzip(
 )
 
 /**
- * Registers a task of type [T] subclass of [DmgExtractTask] and [configure]s it.
+ * Registers the extraction of a disk image as a task of type [T], and returns it. Its environment,
+ * its tracker and its folders are set before [configure] runs, and the tracker is on.
  *
- * The [DmgExtractTask.execEnvironment], [DmgExtractTask.tracker],
- * [DmgExtractTask.outputDirectory] and [DmgExtractTask.inputDirectory] properties are configured
- * before [configure] is invoked.
- *
- * Tracking is enabled by default.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : DmgExtractTask> ExtractTaskRegistrationScope<*>.dmg(
     cacheable: Boolean = false,
@@ -190,10 +195,19 @@ public inline fun <reified T : DmgExtractTask> ExtractTaskRegistrationScope<*>.d
 ): TaskProvider<T> = extract<T>(cacheable, configure)
 
 /**
- * Registers a task extracts files from a DMG using [extractor].
+ * Registers the extraction of a disk image, the only downloaded file, and returns its task. The
+ * [extractor] copies the files out of the open image. It only works on macOS.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * ```kotlin
+ * dmg({ mountPoint, outputDirectory ->
+ *     copy {
+ *         from(mountPoint.resolve("Demo.app"))
+ *         into(outputDirectory)
+ *     }
+ * })
+ * ```
+ *
+ * @param configure configures the task when the build needs it
  */
 public fun ExtractTaskRegistrationScope<*>.dmg(
     extractor: DmgContentExtractor,
@@ -204,13 +218,11 @@ public fun ExtractTaskRegistrationScope<*>.dmg(
 }
 
 /**
- * Registers a task of type [T] subclass of [CommandExtractTask] and [configure]s it.
+ * Registers an extraction that runs a command as a task of type [T], and returns it. Its
+ * environment, its tracker and its folders are set before [configure] runs, and the tracker is on.
  *
- * The [CommandExtractTask.execEnvironment], [CommandExtractTask.tracker],
- * [CommandExtractTask.outputDirectory] and [CommandExtractTask.inputDirectory] properties are
- * configured before [configure] is invoked.
- *
- * Tracking is enabled by default.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : CommandExtractTask> ExtractTaskRegistrationScope<*>.command(
     cacheable: Boolean = false,
@@ -218,10 +230,17 @@ public inline fun <reified T : CommandExtractTask> ExtractTaskRegistrationScope<
 ): TaskProvider<T> = extract<T>(cacheable, configure)
 
 /**
- * Registers a task extracts files using a command provider by [provider].
+ * Registers an extraction that runs the command of [provider], and returns its task. The command
+ * finds the tools that this one depends on.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * ```kotlin
+ * command { inputDirectory, outputDirectory ->
+ *     Command("7z", "x", inputDirectory.singleFile, "-o$outputDirectory")
+ * }
+ * ```
+ *
+ * Another command does not extract the tool again, since the command is not an input of the task.
+ * The clean task of the tool makes it run.
  */
 public fun ExtractTaskRegistrationScope<*>.command(
     provider: ExtractCommandProvider

@@ -30,7 +30,11 @@ import java.io.ByteArrayOutputStream
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Sets the full command line, including the executable to be executed plus its arguments.
+ * Makes this process run [line].
+ *
+ * ```kotlin
+ * execOperations.exec { command(Bash("ls", "-l", folder)) }
+ * ```
  */
 @IgnorableReturnValue
 public fun ExecSpec.command(line: CommandLine): ExecSpec = commandLine(*line.args)
@@ -40,7 +44,9 @@ public fun ExecSpec.command(line: CommandLine): ExecSpec = commandLine(*line.arg
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Executes a command configured with [action] and returns the output.
+ * Runs the process that [action] configures, and returns what it prints, without the spaces and the
+ * line breaks of the end. It has no environment of Komple, so it only finds the tools of the
+ * machine.
  */
 public fun ExecOperations.execOutput(action: ExecSpec.() -> Unit): String {
     return ByteArrayOutputStream().use { output ->
@@ -54,7 +60,13 @@ public fun ExecOperations.execOutput(action: ExecSpec.() -> Unit): String {
 }
 
 /**
- * Executes a single line command given [args] and returns the output.
+ * Runs an executable with its arguments, given by [args], and returns what it prints, without the
+ * spaces and the line breaks of the end. No shell reads the arguments, and the executable must be
+ * on the machine.
+ *
+ * ```kotlin
+ * val sdk = execOperations.execOutput("xcrun", "--sdk", "macosx", "--show-sdk-path")
+ * ```
  */
 public fun ExecOperations.execOutput(vararg args: Any): String {
     return execOutput {
@@ -63,7 +75,9 @@ public fun ExecOperations.execOutput(vararg args: Any): String {
 }
 
 /**
- * Executes a single line command given [args] and returns the output.
+ * Runs an executable with its arguments, given by [args], and returns what it prints, without the
+ * spaces and the line breaks of the end. No shell reads the arguments, and the executable must be
+ * on the machine.
  */
 public fun ExecOperations.execOutput(args: Iterable<Any>): String {
     return execOutput {
@@ -72,7 +86,11 @@ public fun ExecOperations.execOutput(args: Iterable<Any>): String {
 }
 
 /**
- * Executes [line] and returns the output.
+ * Runs [line] and returns what it prints, without the spaces and the line breaks of the end.
+ *
+ * ```kotlin
+ * val names = execOperations.execOutput(Bash("cat", file) { pipe("sort") })
+ * ```
  */
 public fun ExecOperations.execOutput(line: CommandLine): String {
     return execOutput {

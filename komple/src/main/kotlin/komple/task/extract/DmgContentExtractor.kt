@@ -22,19 +22,28 @@
 package komple.task.extract
 
 import org.gradle.api.file.FileSystemOperations
-import org.gradle.api.file.RegularFile
 import java.io.File
 
 /**
- * Extractor for DMG content.
+ * Copies the files of a tool out of a disk image.
+ *
+ * ```kotlin
+ * dmg({ mountPoint, outputDirectory ->
+ *     copy {
+ *         from(mountPoint.resolve("Demo.app"))
+ *         into(outputDirectory)
+ *     }
+ * })
+ * ```
  */
 public fun interface DmgContentExtractor {
 
     /**
-     * Extracts files from DMG [mountPoint] into [outputDirectory].
+     * Copies what the tool needs from [mountPoint], the folder of the open image, into
+     * [outputDirectory], which is empty.
      */
     public fun FileSystemOperations.extract(
         mountPoint: File,
         outputDirectory: File
-    ): RegularFile
+    )
 }

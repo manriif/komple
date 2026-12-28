@@ -22,7 +22,13 @@
 package komple.platform
 
 /**
- * Library generation information.
+ * How a system names the files of its libraries. A library called `demo` is `libdemo.so` or
+ * `libdemo.a` on Linux.
+ *
+ * @property sharedPrefix what comes before the name of a shared library
+ * @property sharedSuffix the extension of a shared library, without its dot
+ * @property staticPrefix what comes before the name of a static library
+ * @property staticSuffix the extension of a static library, without its dot
  */
 public enum class Library(
     public val sharedPrefix: String,
@@ -30,7 +36,19 @@ public enum class Library(
     public val staticPrefix: String,
     public val staticSuffix: String
 ) {
+
+    /**
+     * The systems of Apple, with `libdemo.dylib` and `libdemo.a`.
+     */
     Darwin("lib", "dylib", "lib", "a"),
+
+    /**
+     * Linux and Android, with `libdemo.so` and `libdemo.a`.
+     */
     Linux("lib", "so", "lib", "a"),
+
+    /**
+     * Windows, with `demo.dll` and `libdemo.a`.
+     */
     MinGw("", "dll", "lib", "a");
 }

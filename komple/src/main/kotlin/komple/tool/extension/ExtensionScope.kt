@@ -24,27 +24,36 @@ package komple.tool.extension
 import komple.KompleInternalApi
 import komple.kompleProperty
 import org.gradle.api.Project
-import org.gradle.internal.extensions.core.extra
+import org.gradle.kotlin.dsl.extra
 import kotlin.reflect.KProperty1
 
 /**
- * Extends [Extension] DSL.
+ * The receiver of the blocks where a tool gives its options their first values.
  */
 public interface ExtensionScope<Extension : Any> {
 
     /**
-     * The Gradle [Project] on which the Komple plugin was applied.
+     * The project that has the options. It is the root one for those of a tool, and a module for
+     * those that a tool adds to a native project.
      */
     public val project: Project
 
     /**
-     * Context extension.
+     * The options to fill.
      */
     public val extension: Extension
 
     /**
-     * Adds the child extension [Child] already declared in [Extension] and optionally [configure]s
-     * it.
+     * Gives the object of [property] a block of its own in the scripts, and returns this object.
+     *
+     * ```kotlin
+     * // Lets a script write `ninja { checksums { } }`
+     * add(NinjaExtension::checksums) {
+     *     extension.linux.convention("6f98805688d19672bd699fbbfa2c2cf0fc054ac3")
+     * }
+     * ```
+     *
+     * @param configure sets the first values of this object
      */
     @IgnorableReturnValue
     public fun <Child : Any> add(
@@ -58,10 +67,11 @@ public interface ExtensionScope<Extension : Any> {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Returns the value of the komple property [name] as a [String] using [extra].
+ * Returns the value of [name] in `komple.properties`, like the one of `cmake.version`. The project
+ * holds it in its [extra] properties.
  *
- * @throws ClassCastException if the returned value is not a [String].
- * @throws NullPointerException if the returned value is `null` or do not exist.
+ * @throws NullPointerException if there is no such property
+ * @throws ClassCastException if the project gave it a value that is not a [String]
  */
 @KompleInternalApi
 public fun ExtensionScope<*>.kompleProperty(name: String): String {

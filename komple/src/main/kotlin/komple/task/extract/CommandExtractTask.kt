@@ -25,17 +25,19 @@ import komple.exec.Command
 import komple.task.clearAndGetAsFile
 import komple.task.hasChanged
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 /**
- * Base for task extracting content using commandLine.
+ * The base of a task that extracts a tool with a command. An [ExtractCommandProvider] is enough
+ * when the command only needs the two folders.
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class CommandExtractTask : ExtractTask() {
 
     /**
-     * Returns a command used to extract the content.
-     *
-     * The working directory is set to [inputDirectory] before the command gets executed.
+     * Returns the command that extracts the files of [inputDirectory] into [outputDirectory], which
+     * is empty. It runs in [inputDirectory].
      */
     protected abstract fun buildCommand(
         inputDirectory: File,

@@ -1,0 +1,84 @@
+public final class komple/gradle/KomplePlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract interface class komple/gradle/exec/KompleExecEnvironmentsExtension : org/gradle/api/plugins/ExtensionAware {
+}
+
+public abstract interface class komple/gradle/extension/KompleExtension {
+	public abstract fun getTools ()Lkomple/gradle/tool/KompleToolsExtension;
+}
+
+public abstract class komple/gradle/extension/KompleRootProjectExtension : komple/KompleRootExtension, komple/gradle/extension/KompleExtension {
+	public abstract fun getCommandInterpreter ()Lorg/gradle/api/provider/Property;
+	public final fun getExecEnvironments ()Lorg/gradle/api/NamedDomainObjectContainer;
+	public fun getHost ()Lkomple/platform/Host;
+	public final fun getProjects ()Lorg/gradle/api/PolymorphicDomainObjectContainer;
+	public fun getTools ()Lkomple/gradle/tool/KompleToolsExtension;
+	public fun registerTool (Ljava/lang/String;Lkotlin/reflect/KClass;[Ljava/lang/Object;)Lorg/gradle/api/NamedDomainObjectProvider;
+}
+
+public abstract class komple/gradle/extension/KompleSubProjectExtension : komple/gradle/extension/KompleExtension {
+	public fun <init> ()V
+	public final fun getExecEnvironments ()Lkomple/gradle/exec/KompleExecEnvironmentsExtension;
+	public final fun getProjects ()Lkomple/gradle/project/KompleProjectsExtension;
+	public fun getTools ()Lkomple/gradle/tool/KompleToolsExtension;
+}
+
+public abstract interface class komple/gradle/kmp/CInteropSettings {
+	public abstract fun extraOpts (Ljava/util/List;)V
+	public abstract fun extraOpts ([Ljava/lang/Object;)V
+	public abstract fun getExcludedFunctions ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getGenerateDefFileTaskProvider ()Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun getNoStringConversion ()Lorg/gradle/api/provider/ListProperty;
+}
+
+public abstract class komple/gradle/kmp/GenerateCInteropDefTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getLibraryFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
+public final class komple/gradle/kmp/TargetsKt {
+	public static final fun toPlatform (Lorg/jetbrains/kotlin/konan/target/KonanTarget;)Lkomple/platform/Platform;
+}
+
+public abstract interface class komple/gradle/project/KompleProjectExtension : org/gradle/api/plugins/ExtensionAware {
+	public abstract fun getKProject ()Lkomple/project/KompleProject;
+}
+
+public abstract interface class komple/gradle/project/KompleProjectsExtension : org/gradle/api/plugins/ExtensionAware {
+}
+
+public abstract interface class komple/gradle/project/c/CLibrary {
+	public abstract fun getCompilation ()Lkomple/project/c/CCompilation;
+	public abstract fun getCompileTaskProvider ()Lorg/gradle/api/tasks/TaskProvider;
+	public abstract fun getLibraryFile ()Lorg/gradle/api/provider/Provider;
+}
+
+public abstract class komple/gradle/project/c/CProjectExtension : komple/gradle/project/KompleProjectExtension {
+	public final fun createLibrary (Lkomple/project/c/CLibraryType;Lkomple/platform/Platform;)Lkomple/gradle/project/c/CLibrary;
+	public final fun createLibrary (Lkomple/project/c/CLibraryType;Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget;Lkotlin/jvm/functions/Function1;)Lkomple/gradle/project/c/CLibrary;
+	public static synthetic fun createLibrary$default (Lkomple/gradle/project/c/CProjectExtension;Lkomple/project/c/CLibraryType;Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkomple/gradle/project/c/CLibrary;
+	public final fun createLibraryOrNull (Lkomple/project/c/CLibraryType;Lkomple/platform/Platform;)Lkomple/gradle/project/c/CLibrary;
+	public final fun createLibraryOrNull (Lkomple/project/c/CLibraryType;Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget;Lkotlin/jvm/functions/Function1;)Lkomple/gradle/project/c/CLibrary;
+	public static synthetic fun createLibraryOrNull$default (Lkomple/gradle/project/c/CProjectExtension;Lkomple/project/c/CLibraryType;Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lkomple/gradle/project/c/CLibrary;
+	public synthetic fun getKProject ()Lkomple/project/KompleProject;
+	public fun getKProject ()Lkomple/project/c/CProject;
+	public final fun hasCompiler (Lkomple/platform/Platform;)Z
+	public final fun hasCompiler (Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget;)Z
+}
+
+public final class komple/gradle/task/TasksKt {
+	public static final fun track (Lorg/gradle/api/Task;Lkotlin/jvm/functions/Function2;)V
+}
+
+public abstract interface class komple/gradle/tool/KompleToolsExtension : org/gradle/api/plugins/ExtensionAware {
+}
+
+public abstract interface class komple/gradle/tool/RootKompleTool : komple/exec/HasShellEnvironment, komple/tool/KompleTool {
+	public abstract fun dependsOn (Lkomple/gradle/tool/RootKompleTool;)V
+	public abstract fun disableInstallationTasks ()V
+}
+

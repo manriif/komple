@@ -22,12 +22,12 @@
 package komple.exec
 
 /**
- * Owns an instance of [ShellEnvironment].
+ * Something that has a [ShellEnvironment], like a tool in the root project.
  */
 public interface HasShellEnvironment {
 
     /**
-     * Shell environment.
+     * What it brings to the commands.
      */
     public val shellEnvironment: ShellEnvironment
 }

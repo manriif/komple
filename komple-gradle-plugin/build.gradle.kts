@@ -19,51 +19,34 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import org.gradle.plugin.compatibility.compatibility
-
 plugins {
     `kotlin-dsl`
-    `java-gradle-plugin`
-    alias(libs.plugins.conventions.common)
+    alias(konventionsLibs.plugins.common)
+    alias(konventionsLibs.plugins.jvm)
+    alias(libs.plugins.conventions.tested)
     alias(libs.plugins.gradle.pluginPublish)
 }
 
+local {
+    name = "Komple"
+    description = "Downloads, verifies, installs and exposes native development tools (compilers, " +
+            "SDKs, CLI utilities) directly from your build, through a composable shell " +
+            "environment and a native (C and C++) project abstraction."
+    tags = setOf("komple", "native", "toolchain", "c", "cpp", "build-tools")
+}
+
 dependencies {
-    compileOnly(libs.kotlin.gradlePlugin)
-    implementation(libs.lz4java)
     api(projects.komple)
+    compileOnly(libs.kotlin.gradlePlugin)
 }
 
 kotlin {
-    configureKotlin()
+    compilerOptions.optIn.add("komple.KompleInternalApi")
 }
 
 gradlePlugin {
-    website = projectWebsite
-    vcsUrl = projectGitUrl
-
-    plugins {
-        create("komple") {
-            id = projectGroup
-            implementationClass = "komple.gradle.KomplePlugin"
-            displayName = localName
-            description = localDescription
-            tags = localTags.split(',')
-
-            compatibility {
-                features {
-                    configurationCache = true
-                }
-            }
-        }
-    }
-}
-
-tasks {
-    // Include tools.properties at the root project root
-    processResources {
-        from(rootProject.layout.projectDirectory.file("komple.properties")) {
-            into(".")
-        }
+    plugins.register("komple") {
+        id = "io.github.manriif.komple"
+        implementationClass = "komple.gradle.KomplePlugin"
     }
 }

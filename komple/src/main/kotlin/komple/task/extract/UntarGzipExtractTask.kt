@@ -26,19 +26,23 @@ import org.gradle.api.file.ArchiveOperations
 import org.gradle.api.file.FileTree
 import org.gradle.api.tasks.CacheableTask
 import java.io.File
+import java.io.InputStream
+import java.util.zip.GZIPInputStream
 
 /**
- * Task extracting files from a `.tar.gz` archive file.
+ * Extracts a `.tar.gz` archive. A tool registers it with [untarGzip][komple.tool.task.untarGzip].
  */
 @CacheableTask
 public abstract class UntarGzipExtractTask : UnarchiveExtractTask() {
 
     /**
-     * Returns the archive file.
-     * Default to the single file present in [inputDirectory].
+     * Returns the archive. By default, it is the only file of [inputDirectory].
      */
     protected open fun getTarGzFile(inputDirectory: File): File = inputDirectory.singleFile
 
     final override fun ArchiveOperations.createTree(inputDirectory: File): FileTree =
         tarTree(gzip(getTarGzFile(inputDirectory)))
+
+    override fun openTar(inputDirectory: File): InputStream =
+        GZIPInputStream(getTarGzFile(inputDirectory).inputStream())
 }

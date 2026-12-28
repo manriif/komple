@@ -37,7 +37,19 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Scope for [KompleProject] configuration.
+ * The receiver of `configureProject`, where a tool adds what it brings to a native project:
+ * options, tasks or a compiler. Komple calls this function for each project of each module.
+ *
+ * ```kotlin
+ * override fun ProjectConfigurationScope<DemoExtension>.configureProject() {
+ *     val kProject = configurator.project
+ *
+ *     // The task `sqliteDemoFormat` for a project named `sqlite`
+ *     registerExecTask<FormatTask>("format") {
+ *         sources.from(kProject.sourceFiles)
+ *     }
+ * }
+ * ```
  */
 public interface ProjectConfigurationScope<Extension : KompleToolExtension> :
     HasExtension<Extension>,
@@ -45,30 +57,33 @@ public interface ProjectConfigurationScope<Extension : KompleToolExtension> :
     HasHost {
 
     /**
-     * The [KompleProject] configurator.
+     * Gives the project, and takes the compilers of the tool.
      */
     public val configurator: ProjectConfigurator
 
     /**
-     * Directory where the tool is installed.
+     * The folder of the installed tool. A task that takes it as an input waits for the
+     * installation.
      */
     public val installDirectory: Provider<Directory>
 
     /**
-     * Execution environment for which tool environment configuration is applied to.
+     * The environment of the tool, with those of the tools that it depends on.
      */
     override val execEnvironment: ExecEnvironment
 
     /**
-     * Returns a directory where to store generated files.
+     * Returns the folder of the module for what the tool generates from this project, like
+     * `build/generated/komple/projects/sqlite/jextract`.
      */
     public fun generatedDirectory(): Provider<Directory>
 
     /**
-     * Creates an extension of type [E], named after [name].
-     * Arguments [args] are passed to [E] constructor.
+     * Adds an extension of type [type] to the project, and returns it. Called `demo`, a module
+     * finds it as `komple.projects.sqlite.demo`.
      *
-     * The returned extension itself can be configured inside [configure].
+     * @param args the arguments of the constructor of [type], which Gradle calls
+     * @param configure sets the first values of the extension
      */
     @IgnorableReturnValue
     public fun <E : Any> createExtension(
@@ -79,9 +94,13 @@ public interface ProjectConfigurationScope<Extension : KompleToolExtension> :
     ): E
 
     /**
-     * Creates a task of type [T], named after the project name  and [postfix] appended.
+     * Registers a task of type [type] in the module, and returns it. Its name is made of those of
+     * the project and of the tool, then of [postfix], like `sqliteDemoFormat`.
      *
-     * The returned task can be configured inside [configure].
+     * @param cacheable `true` to put the outputs into the build cache of Gradle. Otherwise, the
+     * `@CacheableTask` of [type] decides.
+     * @param configure configures the task when the build needs it. It gets a tracker, which is off
+     * until [enableTracking][komple.task.enableTracking] turns it on.
      */
     @IgnorableReturnValue
     public fun <T : Task> registerTask(
@@ -97,10 +116,17 @@ public interface ProjectConfigurationScope<Extension : KompleToolExtension> :
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Creates an extension of type [E], named after [name].
- * Arguments [args] are passed to [E] constructor.
+ * Adds an extension of type [E] to the project, and returns it. Called `demo`, a module finds it as
+ * `komple.projects.sqlite.demo`.
  *
- * The returned extension itself can be configured inside [configure].
+ * ```kotlin
+ * val options = createExtension<DemoOptions>("demo") {
+ *     extension.level.convention(1)
+ * }
+ * ```
+ *
+ * @param args the arguments of the constructor of [E], which Gradle calls
+ * @param configure sets the first values of the extension
  */
 @IgnorableReturnValue
 public inline fun <reified E : Any> ProjectConfigurationScope<*>.createExtension(
@@ -115,9 +141,13 @@ public inline fun <reified E : Any> ProjectConfigurationScope<*>.createExtension
 )
 
 /**
- * Creates a task of type [T], named after the project name and [postfix] appended.
+ * Registers a task of type [T] in the module, and returns it. Its name is made of those of the
+ * project and of the tool, then of [postfix], like `sqliteDemoFormat`.
  *
- * The returned task can be configured inside [configure].
+ * @param cacheable `true` to put the outputs into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
+ * @param configure configures the task when the build needs it. It gets a tracker, which is off
+ * until [enableTracking][komple.task.enableTracking] turns it on.
  */
 @IgnorableReturnValue
 public inline fun <reified T : Task> ProjectConfigurationScope<*>.registerTask(
@@ -132,10 +162,8 @@ public inline fun <reified T : Task> ProjectConfigurationScope<*>.registerTask(
 )
 
 /**
- * Creates a task of type [T], named after the project name and [postfix] appended.
- *
- * The [KompleExecTask.execEnvironment] is configured before [configure] is invoked to configure the
- * task [T].
+ * Registers a task that runs commands, like [registerTask] does for the others. Its environment is
+ * the one of the tool, set before [configure] runs.
  */
 @IgnorableReturnValue
 public inline fun <reified T : KompleExecTask> ProjectConfigurationScope<*>.registerExecTask(

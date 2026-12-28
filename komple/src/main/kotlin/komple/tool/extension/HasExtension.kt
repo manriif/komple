@@ -22,12 +22,16 @@
 package komple.tool.extension
 
 /**
- * Represents a Komple entity able to provide registered tool [Extension].
+ * Something that gives the options of a tool, like the scopes where the tool registers its tasks.
  */
 public interface HasExtension<Extension : KompleToolExtension> {
 
     /**
-     * The tool associated extension
+     * The options of the tool.
+     *
+     * The script of the root project sets them after the tool has registered its tasks. So use
+     * their providers, like in `url(extension.version.map { })`, and do not read their values at
+     * once.
      */
     public val extension: Extension
 }

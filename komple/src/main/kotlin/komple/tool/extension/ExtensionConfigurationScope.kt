@@ -24,14 +24,16 @@ package komple.tool.extension
 import kotlin.reflect.KClass
 
 /**
- * Extends Komple extension API by creating a tool specific extension.
+ * The receiver of `configureExtension`, where a tool creates its options.
  */
 public interface ExtensionConfigurationScope<Extension : KompleToolExtension> {
 
     /**
-     * Creates an extension of type [Extension].
-     * Arguments [args] are passed to [Extension] constructor.
-     * The returned extension itself can be configured inside [configure].
+     * Creates the options of the tool, of type [type], and returns them. Their block has the name
+     * of the tool, like `komple { ninja { } }`.
+     *
+     * @param args the arguments of the constructor of [type], which Gradle calls
+     * @param configure sets the default values
      */
     public fun createExtension(
         type: KClass<Extension>,
@@ -45,9 +47,17 @@ public interface ExtensionConfigurationScope<Extension : KompleToolExtension> {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Creates an extension of type [Extension].
- * Arguments [args] are passed to [Extension] constructor.
- * The returned extension itself can be configured inside [configure].
+ * Creates the options of the tool, of type [Extension], and returns them. Their block has the name
+ * of the tool, like `komple { ninja { } }`.
+ *
+ * ```kotlin
+ * createExtension {
+ *     extension.version.convention("1.12.1")
+ * }
+ * ```
+ *
+ * @param args the arguments of the constructor of [Extension], which Gradle calls
+ * @param configure sets the default values
  */
 public inline fun <reified Extension : KompleToolExtension>
         ExtensionConfigurationScope<Extension>.createExtension(

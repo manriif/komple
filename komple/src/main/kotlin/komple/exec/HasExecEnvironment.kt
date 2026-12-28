@@ -22,12 +22,12 @@
 package komple.exec
 
 /**
- * Owns an instance of [ExecEnvironment].
+ * Something that has an [ExecEnvironment], like the scope where a tool configures a project.
  */
 public interface HasExecEnvironment {
 
     /**
-     * Execution environment.
+     * The environment to run commands in.
      */
     public val execEnvironment: ExecEnvironment
 }

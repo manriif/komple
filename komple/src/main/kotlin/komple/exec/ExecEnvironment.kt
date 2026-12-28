@@ -24,12 +24,19 @@ package komple.exec
 import org.gradle.process.ExecOperations
 
 /**
- * [ShellEnvironment] that can be transformed into [CommandExecutor].
+ * An environment that runs commands. Give it to a [KompleExecTask], or create a [CommandExecutor]
+ * from it in any other task.
+ *
+ * A module finds those of the root project in its `komple { }` block, like
+ * `komple.execEnvironments.wasm`.
  */
 public interface ExecEnvironment : ShellEnvironment {
 
     /**
-     * Returns a new [CommandExecutor.Factory].
+     * Returns a factory for a worker of Gradle.
+     *
+     * It holds what this environment has at that time. So call it while a task runs, once the build
+     * scripts have said everything.
      */
     public fun createCommandExecutorFactory(): CommandExecutor.Factory
 }
@@ -39,7 +46,23 @@ public interface ExecEnvironment : ShellEnvironment {
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Returns a new [CommandExecutor] wrapping [execOperations].
+ * Returns an executor that runs its commands in this environment, for a task that does not extend
+ * [KompleExecTask]. Such a task depends on the installation of the tools itself.
+ *
+ * ```kotlin
+ * val environment = komple.execEnvironments.wasm
+ *
+ * dependsOn(komple.tools.emscripten.installTaskProvider)
+ *
+ * doLast {
+ *     environment.createCommandExecutor(execOperations).execute("emcc", "--version")
+ * }
+ * ```
+ *
+ * The executor holds what the environment has at that time. So call it while a task runs, once the
+ * build scripts have said everything.
+ *
+ * @param execOperations the service that starts the processes, which Gradle injects into the task
  */
 public fun ExecEnvironment.createCommandExecutor(execOperations: ExecOperations): CommandExecutor =
     createCommandExecutorFactory().create(execOperations)

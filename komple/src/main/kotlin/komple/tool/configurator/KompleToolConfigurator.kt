@@ -35,21 +35,24 @@ import org.gradle.api.Named
 import org.gradle.api.tasks.TaskProvider
 
 /**
- * [KompleToolConfigurator] contributes to the Gradle project configuration.
+ * Says how to install a tool, and what the tool brings to the commands and to the projects. A
+ * [KompleToolPlugin][komple.tool.KompleToolPlugin] registers it.
  *
- * If [supportHost] returns `false` then [registerDownloadTask] [registerIntegrityTask],
- * [registerExtractTask], [registerInstallTask], [configureProject] and [configureEnvironment]
- * are never called.
+ * The installation has four steps, and each one works on the files of the step before:
+ * [registerDownloadTask], [registerIntegrityTask], [registerExtractTask] and [registerInstallTask].
  *
- * Inside the body of the previously enumerated functions, it is safe to assume
- * that the [Host] Komple was applied on is supported. Anyway, it is always possible to return
- * [TaskRegistrationScope.unsupported] on complex branch in [registerDownloadTask],
- * [registerIntegrityTask], [registerExtractTask] and [registerInstallTask].
+ * Extend [DefaultKompleToolConfigurator] rather than this interface. It skips each step that the
+ * tool does not write.
+ *
+ * On a machine that [supportHost] refuses, Komple only calls [configureExtension] and
+ * [configureProject], so that the scripts still compile there. The installation fails with a
+ * message that says why. A step returns [unsupported][TaskRegistrationScope.unsupported] to do the
+ * same for a case that [supportHost] does not see.
  */
 public interface KompleToolConfigurator<Ext : KompleToolExtension> : Named {
 
     /**
-     * Returns `true` if the current [host] is supported, otherwise returns `false`.
+     * Returns whether the tool runs on [host].
      */
     public fun supportHost(host: Host): Boolean
 
@@ -58,47 +61,51 @@ public interface KompleToolConfigurator<Ext : KompleToolExtension> : Named {
     ///////////////////////////////////////////////////////////////////////////
 
     /**
-     * Extends the base Komple extension by creating tool specific DSL [Ext].
+     * Creates the options of the tool, with their default values, and returns them.
+     *
+     * ```kotlin
+     * override fun ExtensionConfigurationScope<NinjaExtension>.configureExtension(): NinjaExtension =
+     *     createExtension {
+     *         extension.version.convention("1.12.1")
+     *     }
+     * ```
+     *
+     * Komple calls it on every machine, even on one that [supportHost] refuses.
      */
     public fun ExtensionConfigurationScope<Ext>.configureExtension(): Ext
 
     /**
-     * Registers the task responsible for downloading the tool and returns a [TaskProvider] to the
-     * registered task.
+     * Registers the task that downloads the tool, and returns it. [url][komple.tool.task.url] is
+     * enough for a single file.
      *
-     * The task output is then used as the input for the tasks registered by [registerIntegrityTask]
-     * and [registerExtractTask].
-     *
-     * Note that if [supportHost] returned `false` then this function is never called for the same
-     * [Host] value that was passed to [supportHost]. It is safe to assume that this function is
-     * called only for supported host.
+     * A tool that downloads nothing returns [skip][DownloadTaskRegistrationScope.skip].
      */
     public fun DownloadTaskRegistrationScope<Ext>.registerDownloadTask(): TaskProvider<*>
 
     /**
-     * Registers the task responsible for checking downloaded file(s) integrity and returns a
-     * [TaskProvider] to the registered task.
+     * Registers the task that checks the downloaded files, and returns it.
+     * [checksum][komple.tool.task.checksum] is enough for a single file with a checksum.
      *
-     * Note that integrity check can be performed in the download task. Integrity checking is
-     * recommended if the file had been download from an external source.
+     * A tool that trusts its files, or whose download already checks them, returns
+     * [skip][IntegrityTaskRegistrationScope.skip].
      */
     public fun IntegrityTaskRegistrationScope<Ext>.registerIntegrityTask(): TaskProvider<*>
 
     /**
-     * Registers the task responsible for extracting the downloaded tool file(s) and returns a
-     * [TaskProvider] to the registered task.
+     * Registers the task that extracts the downloaded files, and returns it.
+     * [unzip][komple.tool.task.unzip], [untarGzip][komple.tool.task.untarGzip],
+     * [untarXz][komple.tool.task.untarXz] and [dmg][komple.tool.task.dmg] know the usual formats.
      *
-     * The task output is then used as the input for the task registered by [registerInstallTask].
+     * A tool that downloads no archive returns [skip][ExtractTaskRegistrationScope.skip].
      */
     public fun ExtractTaskRegistrationScope<Ext>.registerExtractTask(): TaskProvider<*>
 
     /**
-     * Registers the task responsible for installing the extracted tool and returns a [TaskProvider]
-     * to the registered task.
+     * Registers the task that installs the tool from the extracted files, and returns it.
+     * [command][komple.tool.task.command] runs a command, like the one that builds the tool.
      *
-     * If [registerExtractTask] has returned [ExtractTaskRegistrationScope.skip] then the input
-     * file(s) to the installation task are those produced by the task returned by
-     * [registerDownloadTask].
+     * A tool that works as soon as it is extracted returns
+     * [skip][InstallTaskRegistrationScope.skip].
      */
     public fun InstallTaskRegistrationScope<Ext>.registerInstallTask(): TaskProvider<*>
 
@@ -107,10 +114,8 @@ public interface KompleToolConfigurator<Ext : KompleToolExtension> : Named {
     ///////////////////////////////////////////////////////////////////////////
 
     /**
-     * Populates a shell environment by registering any useful environment variable, path to
-     * executable or command configuring the shell.
-     *
-     * Execution environment are used by other tools and projects.
+     * Says what the commands that use the tool get: folders for their `PATH`, environment
+     * variables, and commands that run first.
      */
     public fun ShellEnvironmentBuilderScope<Ext>.configureEnvironment()
 
@@ -119,7 +124,11 @@ public interface KompleToolConfigurator<Ext : KompleToolExtension> : Named {
     ///////////////////////////////////////////////////////////////////////////
 
     /**
-     * Configures a project.
+     * Adds what the tool brings to a native project, like a compiler. Komple calls it for each
+     * project of each module.
+     *
+     * It calls it on every machine, so that the scripts of the modules compile on all of them.
+     * Create the options of the tool first, then check [supportHost] before you offer a compiler.
      */
     public fun ProjectConfigurationScope<Ext>.configureProject()
 }

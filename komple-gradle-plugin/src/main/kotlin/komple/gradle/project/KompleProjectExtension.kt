@@ -25,12 +25,13 @@ import komple.project.KompleProject
 import org.gradle.api.plugins.ExtensionAware
 
 /**
- * Extension for a configured project.
+ * A native project, as a module sees it, like `komple.projects.sqlite`. The tools add their own
+ * options to it, like `komple.projects.sqlite.zig`.
  */
 public interface KompleProjectExtension : ExtensionAware {
 
     /**
-     * Target project.
+     * The project, as the root project declares it.
      */
     public val kProject: KompleProject
 }

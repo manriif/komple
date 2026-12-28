@@ -27,23 +27,24 @@ import komple.task.TaskStateTracker
 import org.gradle.api.file.Directory
 
 /**
- * Context for tool task.
+ * What the task of a step receives. Its environment holds the tools that this one depends on, not
+ * the tool itself.
  */
 public interface ToolTaskContext : HasExecEnvironment, HasHost
 
 /**
- * Context for tool task that is expected to produce output files.
+ * What the task of a step that writes files receives.
  */
 public interface OutputToolTaskContext : ToolTaskContext {
 
     /**
-     * State tracker for the task.
+     * Tells whether the step has something to do. It is off until
+     * [enableTracking][komple.task.enableTracking] turns it on.
      */
     public val tracker: TaskStateTracker
 
     /**
-     * The directory that must be used to write task produced file(s).
-     * The task output directory is used as input directory for the next task.
+     * The folder to write to, where the next step finds its files.
      */
     public val outputDirectory: Directory
 }

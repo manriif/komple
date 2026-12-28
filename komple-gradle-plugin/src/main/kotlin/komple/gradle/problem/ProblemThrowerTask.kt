@@ -11,7 +11,7 @@ import org.gradle.work.DisableCachingByDefault
 import javax.inject.Inject
 
 /**
- * Task throwing an exception due to host being not supported.
+ * Task that always fails, with a problem that Gradle reports.
  */
 @DisableCachingByDefault
 @Suppress("UnstableApiUsage")

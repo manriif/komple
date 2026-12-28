@@ -33,19 +33,22 @@ import org.gradle.kotlin.dsl.assign
 import kotlin.reflect.KClass
 
 /**
- * Scope for install task registration.
+ * The receiver of `registerInstallTask`, where a tool registers its installation. The functions
+ * [command] and [install] are simpler than [register].
  */
 public interface InstallTaskRegistrationScope<Extension : KompleToolExtension> :
     TaskRegistrationScope<Extension, InstallTaskContext> {
 
     /**
-     * Registers a task of type [T], [configure]s it and returns it.
+     * Registers the installation as a task of type [klass], and returns it.
      *
-     * The directory where extracted (or downloaded, if extraction was skipped) file(s) lives and
-     * where installed file(s) must be written to can be obtained from the
-     * [InstallTaskContext.inputDirectory] and [InstallTaskContext.outputDirectory] passed to
-     * [configure]. The input directory should eventually be registered as task's input. The output
-     * directory must be registered as the task's only output directory.
+     * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+     * `@CacheableTask` of [klass] decides.
+     * @param configure configures the task when the build needs it. With the
+     * [inputDirectory][InstallTaskContext.inputDirectory] of the context as an input, the task
+     * waits for the step before. It must declare the
+     * [outputDirectory][InstallTaskContext.outputDirectory] as its only output, since the commands
+     * find the tool there.
      */
     public override fun <T : Task> register(
         klass: KClass<T>,
@@ -54,8 +57,8 @@ public interface InstallTaskRegistrationScope<Extension : KompleToolExtension> :
     ): TaskProvider<T>
 
     /**
-     * Registers a task that skips installation, causing extracted (or downloaded, if extraction was
-     * skipped) file(s) to be used as installed files.
+     * Says that the tool works as it is. Its folder is then the one of the extracted files, or the
+     * one of the downloaded files for a tool without an extraction.
      */
     override fun skip(): TaskProvider<*>
 }
@@ -65,13 +68,15 @@ public interface InstallTaskRegistrationScope<Extension : KompleToolExtension> :
 ///////////////////////////////////////////////////////////////////////////
 
 /**
- * Registers a task of type [T], [configure]s it and returns it.
+ * Registers the installation as a task of type [T], and returns it. [install] is simpler for a task
+ * that extends [InstallTask].
  *
- * The directory where extracted (or downloaded, if extraction was skipped) file(s) lives and
- * where installed file(s) must be written to can be obtained from the
- * [InstallTaskContext.inputDirectory] and [InstallTaskContext.outputDirectory] passed to
- * [configure]. The input directory should eventually be registered as task's input. The output
- * directory must be registered as the task's only output directory.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
+ * @param configure configures the task when the build needs it. With the
+ * [inputDirectory][InstallTaskContext.inputDirectory] of the context as an input, the task waits
+ * for the step before. It must declare the [outputDirectory][InstallTaskContext.outputDirectory] as
+ * its only output, since the commands find the tool there.
  */
 public inline fun <reified T : Task> InstallTaskRegistrationScope<*>.register(
     cacheable: Boolean = false,
@@ -83,12 +88,11 @@ public inline fun <reified T : Task> InstallTaskRegistrationScope<*>.register(
 )
 
 /**
- * Registers a task of type [T] subclass of [InstallTask] and [configure]s it.
+ * Registers the installation as a task of type [T], and returns it. Its environment, its tracker
+ * and its folders are set before [configure] runs, and the tracker is on.
  *
- * The [InstallTask.execEnvironment], [InstallTask.tracker], [InstallTask.outputDirectory] and
- * [InstallTask.inputDirectory] properties are configured before [configure] is invoked.
- *
- * Tracking is enabled by default.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : InstallTask> InstallTaskRegistrationScope<*>.install(
     cacheable: Boolean = false,
@@ -100,13 +104,11 @@ public inline fun <reified T : InstallTask> InstallTaskRegistrationScope<*>.inst
 }
 
 /**
- * Registers a task of type [T] subclass of [CommandInstallTask] and [configure]s it.
+ * Registers an installation that runs a command as a task of type [T], and returns it. Its
+ * environment, its tracker and its folders are set before [configure] runs, and the tracker is on.
  *
- * The [CommandInstallTask.execEnvironment], [CommandInstallTask.tracker],
- * [CommandInstallTask.outputDirectory] and [CommandInstallTask.inputDirectory] properties are
- * configured before [configure] is invoked.
- *
- * Tracking is enabled by default.
+ * @param cacheable `true` to put the files into the build cache of Gradle. Otherwise, the
+ * `@CacheableTask` of [T] decides.
  */
 public inline fun <reified T : CommandInstallTask> InstallTaskRegistrationScope<*>.command(
     cacheable: Boolean = false,
@@ -114,10 +116,19 @@ public inline fun <reified T : CommandInstallTask> InstallTaskRegistrationScope<
 ): TaskProvider<T> = install<T>(cacheable, configure)
 
 /**
- * Registers a task configuring tool files using a command obtained via [provider].
+ * Registers an installation that runs the command of [provider] in a copy of the extracted files,
+ * and returns its task. The command finds the tools that this one depends on.
  *
- * Tracking is enabled by default.
- * Note that the returned task is cacheable.
+ * ```kotlin
+ * command { outputDirectory ->
+ *     Command("./configure", "--prefix=$outputDirectory/build") {
+ *         then("make", "install")
+ *     }
+ * }
+ * ```
+ *
+ * Another command does not install the tool again, since the command is not an input of the task.
+ * The clean task of the tool makes it run.
  */
 public fun InstallTaskRegistrationScope<*>.command(
     provider: InstallCommandProvider

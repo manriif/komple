@@ -1,0 +1,8 @@
+public abstract interface class komple/tool/emscripten/EmscriptenExtension : komple/tool/extension/HasChecksumSupport, komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+	public abstract fun getEmscriptenVersion ()Lorg/gradle/api/provider/Property;
+}
+
+public final class komple/tool/emscripten/EmscriptenPlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+

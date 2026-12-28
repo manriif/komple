@@ -20,42 +20,32 @@
  * SOFTWARE.
  */
 plugins {
-    alias(libs.plugins.dokka) apply true
-    alias(libs.plugins.kotlin.jvm) apply false
-    alias(libs.plugins.vanniktech.mavenPublish) apply false
+    alias(konventionsLibs.plugins.common) apply false
+    alias(konventionsLibs.plugins.jvm) apply false
+    alias(konventionsLibs.plugins.root)
     alias(libs.plugins.gradle.pluginPublish) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
 }
 
-allprojects {
-    group = property("project.group").toString()
-    version = rootProject.libs.versions.komple.get()
+local {
+    name = "Komple"
 }
 
 dependencies {
     dokka(projects.komple)
     dokka(projects.kompleGradlePlugin)
-    dokka(projects.kompleTools.kompleToolAndroidNdk)
-    dokka(projects.kompleTools.kompleToolAppleXcode)
-    dokka(projects.kompleTools.kompleToolCmake)
-    dokka(projects.kompleTools.kompleToolEmscripten)
-    dokka(projects.kompleTools.kompleToolGnuSed)
-    dokka(projects.kompleTools.kompleToolJextract)
-    dokka(projects.kompleTools.kompleToolWabt)
-    dokka(projects.kompleTools.kompleToolZig)
+    dokka(projects.kompleTool.kompleToolAndroidNdk)
+    dokka(projects.kompleTool.kompleToolAppleXcode)
+    dokka(projects.kompleTool.kompleToolCmake)
+    dokka(projects.kompleTool.kompleToolEmscripten)
+    dokka(projects.kompleTool.kompleToolGnuSed)
+    dokka(projects.kompleTool.kompleToolJextract)
+    dokka(projects.kompleTool.kompleToolWabt)
+    dokka(projects.kompleTool.kompleToolZig)
 }
 
 dokka {
     dokkaPublications.html {
-        moduleName = providers.gradleProperty("project.name")
-        moduleVersion = project.version.toString()
-        outputDirectory = rootDir.resolve("docs/api")
         failOnWarning = true
-        suppressInheritedMembers = false
-        suppressObviousFunctions = true
-        offlineMode = false
-    }
-
-    pluginsConfiguration.html {
-        footerMessage = "© ${property("project.inceptionYear")} ${property("project.dev.name")}"
     }
 }

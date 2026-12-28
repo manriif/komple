@@ -1,0 +1,16 @@
+public abstract interface class komple/tool/cmake/CmakeChecksums {
+	public abstract fun getLinuxAarch64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLinuxX64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMacos ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWindowsAarch64 ()Lorg/gradle/api/provider/Property;
+	public abstract fun getWindowsX64 ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class komple/tool/cmake/CmakeExtension : komple/tool/extension/HasVersionSupport, komple/tool/extension/KompleToolExtension {
+	public final fun getChecksums ()Lkomple/tool/cmake/CmakeChecksums;
+}
+
+public final class komple/tool/cmake/CmakePlugin : komple/tool/KompleToolPlugin {
+	public fun <init> ()V
+}
+

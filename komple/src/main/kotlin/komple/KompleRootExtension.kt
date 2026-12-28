@@ -29,17 +29,37 @@ import org.gradle.api.Project
 import kotlin.reflect.KClass
 
 /**
- * Base for Komple root extension.
+ * The `komple { }` block of the root project, as the plugin of a tool sees it. A
+ * [KompleToolPlugin][komple.tool.KompleToolPlugin] receives it to register its tool.
  */
 public interface KompleRootExtension {
 
     /**
-     * Current host.
+     * The machine that runs the build. It is there in the whole `komple { }` block of the root
+     * project, for a choice that depends on the system or on the architecture.
+     *
+     * ```kotlin
+     * komple {
+     *     // The other systems keep their default
+     *     if (host.operatingSystem == OperatingSystem.MacOS) {
+     *         commandInterpreter = Zsh
+     *     }
+     * }
+     * ```
      */
     public val host: Host
 
     /**
-     * Registers a tool, identified by [name], that is configured by an instance of [klass].
+     * Registers the tool that a configurator of type [klass] describes, and returns this
+     * configurator.
+     *
+     * The [name] of the tool gives every other name. `GNU sed` has the block `gnuSed { }`, the
+     * property `tools.gnuSed`, tasks like `gnuSedDownload`, and folders called `gnu-sed` in
+     * `.komple`.
+     *
+     * @param klass the class of the configurator. Gradle creates it, so its constructor has the
+     * `@Inject` annotation. It takes [name] first, then [args]. A class configures a single tool.
+     * @throws IllegalStateException if [klass] already configures a tool
      */
     @IgnorableReturnValue
     public fun <Configurator : KompleToolConfigurator<*>> registerTool(
@@ -60,7 +80,18 @@ internal val Project.kompleRootExtension: KompleRootExtension
     get() = rootProject.getExtensionByName(KOMPLE_EXTENSION_NAME)
 
 /**
- * Registers a tool, identified by [name], that is configured by an instance of [Config].
+ * Registers the tool that a configurator of type [Config] describes, and returns this configurator.
+ *
+ * ```kotlin
+ * komple.registerTool<NinjaConfigurator>("Ninja")
+ * ```
+ *
+ * The [name] of the tool gives every other name. `GNU sed` has the block `gnuSed { }`, the property
+ * `tools.gnuSed`, tasks like `gnuSedDownload`, and folders called `gnu-sed` in `.komple`.
+ *
+ * @param Config the class of the configurator. Gradle creates it, so its constructor has the
+ * `@Inject` annotation. It takes [name] first, then [args]. A class configures a single tool.
+ * @throws IllegalStateException if [Config] already configures a tool
  */
 @IgnorableReturnValue
 public inline fun <reified Config : KompleToolConfigurator<*>> KompleRootExtension.registerTool(

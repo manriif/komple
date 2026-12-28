@@ -28,24 +28,25 @@ import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.OutputFile
 
 /**
- * Compilation for a C project.
+ * The library that a [CCompileTask] writes.
  */
 public interface CCompilation {
 
     /**
-     * File the library should be written to.
+     * The file of the library. It does not bring the task that writes it, so a copy from here
+     * copies nothing. A module uses the file of the library that `createLibrary` returns.
      */
     @get:OutputFile
     public val libraryFile: Provider<RegularFile>
 
     /**
-     *  Type of library to produce.
+     * Whether the library is a shared one or a static one.
      */
     @get:Input
     public val libraryType: Provider<CLibraryType>
 
     /**
-     * Platform to compile to.
+     * The platform to compile for.
      */
     @get:Input
     public val platform: Provider<Platform>

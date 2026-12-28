@@ -25,8 +25,14 @@ import komple.platform.Platform
 import org.jetbrains.kotlin.konan.target.KonanTarget
 
 /**
- * Returns the [Platform] representing `this` [KonanTarget] or `null` if the target do not have a
- * [Platform] equivalent.
+ * Returns the platform of this target of Kotlin/Native, or `null` when Komple does not have it,
+ * like the one of `LINUX_ARM32_HFP`.
+ *
+ * ```kotlin
+ * kotlin {
+ *     val platform = linuxX64().konanTarget.toPlatform() // Platform.linuxX64
+ * }
+ * ```
  */
 public fun KonanTarget.toPlatform(): Platform? = when (this) {
     ANDROID_ARM32 -> Platform.androidArm32

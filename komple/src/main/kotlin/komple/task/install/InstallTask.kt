@@ -26,12 +26,21 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
+import org.gradle.work.DisableCachingByDefault
 
 /**
- * Base for install task.
+ * The base of a task that installs a tool from its extracted files. A [CommandInstallTask] runs a
+ * command.
+ *
+ * Extend this class for the other cases, and register it with [install][komple.tool.task.install].
  */
+@DisableCachingByDefault(because = "Abstract super-class, not to be instantiated directly")
 public abstract class InstallTask : OutputToolTask() {
 
+    /**
+     * The folder of the extracted files. The functions `install` and `command` set it. Behind
+     * `register`, `tool` or `outputTool`, the task sets it from the context.
+     */
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     public abstract val inputDirectory: DirectoryProperty

@@ -22,45 +22,58 @@
 package komple.exec
 
 /**
- * Implementation of [CommandBuilder] .
+ * Implementation of [CommandBuilder].
  */
-internal class ShellCommandBuilder(command: Array<out Any>) : CommandBuilder {
+internal class ShellCommandBuilder(arguments: Iterable<Any>) : CommandBuilder {
 
-    private val command = command.toMutableList()
+    private val command = arguments.mapTo(mutableListOf(), Any::toArgument)
 
     ///////////////////////////////////////////////////////////////////////////
     // Insertions
     ///////////////////////////////////////////////////////////////////////////
 
-    private inline fun insert(
+    private fun insert(
         operator: String?,
-        insert: () -> Unit
-    ) = apply {
-        operator?.let(command::add)
-        insert()
+        args: Iterable<Any>
+    ): CommandBuilder = apply {
+        operator?.let { command.add(Argument.Raw(it)) }
+        args.mapTo(command, Any::toArgument)
     }
 
     private fun insert(
         operator: String?,
         args: Array<out Any>
-    ): CommandBuilder = insert(operator) {
-        command.addAll(args)
-    }
+    ): CommandBuilder = insert(operator, args.asIterable())
 
-    private fun insert(
-        operator: String?,
-        args: Iterable<Any>
-    ): CommandBuilder = insert(operator) {
-        command.addAll(args)
+    /**
+     * Returns `this` chain as it goes behind [operator]. The shell reads `a && b || c` as
+     * `(a && b) || c`, so a chain whose operators would mix with this one becomes a group.
+     */
+    private fun List<Argument>.behind(operator: String?): List<Argument> {
+        val mixedOperators = when (operator) {
+            null -> emptyList()
+            AND -> listOf(OR)
+            else -> listOf(AND, OR)
+        }
+
+        return if (mixedOperators.any { Argument.Raw(it) in this }) {
+            listOf(Argument.Group(this))
+        } else {
+            this
+        }
     }
 
     private fun insert(
         operator: String?,
         command: Command
-    ): CommandBuilder = insert(
-        operator = operator,
-        args = command.interpret(ForwardInterpreter).args
-    )
+    ): CommandBuilder {
+        val args = when (command) {
+            is ShellCommand -> command.args
+            else -> command.interpret(ForwardInterpreter).args.map(Any::toArgument)
+        }
+
+        return insert(operator, args.behind(operator))
+    }
 
     ///////////////////////////////////////////////////////////////////////////
     // Operations
@@ -100,20 +113,19 @@ internal class ShellCommandBuilder(command: Array<out Any>) : CommandBuilder {
     // Command
     ///////////////////////////////////////////////////////////////////////////
 
-    override fun build(): Command = CommandImpl(command.map { it.toString() })
+    override fun build(): Command = ShellCommand(command.toList())
 
     /**
      * Implementation of [Command] which is serializable.
      */
-    private data class CommandImpl(private val args: List<String>) : Command {
+    private data class ShellCommand(val args: List<Argument>) : Command {
 
         override fun interpret(interpreter: CommandInterpreter): CommandLine {
-            return interpreter.createCommandLine(args.toTypedArray())
+            val arguments = args.map { it.interpret(interpreter) }
+            return interpreter.createCommandLine(arguments.toTypedArray())
         }
 
-        override fun toBuilder(): CommandBuilder {
-            return ShellCommandBuilder(args.toTypedArray())
-        }
+        override fun toBuilder(): CommandBuilder = ShellCommandBuilder(args)
     }
 
     ///////////////////////////////////////////////////////////////////////////
@@ -140,7 +152,7 @@ internal class ShellCommandBuilder(command: Array<out Any>) : CommandBuilder {
     private companion object {
 
         const val PIPE = "|"
-        const val PIPE_ALL = "|&"
+        const val PIPE_ALL = "2>&1 |" // The `bash` of macOS, 3.2, has no `|&`
         const val AND = "&&"
         const val OR = "||"
     }

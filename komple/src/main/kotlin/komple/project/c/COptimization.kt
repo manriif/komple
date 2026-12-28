@@ -22,32 +22,34 @@
 package komple.project.c
 
 /**
- * Optimization for a C compilation.
+ * How much the compiler optimizes the code.
+ *
+ * @property value what follows `-O` in the option of the compiler
  */
 public enum class COptimization(public val value: String) {
 
     /**
-     * `-O0`.
+     * No optimization, with `-O0`.
      */
     Level0("0"),
 
     /**
-     * `-O1`.
+     * A few optimizations, with `-O1`.
      */
     Level1("1"),
 
     /**
-     * `-O2`.
+     * Most optimizations, with `-O2`.
      */
     Level2("2"),
 
     /**
-     * `-O3`.
+     * All those that make the code faster, even when it grows, with `-O3`.
      */
     Level3("3"),
 
     /**
-     * `-Os`.
+     * Those that keep the code small, with `-Os`.
      */
     Size("s")
 }

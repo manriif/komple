@@ -26,6 +26,8 @@ import komple.platform.Platform
 import komple.project.CProjectConfigurator
 import komple.project.c.CCompileTask
 import komple.project.c.CProject
+import komple.project.cpp.CppCompileTask
+import komple.project.cpp.CppProject
 import kotlin.reflect.KClass
 
 /**
@@ -44,6 +46,12 @@ internal class DefaultCProjectConfigurator(
         configure: (Task.() -> Unit)?,
         platformFilter: (Platform) -> Boolean
     ) {
+        val compilesCpp = CppCompileTask::class.java.isAssignableFrom(klass.java)
+
+        if (project is CppProject && !compilesCpp) {
+            return
+        }
+
         extension.compileTaskFactories.add(
             CCompileTaskFactory(
                 klass = klass,

@@ -25,16 +25,11 @@ plugins {
 
 kotlin {
     jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(libs.versions.jvm.toolchain.get())
+        languageVersion = JavaLanguageVersion.of(libs.versions.jvm.toolchain.default.get())
     }
 }
 
 dependencies {
-    implementation(libs.dokka.gradlePlugin)
-    implementation(libs.kotlin.gradlePlugin)
-    implementation(libs.vanniktech.mavenPublish)
-    implementation(libs.gradle.pluginPublish)
-
-    // https://github.com/gradle/gradle/issues/15383#issuecomment-779893192
-    implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
+    // Only for its types. The root build script brings the plugin.
+    compileOnly(libs.kotlin.gradlePlugin)
 }

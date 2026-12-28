@@ -25,22 +25,24 @@ import org.gradle.api.file.Directory
 import org.gradle.api.provider.Provider
 
 /**
- * Context for extracted file(s) installation.
+ * What the task of an installation receives.
  */
 public interface InstallTaskContext : OutputToolTaskContext {
 
     /**
-     * Directory where files can be cached.
+     * The folder for what the tool writes while it runs, `.komple/caches/<tool>`. Komple does not
+     * create it. The clean task of the tool deletes it.
      */
     public val cacheDirectory: Provider<Directory>
 
     /**
-     * Directory containing previous step file(s).
+     * The folder of the extracted files, or the one of the downloaded files for a tool without an
+     * extraction.
      */
     public val inputDirectory: Provider<Directory>
 
     /**
-     * Directory where installed file(s) must be written to.
+     * The folder to install the tool to, `.komple/installs/<tool>`.
      */
     override val outputDirectory: Directory
 }
