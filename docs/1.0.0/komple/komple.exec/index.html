@@ -1,0 +1,583 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>komple.exec</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Komple
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">1.0.0
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":komple/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":komple/main" data-filter=":komple/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Komple
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="Komple::komple.exec////PointingToDeclaration//1734348160">
+  <div class="breadcrumbs"><a href="../index.html">Komple</a><span class="delimiter">/</span><span class="current">komple.exec</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button><button class="section-tab" data-togglable="PROPERTY,EXTENSION_PROPERTY">Properties</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="140928374%2FClasslikes%2F1734348160" anchor-label="Command" id="140928374%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command/index.html"><span><span>Command</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="140928374%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-command/index.html">Command</a> : <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html">Serializable</a></div><div class="brief "><p class="paragraph">A command for the shell. It is a single one, like <code class="lang-kotlin">make -j4</code>, or a chain of them, like <code class="lang-kotlin">./configure &amp;&amp; make -j4</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1778698289%2FClasslikes%2F1734348160" anchor-label="CommandBuilder" id="1778698289%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command-builder/index.html"><span>Command</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1778698289%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-command-builder/index.html">CommandBuilder</a></div><div class="brief "><p class="paragraph">Adds commands to a chain. It is the receiver of the block of <code class="lang-kotlin">Command(…) { }</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1226679581%2FClasslikes%2F1734348160" anchor-label="CommandExecutor" id="-1226679581%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command-executor/index.html"><span>Command</span><wbr><span><span>Executor</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1226679581%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-command-executor/index.html">CommandExecutor</a></div><div class="brief "><p class="paragraph">Runs commands in an environment, so that they find its tools. A <a href="-komple-exec-task/index.html">KompleExecTask</a> creates one with <code class="lang-kotlin">newCommandExecutor()</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-731671374%2FClasslikes%2F1734348160" anchor-label="CommandInterpreter" id="-731671374%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command-interpreter/index.html"><span>Command</span><wbr><span><span>Interpreter</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-731671374%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token keyword">interface </span><a href="-command-interpreter/index.html">CommandInterpreter</a> : <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/Serializable.html">Serializable</a></div><div class="brief "><p class="paragraph">The shell that runs the commands. <a href="-bash.html">Bash</a>, <a href="-cmd.html">Cmd</a>, <a href="-pwsh.html">Pwsh</a> and <a href="-zsh.html">Zsh</a> are ready to use, and the <code class="lang-kotlin">komple { }</code> block of the root project chooses the one of the build.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1499851422%2FClasslikes%2F1734348160" anchor-label="CommandLine" id="-1499851422%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command-line/index.html"><span>Command</span><wbr><span><span>Line</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1499851422%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-command-line/index.html">CommandLine</a></div><div class="brief "><p class="paragraph">A process to start: an executable and its arguments, like <code class="lang-kotlin">bash</code>, <code class="lang-kotlin">-c</code> and <code class="lang-kotlin">make -j4</code>. A <a href="-command-interpreter/index.html">CommandInterpreter</a> makes it from a <a href="-command/index.html">Command</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-105870369%2FClasslikes%2F1734348160" anchor-label="ExecEnvironment" id="-105870369%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-exec-environment/index.html"><span>Exec</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-105870369%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-exec-environment/index.html">ExecEnvironment</a> : <a href="-shell-environment/index.html">ShellEnvironment</a></div><div class="brief "><p class="paragraph">An environment that runs commands. Give it to a <a href="-komple-exec-task/index.html">KompleExecTask</a>, or create a <a href="-command-executor/index.html">CommandExecutor</a> from it in any other task.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1650546829%2FClasslikes%2F1734348160" anchor-label="ExtendableExecEnvironment" id="-1650546829%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extendable-exec-environment/index.html"><span>Extendable</span><wbr><span>Exec</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1650546829%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a> : <a href="-exec-environment/index.html">ExecEnvironment</a></div><div class="brief "><p class="paragraph">An environment that brings several other ones together, like those of several tools. The root project registers it, and each module finds it in <code class="lang-kotlin">komple.execEnvironments</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-460445127%2FClasslikes%2F1734348160" anchor-label="HasExecEnvironment" id="-460445127%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-has-exec-environment/index.html"><span>Has</span><wbr><span>Exec</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-460445127%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-has-exec-environment/index.html">HasExecEnvironment</a></div><div class="brief "><p class="paragraph">Something that has an <a href="-exec-environment/index.html">ExecEnvironment</a>, like the scope where a tool configures a project.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1444788356%2FClasslikes%2F1734348160" anchor-label="HasShellEnvironment" id="1444788356%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-has-shell-environment/index.html"><span>Has</span><wbr><span>Shell</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1444788356%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-has-shell-environment/index.html">HasShellEnvironment</a></div><div class="brief "><p class="paragraph">Something that has a <a href="-shell-environment/index.html">ShellEnvironment</a>, like a tool in the root project.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-503394005%2FClasslikes%2F1734348160" anchor-label="KompleExecTask" id="-503394005%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-komple-exec-task/index.html"><span>Komple</span><wbr><span>Exec</span><wbr><span><span>Task</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-503394005%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><span data-unresolved-link="org.gradle.work/DisableCachingByDefault///PointingToDeclaration/"><span class="token annotation builtin">DisableCachingByDefault</span></span><span class="token punctuation">(</span><span>because<span class="token operator"> = </span><span class="breakable-word"><span class="token string">"Abstract super-class, not to be instantiated directly"</span></span></span><wbr><span class="token punctuation">)</span></div></div><span class="token keyword">abstract </span><span class="token keyword">class </span><a href="-komple-exec-task/index.html">KompleExecTask</a> : <span data-unresolved-link="org.gradle.api/DefaultTask///PointingToDeclaration/">DefaultTask</span></div><div class="brief "><p class="paragraph">A task that runs commands with the tools of an environment. Extend it to write one.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-448296034%2FClasslikes%2F1734348160" anchor-label="ShellEnvironment" id="-448296034%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-environment/index.html"><span>Shell</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-448296034%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-shell-environment/index.html">ShellEnvironment</a></div><div class="brief "><p class="paragraph">What a command finds in its shell: tools on its <code class="lang-kotlin">PATH</code>, environment variables, and commands that prepare the shell. Each tool brings its own.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="635168009%2FClasslikes%2F1734348160" anchor-label="ShellEnvironmentBuilder" id="635168009%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-environment-builder/index.html"><span>Shell</span><wbr><span>Environment</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="635168009%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-shell-environment-builder/index.html">ShellEnvironmentBuilder</a></div><div class="brief "><p class="paragraph">Fills the environment of a tool. Each function adds to what the earlier calls gave.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="940614309%2FClasslikes%2F1734348160" anchor-label="ShellEnvironmentBuilderScope" id="940614309%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-shell-environment-builder-scope/index.html"><span>Shell</span><wbr><span>Environment</span><wbr><span>Builder</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="940614309%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-shell-environment-builder-scope/index.html">ShellEnvironmentBuilderScope</a><span class="token operator">&lt;</span><a href="-shell-environment-builder-scope/index.html">Extension</a><span class="token operator"> : </span><a href="../komple.tool.extension/-komple-tool-extension/index.html">KompleToolExtension</a><span class="token operator">&gt;</span> : <a href="-shell-environment-builder/index.html">ShellEnvironmentBuilder</a>, <a href="../komple.tool.extension/-has-extension/index.html">HasExtension</a><span class="token operator">&lt;</span><a href="-shell-environment-builder-scope/index.html">Extension</a><span class="token operator">&gt; </span>, <a href="../komple.platform/-has-host/index.html">HasHost</a></div><div class="brief "><p class="paragraph">The receiver of <code class="lang-kotlin">configureEnvironment</code>, where a tool says what the commands that use it get.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="357472650%2FProperties%2F1734348160" anchor-label="Bash" id="357472650%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-bash.html"><span><span>Bash</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="357472650%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-bash.html">Bash</a><span class="token operator">: </span><a href="-command-interpreter/index.html">CommandInterpreter</a></div><div class="brief "><p class="paragraph">Runs the commands with <code class="lang-kotlin">bash -c</code>. It is the default on macOS and Linux.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2093553278%2FProperties%2F1734348160" anchor-label="Cmd" id="-2093553278%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-cmd.html"><span><span>Cmd</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2093553278%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-cmd.html">Cmd</a><span class="token operator">: </span><a href="-command-interpreter/index.html">CommandInterpreter</a></div><div class="brief "><p class="paragraph">Runs the commands with <code class="lang-kotlin">cmd /S /C</code>, the command prompt of Windows. It is the default there.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="161725122%2FProperties%2F1734348160" anchor-label="Pwsh" id="161725122%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-pwsh.html"><span><span>Pwsh</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="161725122%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-pwsh.html">Pwsh</a><span class="token operator">: </span><a href="-command-interpreter/index.html">CommandInterpreter</a></div><div class="brief "><p class="paragraph">Runs the commands with <code class="lang-kotlin">pwsh -Command</code>, which is PowerShell 7. It must be on the machine, since the PowerShell that comes with Windows is an older one, called <code class="lang-kotlin">powershell</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2058730483%2FProperties%2F1734348160" anchor-label="Zsh" id="-2058730483%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-zsh.html"><span><span>Zsh</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2058730483%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="-zsh.html">Zsh</a><span class="token operator">: </span><a href="-command-interpreter/index.html">CommandInterpreter</a></div><div class="brief "><p class="paragraph">Runs the commands with <code class="lang-kotlin">zsh -c</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1927393124%2FFunctions%2F1734348160" anchor-label="addEnvironment" id="1927393124%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-environment.html"><span>add</span><wbr><span><span>Environment</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1927393124%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a><span class="token punctuation">.</span><a href="add-environment.html"><span class="token function">addEnvironment</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="-has-shell-environment/index.html">HasShellEnvironment</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the environment of <a href="add-environment.html">other</a>, like a tool, after those that are already there. The tools that it depends on do not come with it.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a><span class="token punctuation">.</span><a href="add-environment.html"><span class="token function">addEnvironment</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="-shell-environment/index.html">ShellEnvironment</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds <a href="add-environment.html">other</a> after the environments that are already there.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-480310044%2FFunctions%2F1734348160" anchor-label="addEnvironments" id="-480310044%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="add-environments.html"><span>add</span><wbr><span><span>Environments</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-480310044%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a><span class="token punctuation">.</span><a href="add-environments.html"><span class="token function">addEnvironments</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>others<span class="token operator">: </span><a href="-has-shell-environment/index.html">HasShellEnvironment</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the environments of <a href="add-environments.html">others</a>, like several tools, in this order, after those that are already there. The tools that they depend on do not come with them.</p></div><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a><span class="token punctuation">.</span><a href="add-environments.html"><span class="token function">addEnvironments</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>others<span class="token operator">: </span><a href="-shell-environment/index.html">ShellEnvironment</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds <a href="add-environments.html">others</a>, in this order, after the environments that are already there.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="143532631%2FFunctions%2F1734348160" anchor-label="Command" id="143532631%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command.html"><span><span>Command</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="143532631%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-command.html"><span class="token function">Command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-command/index.html">Command</a></div><div class="brief "><p class="paragraph">Returns the command made of <a href="-command.html">args</a>, with the executable first. <a href="-command.html">Command</a> tells how the shell reads them.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-command.html"><span class="token function">Command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span></span><span class="parameter ">build<span class="token operator">: </span><a href="-command-builder/index.html">CommandBuilder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-command/index.html">Command</a></div><div class="brief "><p class="paragraph">Returns the chain that starts with the command made of <a href="-command.html">args</a>, and that <a href="-command.html">build</a> goes on with.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-262087457%2FFunctions%2F1734348160" anchor-label="command" id="-262087457%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="command.html"><span><span>command</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-262087457%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><span data-unresolved-link="org.gradle.process/ExecSpec///PointingToDeclaration/">ExecSpec</span><span class="token punctuation">.</span><a href="command.html"><span class="token function">command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">line<span class="token operator">: </span><a href="-command-line/index.html">CommandLine</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.process/ExecSpec///PointingToDeclaration/">ExecSpec</span></div><div class="brief "><p class="paragraph">Makes this process run <a href="command.html">line</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1161795171%2FFunctions%2F1734348160" anchor-label="CommandBuilder" id="-1161795171%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-command-builder.html"><span>Command</span><wbr><span><span>Builder</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1161795171%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-command-builder.html"><span class="token function">CommandBuilder</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-command-builder/index.html">CommandBuilder</a></div><div class="brief "><p class="paragraph">Returns a builder that starts with the command made of <a href="-command-builder.html">args</a>, with the executable first. It serves where the block of <code class="lang-kotlin">Command(…) { }</code> does not fit.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-194102380%2FFunctions%2F1734348160" anchor-label="createCommandExecutor" id="-194102380%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="create-command-executor.html"><span>create</span><wbr><span>Command</span><wbr><span><span>Executor</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-194102380%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-exec-environment/index.html">ExecEnvironment</a><span class="token punctuation">.</span><a href="create-command-executor.html"><span class="token function">createCommandExecutor</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execOperations<span class="token operator">: </span><span data-unresolved-link="org.gradle.process/ExecOperations///PointingToDeclaration/">ExecOperations</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-command-executor/index.html">CommandExecutor</a></div><div class="brief "><p class="paragraph">Returns an executor that runs its commands in this environment, for a task that does not extend <a href="-komple-exec-task/index.html">KompleExecTask</a>. Such a task depends on the installation of the tools itself.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="518291771%2FFunctions%2F1734348160" anchor-label="execOutput" id="518291771%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="exec-output.html"><span>exec</span><wbr><span><span>Output</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="518291771%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="org.gradle.process/ExecOperations///PointingToDeclaration/">ExecOperations</span><span class="token punctuation">.</span><a href="exec-output.html"><span class="token function">execOutput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">line<span class="token operator">: </span><a href="-command-line/index.html">CommandLine</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Runs <a href="exec-output.html">line</a> and returns what it prints, without the spaces and the line breaks of the end.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="org.gradle.process/ExecOperations///PointingToDeclaration/">ExecOperations</span><span class="token punctuation">.</span><a href="exec-output.html"><span class="token function">execOutput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">action<span class="token operator">: </span><span data-unresolved-link="org.gradle.process/ExecSpec///PointingToDeclaration/">ExecSpec</span><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Runs the process that <a href="exec-output.html">action</a> configures, and returns what it prints, without the spaces and the line breaks of the end. It has no environment of Komple, so it only finds the tools of the machine.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="org.gradle.process/ExecOperations///PointingToDeclaration/">ExecOperations</span><span class="token punctuation">.</span><a href="exec-output.html"><span class="token function">execOutput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterable/index.html">Iterable</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="symbol monospace"><span class="token keyword">fun </span><span data-unresolved-link="org.gradle.process/ExecOperations///PointingToDeclaration/">ExecOperations</span><span class="token punctuation">.</span><a href="exec-output.html"><span class="token function">execOutput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Runs an executable with its arguments, given by <a href="exec-output.html">args</a>, and returns what it prints, without the spaces and the line breaks of the end. No shell reads the arguments, and the executable must be on the machine.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1006197105%2FFunctions%2F1734348160" anchor-label="execute" id="-1006197105%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="execute.html"><span><span>execute</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1006197105%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><a href="-command-executor/index.html">CommandExecutor</a><span class="token punctuation">.</span><a href="execute.html"><span class="token function">execute</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span></span><span class="parameter ">workingDirectory<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html">File</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.process/ExecResult///PointingToDeclaration/">ExecResult</span></div><div class="brief "><p class="paragraph">Runs the command made of <a href="execute.html">args</a>, as <a href="-command-executor/execute.html">CommandExecutor.execute</a> does. <a href="-command/index.html">Command</a> tells how the shell reads them.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="991129366%2FFunctions%2F1734348160" anchor-label="executeWithOutput" id="991129366%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="execute-with-output.html"><span>execute</span><wbr><span>With</span><wbr><span><span>Output</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="991129366%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/index.html"><span class="token annotation builtin">IgnorableReturnValue</span></a></div></div><span class="token keyword">fun </span><a href="-command-executor/index.html">CommandExecutor</a><span class="token punctuation">.</span><a href="execute-with-output.html"><span class="token function">executeWithOutput</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span></span><span class="parameter ">workingDirectory<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/File.html">File</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Runs the command made of <a href="execute-with-output.html">args</a>, and returns what it prints, as <a href="-command-executor/execute-with-output.html">CommandExecutor.executeWithOutput</a> does. <a href="-command/index.html">Command</a> tells how the shell reads them.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-440609303%2FFunctions%2F1734348160" anchor-label="invoke" id="-440609303%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="invoke.html"><span><span>invoke</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-440609303%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="-command-interpreter/index.html">CommandInterpreter</a><span class="token punctuation">.</span><a href="invoke.html"><span class="token function">invoke</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-command-line/index.html">CommandLine</a></div><div class="brief "><p class="paragraph">Returns the process that runs the command made of <a href="invoke.html">args</a> in this shell, without any environment.</p></div><div class="symbol monospace"><span class="token keyword">inline operator </span><span class="token keyword">fun </span><a href="-command-interpreter/index.html">CommandInterpreter</a><span class="token punctuation">.</span><a href="invoke.html"><span class="token function">invoke</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span class="token keyword">vararg </span>args<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span></span><span class="parameter ">block<span class="token operator">: </span><a href="-command-builder/index.html">CommandBuilder</a><span class="token punctuation">.</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-command-line/index.html">CommandLine</a></div><div class="brief "><p class="paragraph">Returns the process that runs, in this shell, the chain that starts with the command made of <a href="invoke.html">args</a> and that <a href="invoke.html">block</a> goes on with.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-600414898%2FFunctions%2F1734348160" anchor-label="path" id="-600414898%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="path.html"><span><span>path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-600414898%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-shell-environment-builder/index.html">ShellEnvironmentBuilder</a><span class="token punctuation">.</span><a href="path.html"><span class="token function">path</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">pathProvider<span class="token operator">: </span><span data-unresolved-link="org.gradle.api.provider/Provider///PointingToDeclaration/">Provider</span><span class="token operator">&lt;</span><span class="token keyword">out </span><span data-unresolved-link="org.gradle.api.file/FileSystemLocation///PointingToDeclaration/">FileSystemLocation</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds a folder to the <code class="lang-kotlin">PATH</code>. The last one added comes first.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1219797486%2FFunctions%2F1734348160" anchor-label="plusAssign" id="-1219797486%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="plus-assign.html"><span>plus</span><wbr><span><span>Assign</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1219797486%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a><span class="token punctuation">.</span><a href="plus-assign.html"><span class="token function">plusAssign</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="-has-shell-environment/index.html">HasShellEnvironment</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds the environment of <a href="plus-assign.html">other</a>, like a tool, after those that are already there, like <a href="add-environment.html">addEnvironment</a>.</p></div><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="-extendable-exec-environment/index.html">ExtendableExecEnvironment</a><span class="token punctuation">.</span><a href="plus-assign.html"><span class="token function">plusAssign</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">other<span class="token operator">: </span><a href="-shell-environment/index.html">ShellEnvironment</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Adds <a href="plus-assign.html">other</a> after the environments that are already there, like <a href="add-environment.html">addEnvironment</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2066509216%2FFunctions%2F1734348160" anchor-label="variable" id="-2066509216%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="variable.html"><span><span>variable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2066509216%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-shell-environment-builder/index.html">ShellEnvironmentBuilder</a><span class="token punctuation">.</span><a href="variable.html"><span class="token function">variable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">valueProvider<span class="token operator">: </span><span data-unresolved-link="org.gradle.api.provider/Provider///PointingToDeclaration/">Provider</span><span class="token operator">&lt;</span><span class="token keyword">out </span><span data-unresolved-link="org.gradle.api.file/FileSystemLocation///PointingToDeclaration/">FileSystemLocation</span><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Sets the environment variable <a href="variable.html">name</a> to the absolute path of a folder or of a file.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Maanrifa Bacar Ali</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>Companion</title>
+<link href="../../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../../styles/style.css" rel="Stylesheet">
+<link href="../../../../styles/main.css" rel="Stylesheet">
+<link href="../../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../../index.html" tabindex="1">
+                    Komple
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">1.0.0
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":komple/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":komple/main" data-filter=":komple/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Komple
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="Komple::komple.platform/Platform.Companion///PointingToDeclaration//1734348160">
+  <div class="breadcrumbs"><a href="../../../index.html">Komple</a><span class="delimiter">/</span><a href="../../index.html">komple.platform</a><span class="delimiter">/</span><a href="../index.html">Platform</a><span class="delimiter">/</span><span class="current">Companion</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Companion</span></span></h1>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="index.html">Companion</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/manriif/komple/tree/main/komple/src/main/kotlin/komple/platform/Platform.kt#L51">source</a>)</span></span></div><p class="paragraph">The platforms that have a name.</p></div></div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1195859425%2FProperties%2F1734348160" anchor-label="androidArm32" id="1195859425%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="android-arm32.html"><span>android</span><wbr><span><span>Arm32</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1195859425%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="android-arm32.html">androidArm32</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Android on ARM with 32 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-152226206%2FProperties%2F1734348160" anchor-label="androidArm64" id="-152226206%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="android-arm64.html"><span>android</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-152226206%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="android-arm64.html">androidArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Android on ARM with 64 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1810797190%2FProperties%2F1734348160" anchor-label="androidX64" id="1810797190%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="android-x64.html"><span>android</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1810797190%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="android-x64.html">androidX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Android on x86 with 64 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-498902458%2FProperties%2F1734348160" anchor-label="androidX86" id="-498902458%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="android-x86.html"><span>android</span><wbr><span><span>X86</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-498902458%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="android-x86.html">androidX86</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Android on x86 with 32 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-631994496%2FProperties%2F1734348160" anchor-label="iosArm64" id="-631994496%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ios-arm64.html"><span>ios</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-631994496%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="ios-arm64.html">iosArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">iOS on the devices.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-699973622%2FProperties%2F1734348160" anchor-label="iosSimulatorArm64" id="-699973622%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ios-simulator-arm64.html"><span>ios</span><wbr><span>Simulator</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-699973622%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="ios-simulator-arm64.html">iosSimulatorArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">The iOS simulator of a Mac with Apple silicon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-460090588%2FProperties%2F1734348160" anchor-label="iosX64" id="-460090588%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="ios-x64.html"><span>ios</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-460090588%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="ios-x64.html">iosX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">The iOS simulator of a Mac with an Intel processor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-849975769%2FProperties%2F1734348160" anchor-label="linuxArm64" id="-849975769%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="linux-arm64.html"><span>linux</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-849975769%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="linux-arm64.html">linuxArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Linux on ARM with 64 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="335212427%2FProperties%2F1734348160" anchor-label="linuxX64" id="335212427%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="linux-x64.html"><span>linux</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="335212427%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="linux-x64.html">linuxX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Linux on x86 with 64 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1228834918%2FProperties%2F1734348160" anchor-label="macosArm64" id="1228834918%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="macos-arm64.html"><span>macos</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1228834918%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="macos-arm64.html">macosArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">macOS on Apple silicon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1749772918%2FProperties%2F1734348160" anchor-label="macosX64" id="-1749772918%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="macos-x64.html"><span>macos</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1749772918%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="macos-x64.html">macosX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">macOS on an Intel processor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1398612107%2FProperties%2F1734348160" anchor-label="mingwArm64" id="-1398612107%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="mingw-arm64.html"><span>mingw</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1398612107%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="mingw-arm64.html">mingwArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Windows on ARM with 64 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1594975321%2FProperties%2F1734348160" anchor-label="mingwX64" id="1594975321%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="mingw-x64.html"><span>mingw</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1594975321%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="mingw-x64.html">mingwX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">Windows on x86 with 64 bits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1008934201%2FProperties%2F1734348160" anchor-label="tvosArm64" id="1008934201%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tvos-arm64.html"><span>tvos</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1008934201%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="tvos-arm64.html">tvosArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">tvOS on the devices.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-467465615%2FProperties%2F1734348160" anchor-label="tvosSimulatorArm64" id="-467465615%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tvos-simulator-arm64.html"><span>tvos</span><wbr><span>Simulator</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-467465615%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="tvos-simulator-arm64.html">tvosSimulatorArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">The tvOS simulator of a Mac with Apple silicon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-900840675%2FProperties%2F1734348160" anchor-label="tvosX64" id="-900840675%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tvos-x64.html"><span>tvos</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-900840675%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="tvos-x64.html">tvosX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">The tvOS simulator of a Mac with an Intel processor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-485735579%2FProperties%2F1734348160" anchor-label="watchosArm32" id="-485735579%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="watchos-arm32.html"><span>watchos</span><wbr><span><span>Arm32</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-485735579%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="watchos-arm32.html">watchosArm32</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">watchOS on the watches with a processor of 32 bits (<code class="lang-kotlin">armv7k</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1833821210%2FProperties%2F1734348160" anchor-label="watchosArm64" id="-1833821210%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="watchos-arm64.html"><span>watchos</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1833821210%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="watchos-arm64.html">watchosArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">watchOS on the watches with a processor of 64 bits and pointers of 32 bits (<code class="lang-kotlin">arm64_32</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1710719588%2FProperties%2F1734348160" anchor-label="watchosDeviceArm64" id="-1710719588%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="watchos-device-arm64.html"><span>watchos</span><wbr><span>Device</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1710719588%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="watchos-device-arm64.html">watchosDeviceArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">watchOS on the watches with pointers of 64 bits (<code class="lang-kotlin">arm64</code>).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="20135524%2FProperties%2F1734348160" anchor-label="watchosSimulatorArm64" id="20135524%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="watchos-simulator-arm64.html"><span>watchos</span><wbr><span>Simulator</span><wbr><span><span>Arm64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="20135524%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="watchos-simulator-arm64.html">watchosSimulatorArm64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">The watchOS simulator of a Mac with Apple silicon.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-403240694%2FProperties%2F1734348160" anchor-label="watchosX64" id="-403240694%2FProperties%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="watchos-x64.html"><span>watchos</span><wbr><span><span>X64</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-403240694%2FProperties%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">val </span><a href="watchos-x64.html">watchosX64</a><span class="token operator">: </span><a href="../index.html">Platform</a></div><div class="brief "><p class="paragraph">The watchOS simulator of a Mac with an Intel processor.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Maanrifa Bacar Ali</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+
+module:Komple
+komple.gradle
+komple.gradle.exec
+komple.gradle.extension
+komple.gradle.kmp
+komple.gradle.project
+komple.gradle.project.c
+komple.gradle.task
+komple.gradle.tool
+module:Komple Tool Android NDK
+komple.tool.andk
+komple.tool.andk.compile
+module:Komple Tool Apple Xcode
+komple.tool.axcode
+komple.tool.axcode.compile
+module:Komple Tool CMake
+komple.tool.cmake
+module:Komple Tool Emscripten
+komple.tool.emscripten
+module:Komple Tool GNU sed
+komple.tool.gnused
+module:Komple Tool Jextract
+komple.tool.jext
+komple.tool.jext.generator
+module:Komple Tool WABT
+komple.tool.wabt
+module:Komple Tool Zig
+komple.tool.zig
+komple.tool.zig.compile
