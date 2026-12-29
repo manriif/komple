@@ -22,14 +22,18 @@
 package komple.gradle.project.c
 
 import komple.gradle.project.DefaultKompleProject
+import komple.gradle.project.cpp.DefaultCppProject
 import komple.platform.Platform
 import komple.project.c.COptimization
 import komple.project.c.CProject
 import org.gradle.api.Action
 import org.gradle.api.Project
+import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.Input
+import org.gradle.kotlin.dsl.assign
+import org.gradle.kotlin.dsl.newInstance
 import javax.inject.Inject
 
 /**
@@ -139,4 +143,44 @@ internal fun DefaultCProject.configureConventions(project: Project) {
     libraryName.convention(name)
     headerFile.convention(project.provider { error("Main header file was not set") })
     headerFilters.convention(headerFile)
+}
+
+///////////////////////////////////////////////////////////////////////////
+// Copy
+///////////////////////////////////////////////////////////////////////////
+
+/**
+ * Returns a project that has the values of `this` one, for the tasks of a single module.
+ *
+ * Gradle locks the inputs of a task just before it runs. Tasks of two modules can do it at the same
+ * time, and one of them fails when they share these inputs (Gradle 9.9.4).
+ */
+internal fun DefaultCProject.copy(objects: ObjectFactory): DefaultCProject {
+    val project = this
+
+    val copy = when (project) {
+        is DefaultCppProject -> objects.newInstance<DefaultCppProject>(name).apply {
+            cppSourceFiles.from(project.cppSourceFiles)
+            cppStandard = project.cppStandard
+        }
+
+        else -> objects.newInstance<DefaultCProject>(name)
+    }
+
+    return copy.apply {
+        packageName = project.packageName
+        libraryName = project.libraryName
+        headerFile = project.headerFile
+        headerFilters.from(project.headerFilters)
+        sourceFiles.from(project.sourceFiles)
+        includeDirectories.from(project.includeDirectories)
+        definitions = project.definitions
+        compilerOptions = project.compilerOptions
+        linkerOptions = project.linkerOptions
+        optimization = project.optimization
+        platformDefinitions = project.platformDefinitions
+        platformCompilerOptions = project.platformCompilerOptions
+        platformLinkerOptions = project.platformLinkerOptions
+        platformOptimizations = project.platformOptimizations
+    }
 }

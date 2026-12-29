@@ -86,3 +86,20 @@ internal val Project.kompleToolsDirectories: List<Directory>
         kompleToolsExtractsDirectory,
         kompleToolsInstallsDirectory
     )
+
+///////////////////////////////////////////////////////////////////////////
+// Git
+///////////////////////////////////////////////////////////////////////////
+
+/**
+ * Makes Git ignore everything in `this` directory, with a `.gitignore` in it. A file that is
+ * already there stays as it is.
+ */
+internal fun Directory.ignoreInGit() {
+    val gitignore = file(".gitignore").asFile
+
+    if (!gitignore.exists()) {
+        gitignore.parentFile.mkdirs()
+        gitignore.writeText("*\n")
+    }
+}

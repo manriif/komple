@@ -42,9 +42,10 @@ to set it up, and [Custom tools](custom-tools.md) how to write a tool.
 
 - **The root project cannot use its own projects.** `createLibrary` and the bindings are only there
   in a module, so a build with a single project moves its code into one.
-- **A module must not change a native project.** The modules share the projects of the root one. A
-  value that a module sets, like `komple.projects.sqlite.kProject.packageName`, changes for the
-  others too, and Gradle reports nothing. Set it in the root project.
+- **A module must not change an environment.** The modules share the environments of the root
+  project. A value that a module sets, like `komple.execEnvironments.wasm.variables`, changes for
+  the others too, and Gradle reports nothing. Set it in the root project. A native project has no
+  such limit, since each module gets its own copy.
 - **The name of a project or of a tool changes in the scripts.** A name of several words becomes
   camel case, like `androidNdk` for `Android NDK`. A name of one word becomes lower case, so
   `register<CProject>("myLib")` gives `komple.projects.mylib`.
@@ -55,7 +56,7 @@ to set it up, and [Custom tools](custom-tools.md) how to write a tool.
   files of a task, not its code, since a change of the build scripts would download everything
   again. Run the clean task of the tool, like `ninjaClean`, or change its version.
 - **A new version of Komple does not compile the libraries again**, for the same reason, unless it
-  brings a new version of the compiler, like the one of Zig. Run `clean` to compile them again.
+  changes these inputs, like the version of Zig. Run `clean` to compile them again.
 - **The libraries go into the build cache of Gradle, and some tools do not.** The Android NDK,
   Emscripten and WABT stay in `.komple` only. So does what a custom tool installs with a command.
 

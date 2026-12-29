@@ -21,7 +21,9 @@
  */
 package komple.gradle.task
 
+import komple.gradle.ignoreInGit
 import komple.gradle.kompleChecksumsDirectory
+import komple.gradle.kompleDirectory
 import komple.gradle.util.dashCased
 import komple.task.TaskStateTracker
 import komple.task.disableTracking
@@ -69,6 +71,7 @@ private fun Project.checksumFile(taskName: String): Directory {
  * run succeeds. An action that comes after `track`, like a `doLast`, is not part of this state.
  */
 public fun <T : Task> T.track(configure: T.(tracker: TaskStateTracker) -> Unit) {
+    val kompleDirectory = project.kompleDirectory
     val checksumDirectory = project.checksumFile(name.dashCased())
     val tracker = DefaultTaskStateTracker(checksumDirectory, logger, project.objects)
 
@@ -81,6 +84,12 @@ public fun <T : Task> T.track(configure: T.(tracker: TaskStateTracker) -> Unit) 
     // A change of the code gives the task a new key in the build cache, where the files of the old
     // code would then pass for those of the new one
     outputs.doNotCacheIf("Komple keeps the files of the last run") { tracker.canKeepOutputs() }
+
+    // Unlike an action, it also runs when the files of the task come from the build cache
+    onlyIf {
+        kompleDirectory.ignoreInGit()
+        true
+    }
 
     doLast {
         tracker.updateChecksums()

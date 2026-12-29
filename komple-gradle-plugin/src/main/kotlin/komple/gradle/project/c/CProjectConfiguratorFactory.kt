@@ -37,7 +37,7 @@ internal class CProjectConfiguratorFactory(override val kProject: DefaultCProjec
         get() = CProjectExtension::class
 
     override fun createExtension(project: Project): CProjectExtension =
-        DefaultCProjectExtension(kProject, project)
+        DefaultCProjectExtension(kProject.copy(project.objects), project)
 
     override fun createConfigurator(
         extension: CProjectExtension,

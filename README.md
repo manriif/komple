@@ -99,7 +99,7 @@ dependencyResolutionManagement {
 
     versionCatalogs {
         create("kompleLibs") {
-            from("io.github.manriif.komple:komple-catalog:1.0.0")
+            from("io.github.manriif.komple:komple-catalog:1.0.1")
         }
     }
 }
@@ -127,7 +127,8 @@ plugins {
 Without the catalog, the plugins are `io.github.manriif.komple` and
 `io.github.manriif.komple-tool-<name>`, like `io.github.manriif.komple-tool-cmake`.
 
-Komple installs the tools in the `.komple` folder of the root project. Add it to `.gitignore`.
+Komple installs the tools in the `.komple` folder of the root project. Git ignores this folder, with
+the `.gitignore` that Komple writes in it.
 
 ## Usage
 

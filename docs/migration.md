@@ -3,6 +3,14 @@
 What a build changes to move from one version of Komple to the next. The [README](../README.md)
 tells how to use the current one.
 
+## From 1.0.0 to 1.0.1
+
+The scripts do not change. The first build installs the tools and compiles the libraries again.
+Afterwards, `.komple` can leave your `.gitignore`, since Komple writes one in this folder.
+
+A build that turned `org.gradle.parallel` off to avoid the failure "Valued object is in an
+unexpected state." can turn it on again.
+
 ## From 0.0.10 to 1.0.0
 
 The scripts of a build on 0.0.10 keep working, unless they set the version or the checksum of GNU
