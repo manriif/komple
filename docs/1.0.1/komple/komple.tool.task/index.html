@@ -1,0 +1,519 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>komple.tool.task</title>
+<link href="../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../index.html" tabindex="1">
+                    Komple
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">1.0.1
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":komple/main">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":komple/main" data-filter=":komple/main">
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    Komple
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="Komple::komple.tool.task////PointingToDeclaration//1734348160">
+  <div class="breadcrumbs"><a href="../index.html">Komple</a><span class="delimiter">/</span><span class="current">komple.tool.task</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-1702254799%2FClasslikes%2F1734348160" anchor-label="DownloadTaskContext" id="-1702254799%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-download-task-context/index.html"><span>Download</span><wbr><span>Task</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1702254799%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-download-task-context/index.html">DownloadTaskContext</a> : <a href="-output-tool-task-context/index.html">OutputToolTaskContext</a></div><div class="brief "><p class="paragraph">What the task of a download receives.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1086642555%2FClasslikes%2F1734348160" anchor-label="DownloadTaskRegistrationScope" id="-1086642555%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-download-task-registration-scope/index.html"><span>Download</span><wbr><span>Task</span><wbr><span>Registration</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1086642555%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-download-task-registration-scope/index.html">DownloadTaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-download-task-registration-scope/index.html">Extension</a><span class="token operator"> : </span><a href="../komple.tool.extension/-komple-tool-extension/index.html">KompleToolExtension</a><span class="token operator">&gt;</span> : <a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-download-task-registration-scope/index.html">Extension</a><span class="token punctuation">, </span><a href="-download-task-context/index.html">DownloadTaskContext</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The receiver of <code class="lang-kotlin">registerDownloadTask</code>, where a tool registers its download. The functions <a href="url.html">url</a> and <a href="download.html">download</a> are simpler than <a href="-download-task-registration-scope/register.html">register</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1916997478%2FClasslikes%2F1734348160" anchor-label="ExtractTaskContext" id="1916997478%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-task-context/index.html"><span>Extract</span><wbr><span>Task</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1916997478%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-extract-task-context/index.html">ExtractTaskContext</a> : <a href="-output-tool-task-context/index.html">OutputToolTaskContext</a></div><div class="brief "><p class="paragraph">What the task of an extraction receives.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1079275398%2FClasslikes%2F1734348160" anchor-label="ExtractTaskRegistrationScope" id="-1079275398%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-extract-task-registration-scope/index.html"><span>Extract</span><wbr><span>Task</span><wbr><span>Registration</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1079275398%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-extract-task-registration-scope/index.html">Extension</a><span class="token operator"> : </span><a href="../komple.tool.extension/-komple-tool-extension/index.html">KompleToolExtension</a><span class="token operator">&gt;</span> : <a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-extract-task-registration-scope/index.html">Extension</a><span class="token punctuation">, </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The receiver of <code class="lang-kotlin">registerExtractTask</code>, where a tool registers its extraction. The functions <a href="unzip.html">unzip</a>, <a href="untar-gzip.html">untarGzip</a>, <a href="untar-xz.html">untarXz</a>, <a href="dmg.html">dmg</a>, <a href="command.html">command</a> and <a href="extract.html">extract</a> are simpler than <a href="-extract-task-registration-scope/register.html">register</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1382460544%2FClasslikes%2F1734348160" anchor-label="InstallTaskContext" id="-1382460544%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-install-task-context/index.html"><span>Install</span><wbr><span>Task</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1382460544%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-install-task-context/index.html">InstallTaskContext</a> : <a href="-output-tool-task-context/index.html">OutputToolTaskContext</a></div><div class="brief "><p class="paragraph">What the task of an installation receives.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="641137684%2FClasslikes%2F1734348160" anchor-label="InstallTaskRegistrationScope" id="641137684%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-install-task-registration-scope/index.html"><span>Install</span><wbr><span>Task</span><wbr><span>Registration</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="641137684%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-install-task-registration-scope/index.html">InstallTaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-install-task-registration-scope/index.html">Extension</a><span class="token operator"> : </span><a href="../komple.tool.extension/-komple-tool-extension/index.html">KompleToolExtension</a><span class="token operator">&gt;</span> : <a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-install-task-registration-scope/index.html">Extension</a><span class="token punctuation">, </span><a href="-install-task-context/index.html">InstallTaskContext</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The receiver of <code class="lang-kotlin">registerInstallTask</code>, where a tool registers its installation. The functions <a href="command.html">command</a> and <a href="install.html">install</a> are simpler than <a href="-install-task-registration-scope/register.html">register</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="142615730%2FClasslikes%2F1734348160" anchor-label="IntegrityTaskContext" id="142615730%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-integrity-task-context/index.html"><span>Integrity</span><wbr><span>Task</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="142615730%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-integrity-task-context/index.html">IntegrityTaskContext</a> : <a href="-tool-task-context/index.html">ToolTaskContext</a></div><div class="brief "><p class="paragraph">What the task of an integrity check receives.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1681356486%2FClasslikes%2F1734348160" anchor-label="IntegrityTaskRegistrationScope" id="1681356486%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-integrity-task-registration-scope/index.html"><span>Integrity</span><wbr><span>Task</span><wbr><span>Registration</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1681356486%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-integrity-task-registration-scope/index.html">IntegrityTaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-integrity-task-registration-scope/index.html">Extension</a><span class="token operator"> : </span><a href="../komple.tool.extension/-komple-tool-extension/index.html">KompleToolExtension</a><span class="token operator">&gt;</span> : <a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-integrity-task-registration-scope/index.html">Extension</a><span class="token punctuation">, </span><a href="-integrity-task-context/index.html">IntegrityTaskContext</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">The receiver of <code class="lang-kotlin">registerIntegrityTask</code>, where a tool registers the check of its files. The functions <a href="checksum.html">checksum</a> and <a href="integrity.html">integrity</a> are simpler than <a href="-integrity-task-registration-scope/register.html">register</a>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1956433890%2FClasslikes%2F1734348160" anchor-label="OutputToolTaskContext" id="1956433890%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-output-tool-task-context/index.html"><span>Output</span><wbr><span>Tool</span><wbr><span>Task</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1956433890%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-output-tool-task-context/index.html">OutputToolTaskContext</a> : <a href="-tool-task-context/index.html">ToolTaskContext</a></div><div class="brief "><p class="paragraph">What the task of a step that writes files receives.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1263526365%2FClasslikes%2F1734348160" anchor-label="TaskRegistrationScope" id="1263526365%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-task-registration-scope/index.html"><span>Task</span><wbr><span>Registration</span><wbr><span><span>Scope</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1263526365%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><a href="-task-registration-scope/index.html">Extension</a><span class="token operator"> : </span><a href="../komple.tool.extension/-komple-tool-extension/index.html">KompleToolExtension</a><span class="token punctuation">, </span><a href="-task-registration-scope/index.html">Context</a><span class="token operator"> : </span><a href="-tool-task-context/index.html">ToolTaskContext</a><span class="token operator">&gt;</span> : <a href="../komple.tool.extension/-has-extension/index.html">HasExtension</a><span class="token operator">&lt;</span><a href="-task-registration-scope/index.html">Extension</a><span class="token operator">&gt; </span>, <a href="../komple.platform/-has-host/index.html">HasHost</a></div><div class="brief "><p class="paragraph">What the scopes of the four steps of a tool share.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="645992769%2FClasslikes%2F1734348160" anchor-label="ToolTaskContext" id="645992769%2FClasslikes%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-tool-task-context/index.html"><span>Tool</span><wbr><span>Task</span><wbr><span><span>Context</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="645992769%2FClasslikes%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-tool-task-context/index.html">ToolTaskContext</a> : <a href="../komple.exec/-has-exec-environment/index.html">HasExecEnvironment</a>, <a href="../komple.platform/-has-host/index.html">HasHost</a></div><div class="brief "><p class="paragraph">What the task of a step receives. Its environment holds the tools that this one depends on, not the tool itself.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="145199915%2FFunctions%2F1734348160" anchor-label="checksum" id="145199915%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="checksum.html"><span><span>checksum</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="145199915%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-integrity-task-registration-scope/index.html">IntegrityTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="checksum.html"><span class="token function">checksum</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">checksum<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">algorithm<span class="token operator">: </span><a href="../komple.task.integrity/-digest-algorithm/index.html">DigestAlgorithm</a><span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.integrity/-checksum-integrity-task/index.html">ChecksumIntegrityTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-integrity-task-context/index.html">IntegrityTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.integrity/-checksum-integrity-task/index.html">ChecksumIntegrityTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the check of the only downloaded file, which must have this <a href="checksum.html">checksum</a> for this <a href="checksum.html">algorithm</a>, and returns its task. A checksum that a script can set needs a provider instead.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-integrity-task-registration-scope/index.html">IntegrityTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="checksum.html"><span class="token function">checksum</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">checksum<span class="token operator">: </span><span data-unresolved-link="org.gradle.api.provider/Provider///PointingToDeclaration/">Provider</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">algorithm<span class="token operator">: </span><a href="../komple.task.integrity/-digest-algorithm/index.html">DigestAlgorithm</a><span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.integrity/-checksum-integrity-task/index.html">ChecksumIntegrityTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-integrity-task-context/index.html">IntegrityTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.integrity/-checksum-integrity-task/index.html">ChecksumIntegrityTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the check of the only downloaded file, which must have this <a href="checksum.html">checksum</a> for this <a href="checksum.html">algorithm</a>, and returns its task.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1125024080%2FFunctions%2F1734348160" anchor-label="command" id="-1125024080%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="command.html"><span><span>command</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1125024080%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="command.html"><span class="token function">command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">provider<span class="token operator">: </span><a href="../komple.task.extract/-extract-command-provider/index.html">ExtractCommandProvider</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.extract/-default-command-extract-task/index.html">DefaultCommandExtractTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers an extraction that runs the command of <a href="command.html">provider</a>, and returns its task. The command finds the tools that this one depends on.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-install-task-registration-scope/index.html">InstallTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="command.html"><span class="token function">command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">provider<span class="token operator">: </span><a href="../komple.task.install/-install-command-provider/index.html">InstallCommandProvider</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.install/-default-command-install-task/index.html">DefaultCommandInstallTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers an installation that runs the command of <a href="command.html">provider</a> in a copy of the extracted files, and returns its task. The command finds the tools that this one depends on.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="command.html">T</a><span class="token operator"> : </span><a href="../komple.task.extract/-command-extract-task/index.html">CommandExtractTask</a><span class="token operator">&gt; </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="command.html"><span class="token function">command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="command.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="command.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers an extraction that runs a command as a task of type <a href="command.html">T</a>, and returns it. Its environment, its tracker and its folders are set before <a href="command.html">configure</a> runs, and the tracker is on.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="command.html">T</a><span class="token operator"> : </span><a href="../komple.task.install/-command-install-task/index.html">CommandInstallTask</a><span class="token operator">&gt; </span><a href="-install-task-registration-scope/index.html">InstallTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="command.html"><span class="token function">command</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="command.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-install-task-context/index.html">InstallTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="command.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers an installation that runs a command as a task of type <a href="command.html">T</a>, and returns it. Its environment, its tracker and its folders are set before <a href="command.html">configure</a> runs, and the tracker is on.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1335892941%2FFunctions%2F1734348160" anchor-label="dmg" id="-1335892941%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="dmg.html"><span><span>dmg</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1335892941%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="dmg.html"><span class="token function">dmg</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">extractor<span class="token operator">: </span><a href="../komple.task.extract/-dmg-content-extractor/index.html">DmgContentExtractor</a><span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.extract/-default-dmg-extract-task/index.html">DefaultDmgExtractTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.extract/-default-dmg-extract-task/index.html">DefaultDmgExtractTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction of a disk image, the only downloaded file, and returns its task. The <a href="dmg.html">extractor</a> copies the files out of the open image. It only works on macOS.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="dmg.html">T</a><span class="token operator"> : </span><a href="../komple.task.extract/-dmg-extract-task/index.html">DmgExtractTask</a><span class="token operator">&gt; </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="dmg.html"><span class="token function">dmg</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="dmg.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="dmg.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction of a disk image as a task of type <a href="dmg.html">T</a>, and returns it. Its environment, its tracker and its folders are set before <a href="dmg.html">configure</a> runs, and the tracker is on.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1532888105%2FFunctions%2F1734348160" anchor-label="download" id="-1532888105%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="download.html"><span><span>download</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1532888105%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="download.html">T</a><span class="token operator"> : </span><a href="../komple.task.download/-download-task/index.html">DownloadTask</a><span class="token operator">&gt; </span><a href="-download-task-registration-scope/index.html">DownloadTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="download.html"><span class="token function">download</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="download.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-download-task-context/index.html">DownloadTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="download.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the download as a task of type <a href="download.html">T</a>, and returns it. Its environment, its tracker and its folder are set before <a href="download.html">configure</a> runs, and the tracker is on.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1279760960%2FFunctions%2F1734348160" anchor-label="extract" id="1279760960%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="extract.html"><span><span>extract</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1279760960%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="extract.html">T</a><span class="token operator"> : </span><a href="../komple.task.extract/-extract-task/index.html">ExtractTask</a><span class="token operator">&gt; </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="extract.html"><span class="token function">extract</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="extract.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="extract.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction as a task of type <a href="extract.html">T</a>, and returns it. Its environment, its tracker and its folders are set before <a href="extract.html">configure</a> runs, and the tracker is on.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1132390554%2FFunctions%2F1734348160" anchor-label="install" id="-1132390554%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="install.html"><span><span>install</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1132390554%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="install.html">T</a><span class="token operator"> : </span><a href="../komple.task.install/-install-task/index.html">InstallTask</a><span class="token operator">&gt; </span><a href="-install-task-registration-scope/index.html">InstallTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="install.html"><span class="token function">install</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="install.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-install-task-context/index.html">InstallTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="install.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the installation as a task of type <a href="install.html">T</a>, and returns it. Its environment, its tracker and its folders are set before <a href="install.html">configure</a> runs, and the tracker is on.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1255896884%2FFunctions%2F1734348160" anchor-label="integrity" id="1255896884%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="integrity.html"><span><span>integrity</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1255896884%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="integrity.html">T</a><span class="token operator"> : </span><a href="../komple.task.integrity/-integrity-task/index.html">IntegrityTask</a><span class="token operator">&gt; </span><a href="-integrity-task-registration-scope/index.html">IntegrityTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="integrity.html"><span class="token function">integrity</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="integrity.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-integrity-task-context/index.html">IntegrityTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="integrity.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the check as a task of type <a href="integrity.html">T</a>, and returns it. Its environment and its folder are set before <a href="integrity.html">configure</a> runs.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1878639318%2FFunctions%2F1734348160" anchor-label="outputTool" id="1878639318%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="output-tool.html"><span>output</span><wbr><span><span>Tool</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1878639318%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="output-tool.html">T</a><span class="token operator"> : </span><a href="../komple.task/-output-tool-task/index.html">OutputToolTask</a><span class="token punctuation">, </span><a href="output-tool.html">C</a><span class="token operator"> : </span><a href="-output-tool-task-context/index.html">OutputToolTaskContext</a><span class="token operator">&gt; </span><a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token punctuation">, </span><a href="output-tool.html">C</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="output-tool.html"><span class="token function">outputTool</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="output-tool.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="output-tool.html">C</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="output-tool.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the task of the step, of type <a href="output-tool.html">T</a>, and returns it. Its environment, its tracker and its <a href="../komple.task/-output-tool-task/output-directory.html">outputDirectory</a> are set before <a href="output-tool.html">configure</a> runs. The tracker is off.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2010899542%2FFunctions%2F1734348160" anchor-label="register" id="2010899542%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="register.html"><span><span>register</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2010899542%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="register.html">T</a><span class="token operator"> : </span><span data-unresolved-link="org.gradle.api/Task///PointingToDeclaration/">Task</span><span class="token operator">&gt; </span><a href="-download-task-registration-scope/index.html">DownloadTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="register.html"><span class="token function">register</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="register.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-download-task-context/index.html">DownloadTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="register.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the download as a task of type <a href="register.html">T</a>, and returns it. <a href="download.html">download</a> is simpler for a task that extends <a href="../komple.task.download/-download-task/index.html">DownloadTask</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="register.html">T</a><span class="token operator"> : </span><span data-unresolved-link="org.gradle.api/Task///PointingToDeclaration/">Task</span><span class="token operator">&gt; </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="register.html"><span class="token function">register</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="register.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="register.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction as a task of type <a href="register.html">T</a>, and returns it. <a href="extract.html">extract</a> is simpler for a task that extends <a href="../komple.task.extract/-extract-task/index.html">ExtractTask</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="register.html">T</a><span class="token operator"> : </span><span data-unresolved-link="org.gradle.api/Task///PointingToDeclaration/">Task</span><span class="token operator">&gt; </span><a href="-install-task-registration-scope/index.html">InstallTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="register.html"><span class="token function">register</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="register.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-install-task-context/index.html">InstallTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="register.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the installation as a task of type <a href="register.html">T</a>, and returns it. <a href="install.html">install</a> is simpler for a task that extends <a href="../komple.task.install/-install-task/index.html">InstallTask</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="register.html">T</a><span class="token operator"> : </span><span data-unresolved-link="org.gradle.api/Task///PointingToDeclaration/">Task</span><span class="token operator">&gt; </span><a href="-integrity-task-registration-scope/index.html">IntegrityTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="register.html"><span class="token function">register</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="register.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-integrity-task-context/index.html">IntegrityTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="register.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the check as a task of type <a href="register.html">T</a>, and returns it. <a href="integrity.html">integrity</a> is simpler for a task that extends <a href="../komple.task.integrity/-integrity-task/index.html">IntegrityTask</a>.</p></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="register.html">T</a><span class="token operator"> : </span><span data-unresolved-link="org.gradle.api/Task///PointingToDeclaration/">Task</span><span class="token punctuation">, </span><a href="register.html">C</a><span class="token operator"> : </span><a href="-tool-task-context/index.html">ToolTaskContext</a><span class="token operator">&gt; </span><a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token punctuation">, </span><a href="register.html">C</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="register.html"><span class="token function">register</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="register.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="register.html">C</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="register.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the task of the step, of type <a href="register.html">T</a>, and returns it.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1111305100%2FFunctions%2F1734348160" anchor-label="tool" id="-1111305100%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="tool.html"><span><span>tool</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1111305100%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="tool.html">T</a><span class="token operator"> : </span><a href="../komple.task/-tool-task/index.html">ToolTask</a><span class="token punctuation">, </span><a href="tool.html">C</a><span class="token operator"> : </span><a href="-tool-task-context/index.html">ToolTaskContext</a><span class="token operator">&gt; </span><a href="-task-registration-scope/index.html">TaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token punctuation">, </span><a href="tool.html">C</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="tool.html"><span class="token function">tool</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="tool.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="tool.html">C</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="tool.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the task of the step, of type <a href="tool.html">T</a>, and returns it. Its environment is set before <a href="tool.html">configure</a> runs.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1276452061%2FFunctions%2F1734348160" anchor-label="unarchive" id="1276452061%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unarchive.html"><span><span>unarchive</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1276452061%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><span class="token keyword">reified </span><a href="unarchive.html">T</a><span class="token operator"> : </span><a href="../komple.task.extract/-unarchive-extract-task/index.html">UnarchiveExtractTask</a><span class="token operator">&gt; </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="unarchive.html"><span class="token function">unarchive</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enclosedContent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">cacheable<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">noinline </span>configure<span class="token operator">: </span><a href="unarchive.html">T</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="unarchive.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction of an archive as a task of type <a href="unarchive.html">T</a>, and returns it. Its environment, its tracker and its folders are set before <a href="unarchive.html">configure</a> runs, and the tracker is on.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="832628809%2FFunctions%2F1734348160" anchor-label="untarGzip" id="832628809%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="untar-gzip.html"><span>untar</span><wbr><span><span>Gzip</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="832628809%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="untar-gzip.html"><span class="token function">untarGzip</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enclosedContent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.extract/-untar-gzip-extract-task/index.html">UntarGzipExtractTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.extract/-untar-gzip-extract-task/index.html">UntarGzipExtractTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction of a <code class="lang-kotlin">.tar.gz</code> archive, the only downloaded file, and returns its task.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="362251209%2FFunctions%2F1734348160" anchor-label="untarXz" id="362251209%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="untar-xz.html"><span>untar</span><wbr><span><span>Xz</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="362251209%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="untar-xz.html"><span class="token function">untarXz</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enclosedContent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.extract/-untar-xz-extract-task/index.html">UntarXzExtractTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.extract/-untar-xz-extract-task/index.html">UntarXzExtractTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction of a <code class="lang-kotlin">.tar.xz</code> archive, the only downloaded file, and returns its task.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-335413239%2FFunctions%2F1734348160" anchor-label="unzip" id="-335413239%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="unzip.html"><span><span>unzip</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-335413239%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-extract-task-registration-scope/index.html">ExtractTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="unzip.html"><span class="token function">unzip</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">enclosedContent<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">false</span><span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.extract/-unzip-extract-task/index.html">UnzipExtractTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-extract-task-context/index.html">ExtractTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.extract/-unzip-extract-task/index.html">UnzipExtractTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the extraction of a <code class="lang-kotlin">.zip</code> archive, the only downloaded file, and returns its task.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1946922902%2FFunctions%2F1734348160" anchor-label="url" id="-1946922902%2FFunctions%2F1734348160" data-filterable-set=":komple/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":komple/main" data-filterable-set=":komple/main">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="url.html"><span><span>url</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1946922902%2FFunctions%2F1734348160"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":komple/main"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-download-task-registration-scope/index.html">DownloadTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="url.html"><span class="token function">url</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">url<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">fileName<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator"> = </span>url.substringAfterLast('/')<span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.download/-url-download-task/index.html">UrlDownloadTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-download-task-context/index.html">DownloadTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.download/-url-download-task/index.html">UrlDownloadTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the download of a single file whose address is already known, and returns its task. A version that a script can set needs a provider instead.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-download-task-registration-scope/index.html">DownloadTaskRegistrationScope</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="url.html"><span class="token function">url</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">url<span class="token operator">: </span><span data-unresolved-link="org.gradle.api.provider/Provider///PointingToDeclaration/">Provider</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">fileName<span class="token operator">: </span><span data-unresolved-link="org.gradle.api.provider/Provider///PointingToDeclaration/">Provider</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">&gt;</span><span class="token operator"> = </span>url.map { it.substringAfterLast('/') }<span class="token punctuation">, </span></span><span class="parameter ">configure<span class="token operator">: </span><a href="../komple.task.download/-url-download-task/index.html">UrlDownloadTask</a><span class="token punctuation">.</span><span class="token punctuation">(</span>context<span class="token operator">: </span><a href="-download-task-context/index.html">DownloadTaskContext</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">?</span><span class="token operator"> = </span>null</span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="org.gradle.api.tasks/TaskProvider///PointingToDeclaration/">TaskProvider</span><span class="token operator">&lt;</span><a href="../komple.task.download/-url-download-task/index.html">UrlDownloadTask</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Registers the download of a single file, and returns its task.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Maanrifa Bacar Ali</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
