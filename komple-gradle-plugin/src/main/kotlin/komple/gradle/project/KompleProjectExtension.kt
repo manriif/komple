@@ -31,7 +31,8 @@ import org.gradle.api.plugins.ExtensionAware
 public interface KompleProjectExtension : ExtensionAware {
 
     /**
-     * The project, as the root project declares it.
+     * The project, as the root project declares it. Each module gets its own copy, so what a module
+     * changes here does not reach the others.
      */
     public val kProject: KompleProject
 }

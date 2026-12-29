@@ -124,6 +124,7 @@ abstract class UsageTest(
         assertEquals("sample", project.file("library/build/tracked.txt").readText())
         assertTrue(project.file(".komple/checksums/demo-library-tracked/inputs").isFile)
         assertTrue(project.file(".komple/checksums/demo-library-tracked/outputs").isFile)
+        assertTrue(project.file(".komple/.gitignore").isFile)
     }
 
     @Test

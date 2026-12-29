@@ -1,7 +1,7 @@
 [versions]
 
 # Project version
-komple = "1.0.0"
+komple = "1.0.1"
 
 # Jvm toolchain
 jvm-toolchain-default = "17"

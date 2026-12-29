@@ -283,6 +283,76 @@ class CustomToolTest {
     }
 
     /**
+     * Gradle locks the inputs of a task just before it runs. Tasks of two modules would lock what
+     * they share at the same time, and one of them would fail. The configuration cache hides it,
+     * since each task gets its own copy.
+     */
+    @Test
+    fun taskOfAModuleDoesNotLockWhatTheRootProjectShares() {
+        val archive = zipOf("demo-1.0", demoFiles())
+        server.files["demo-1.0.zip"] = archive
+        useArchive(archive.sha256())
+
+        project.file("build.gradle.kts").appendText(
+            """
+
+            komple.execEnvironments.register("shared") {
+                shellEnvironments.add(komple.tools.demo.shellEnvironment)
+            }
+
+            tasks.register("change") {
+                dependsOn(":library:read")
+
+                val definitions = komple.projects.named<CProject>("sample").get().definitions
+                val variables = komple.execEnvironments.named("shared").get().variables
+                val toolVariables = komple.tools.demo.shellEnvironment.variables
+
+                doLast {
+                    definitions.put("LATE", "1")
+                    variables.put("LATE", "1")
+                    toolVariables.put("LATE", "1")
+                }
+            }
+            """.trimIndent()
+        )
+
+        project.write(
+            "library/build.gradle.kts",
+            $$"""
+            import komple.exec.KompleExecTask
+            import komple.project.c.CProject
+
+            plugins {
+                alias(kompleLibs.plugins.komple)
+            }
+
+            @DisableCachingByDefault
+            abstract class ReadTask : KompleExecTask() {
+
+                @get:Nested
+                abstract val nativeProject: Property<CProject>
+
+                @TaskAction
+                fun read() {
+                    newCommandExecutor()
+                    println("sources: ${nativeProject.get().sourceFiles.files.map { it.name }}")
+                }
+            }
+
+            tasks.register<ReadTask>("read") {
+                nativeProject = komple.projects.sample.kProject
+                execEnvironment = komple.execEnvironments.shared
+            }
+            """
+        )
+
+        val result = project.build("change", "--no-configuration-cache")
+
+        assertContains(result.output, "sources: [demo.c]")
+        assertEquals(TaskOutcome.SUCCESS, result.outcomeOf("change"))
+    }
+
+    /**
      * Makes the installation of the demo tool write [text].
      */
     private fun installWith(text: String) {
@@ -380,5 +450,31 @@ class CustomToolTest {
         project.build("kompleClean")
 
         assertFalse(project.file(".komple").exists())
+    }
+
+    ///////////////////////////////////////////////////////////////////////////
+    // Git
+    ///////////////////////////////////////////////////////////////////////////
+
+    @Test
+    fun gitIgnoresAToolThatComesFromTheBuildCache() {
+        project = TestProject(project.directory, usesBuildCache = true)
+        project.writeSettings("library")
+        installDemo()
+        project.build("kompleClean")
+
+        // The only task of this build runs no action
+        val result = project.build("demoDownload")
+
+        assertEquals(TaskOutcome.FROM_CACHE, result.outcomeOf("demoDownload"))
+        assertEquals("*\n", project.file(".komple/.gitignore").readText())
+    }
+
+    @Test
+    fun ignoreFileOfTheUserStays() {
+        project.write(".komple/.gitignore", "!keep.txt")
+        installDemo()
+
+        assertEquals("!keep.txt", project.file(".komple/.gitignore").readText())
     }
 }

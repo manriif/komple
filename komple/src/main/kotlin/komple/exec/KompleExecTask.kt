@@ -23,6 +23,8 @@ package komple.exec
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
+import org.gradle.api.provider.Provider
+import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Nested
 import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
@@ -73,8 +75,17 @@ public abstract class KompleExecTask : DefaultTask() {
      * In a tool, `registerExecTask` and the functions of a step, like `install`, set it themselves.
      * The functions `registerTask` and `register` do not.
      */
-    @get:Nested
+    @get:Internal
     public abstract val execEnvironment: Property<ExecEnvironment>
+
+    /**
+     * The values of [execEnvironment], which make the task run again when they change.
+     */
+    @Suppress("unused")
+    @get:Nested
+    @get:JvmName("getExecEnvironmentInputs")
+    internal val execEnvironmentInputs: Provider<ShellEnvironmentInputs> =
+        execEnvironment.map(::ShellEnvironmentInputs)
 
     /**
      * Returns an executor that runs its commands in [execEnvironment]. Call it from the action of

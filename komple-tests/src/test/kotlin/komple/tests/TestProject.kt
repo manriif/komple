@@ -157,7 +157,7 @@ internal class TestProject(
     private fun runner(arguments: Array<out String>): GradleRunner = GradleRunner.create()
         .withProjectDir(directory)
         .withTestKitDir(TestKitDirectory)
-        .withArguments(*arguments, "--configuration-cache", "--build-cache", "--stacktrace")
+        .withArguments("--configuration-cache", "--build-cache", "--stacktrace", *arguments)
         .apply { gradleVersion?.let(::withGradleVersion) }
 
     @IgnorableReturnValue
